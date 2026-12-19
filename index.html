@@ -350,10 +350,13 @@
   /* Browser interni di Instagram/Facebook/Messenger/TikTok ecc.: su iPhone ignorano i file .ics */
   var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|TikTok|musical_ly|Snapchat|Twitter/i.test(navigator.userAgent);
   function impostaCalendario(a, e) {
-    if (!APPLE || IN_APP) { a.href = linkGoogle(e); a.target = "_blank"; a.rel = "noopener"; return; }
+    if (!APPLE) { a.href = linkGoogle(e); a.target = "_blank"; a.rel = "noopener"; return; }
     var file = "cal-" + ymd(e.data) + ".ics";
-    a.href = file;   /* file vero sul sito: Safari mostra "Aggiungi al calendario" */
+    /* iPhone: Apple Calendar. Dentro Instagram & co. il browser interno ignora i .ics,
+       quindi "x-safari-https://" apre il file in Safari, che mostra "Aggiungi al calendario". */
+    a.href = IN_APP ? "x-safari-https://hemperdj.com/" + file : file;
     fetch(file, { method: "HEAD" }).then(function (r) {
+      if (!r.ok && IN_APP) { a.href = linkGoogle(e); a.target = "_blank"; return; }
       if (!r.ok) {   /* manca il file: ripiega su quello creato al volo */
         a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(testoIcs(e));
         a.setAttribute("download", "hemper-" + ymd(e.data) + ".ics");
