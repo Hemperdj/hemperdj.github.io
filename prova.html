@@ -198,41 +198,6 @@
   .marchio span { white-space: nowrap; }
   .marchio .claim { font-style: normal; font-weight: 400; font-size: .72em; }
   @media (max-width: 400px) { .marchio { gap: 8px; } .marchio img { width: 32px; height: 32px; } .marchio .claim { font-size: .64em; } }
-  /* etichette semitrasparenti, effetto vetro (come iOS): il tessuto si intravede dietro */
-  .eventi h2, .sez .pill {
-    background: rgba(191, 227, 214, .16);
-    -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
-    border: 1.5px solid rgba(255, 255, 255, .7);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .6);
-    color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
-  }
-  /* barra e pulsante Menu in vetro, come le etichette */
-  .topbar { background: rgba(246, 236, 217, .14);
-    -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
-    border-bottom: 1.5px solid rgba(255, 255, 255, .55); box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
-  .marchio { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
-  .marchio img { border-color: rgba(255, 255, 255, .85); }
-  .menu-btn { background: rgba(191, 227, 214, .16); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
-    -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
-    border: 1.5px solid rgba(255, 255, 255, .7);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .6); }
-  .hamb i { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
-  /* finestre in vetro: scheda evento, link, mix, About, Past shows, Booking */
-  .evento, .links a, .player-scheda, .about-card, .passati ul, .booking-righe a, .passati .tutte, footer {
-    background: rgba(246, 236, 217, .14); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
-    -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
-    border: 1.5px solid rgba(255, 255, 255, .6);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .45);
-  }
-  .evento:hover, .links a:hover, .booking-righe a:hover { transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .5); }
-  .links a:active, .player-scheda:active { transform: translateY(1px); box-shadow: 0 3px 10px rgba(0, 0, 0, .28); }
-  .evento .giorno, .player-scheda .play, .evento .vai {
-    background: rgba(191, 227, 214, .25); border: 1.5px solid rgba(255, 255, 255, .7); color: #fff; }
-  .about-card img { border-bottom: 1.5px solid rgba(255, 255, 255, .5); }
-  .evento .poster img { border: 1.5px solid rgba(255, 255, 255, .8); }
-  .passati li + li { border-top: 1px solid rgba(255, 255, 255, .25); }
-  .player-scheda small, .passati .cosa small, .about-card p:last-child { opacity: .85; }
   .sez { scroll-margin-top: 84px; }
   /* menu a tutto schermo */
   .menu-velo { position: fixed; inset: 0; z-index: 25; padding: 96px 24px 32px; overflow-y: auto;
@@ -286,11 +251,6 @@
 </div>
 <main id="top">
 
-  <section class="eventi" id="eventi" hidden aria-labelledby="eventi-titolo">
-    <h2 id="eventi-titolo">Next shows</h2>
-    <ul id="eventi-lista"></ul>
-  </section>
-
   <!-- Sezioni sempre aperte, una sotto l'altra; il menu a tutto schermo porta a ognuna -->
   <div class="menu-sezioni" id="menu-sezioni">
     <section class="sez" id="about">
@@ -307,6 +267,10 @@
       <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
     </div>
       </div>
+    </section>
+    <section class="eventi" id="eventi" hidden aria-labelledby="eventi-titolo">
+      <h2 id="eventi-titolo">Next shows</h2>
+      <ul id="eventi-lista"></ul>
     </section>
     <section class="sez" id="music">
       <h2 class="pill">Music</h2>
@@ -331,7 +295,7 @@
         <h3>Listen &amp; dig</h3>
     <ul class="links">
     <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#1d3b35" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
       Playlist Spotify</a></li>
     <li><a href="https://bandcamp.com/hemperdj" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6h14l-8 12H0z"/></svg>
