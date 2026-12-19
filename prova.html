@@ -177,7 +177,7 @@
   .menu-btn[aria-expanded="true"] .hamb i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
   .menu-btn[aria-expanded="true"] .hamb i:nth-child(2) { opacity: 0; }
   .menu-btn[aria-expanded="true"] .hamb i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
-  .ancora, .eventi, .sezione { scroll-margin-top: 84px; }
+  .ancora, .eventi, .sezione { scroll-margin-top: 120px; }
   .ancora { height: 0; }
   main { text-align: left; }
   .eventi h2, .sezione h2 { display: block; margin-left: 0; }
@@ -198,7 +198,7 @@
   .marchio span { white-space: nowrap; }
   .marchio .claim { font-style: normal; font-weight: 400; font-size: .72em; }
   @media (max-width: 400px) { .marchio { gap: 8px; } .marchio img { width: 46px; height: 46px; } .marchio .claim { font-size: .64em; } }
-  .sez { scroll-margin-top: 84px; }
+  .sez { scroll-margin-top: 120px; }
   /* foto in ogni sezione: stesso bordo e ombra delle schede */
   .foto-sez { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; margin: 0 0 14px;
     border: 2px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); background: var(--card); }
@@ -207,7 +207,7 @@
   .mix-card img { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--ink); }
   .mix-card iframe { display: block; border: 0; }
   /* menu a tutto schermo */
-  .menu-velo { position: fixed; inset: 0; z-index: 25; padding: 88px 24px calc(40px + env(safe-area-inset-bottom)); overflow-y: auto;
+  .menu-velo { position: fixed; inset: 0; z-index: 25; padding: 122px 24px calc(40px + env(safe-area-inset-bottom)); overflow-y: auto;
     display: flex; flex-direction: column;
     background: rgba(10, 32, 28, .30);
     -webkit-backdrop-filter: blur(7px) saturate(140%); backdrop-filter: blur(7px) saturate(140%);
@@ -249,6 +249,17 @@
     box-shadow: 4px 4px 0 var(--ink); padding: 12px 16px; font-size: 14px; line-height: 1.4;
     text-align: center; z-index: 50; transition: transform .25s ease; }
   #avviso-safari.su { transform: translate(-50%, 0); }
+.onair{display:flex;align-items:center;gap:12px;height:34px;padding:0 16px;background:#140a0d;color:#f5f5f5;text-decoration:none;overflow:hidden;border-top:2px solid var(--ink)}
+.onair[hidden]{display:none}
+.onair-lab{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.onair-lab i{width:7px;height:7px;border-radius:50%;background:#e0262b;animation:onairPulsa 1.6s ease-in-out infinite}
+@keyframes onairPulsa{0%,100%{opacity:1}50%{opacity:.25}}
+.onair-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.onair-txt .scorre{display:inline-block;padding-right:48px}
+.onair-txt.ticker .nastro{display:inline-block;animation:onairScorre var(--dur,14s) linear infinite}
+@keyframes onairScorre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.onair-txt.ticker .nastro{animation:none}}
+.onair-txt small{font-weight:500;opacity:.7;letter-spacing:.02em;margin-left:8px}
 .marchio img.scritta{border:0;border-radius:0;width:auto;height:46px;object-fit:contain}
 .sez{position:relative}
 .el{position:absolute;pointer-events:none;height:auto;z-index:2}
@@ -265,7 +276,7 @@
 .menu-voci .sotto.aperta{display:flex;animation:sottoApri .3s ease}
 @keyframes sottoApri{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .menu-voci .sotto a{font-size:14px;font-weight:600;letter-spacing:.08em;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.55)}
-.sez h3{scroll-margin-top:84px}
+.sez h3{scroll-margin-top:120px}
 .menu-fenicottero{position:absolute;right:-24px;top:0;bottom:auto;height:var(--fen-h,100%);width:auto;max-width:calc(100% + 24px - 276px);object-fit:contain;object-position:right bottom;pointer-events:none;opacity:0;transform:translateX(40px) scaleX(-1);transition:opacity .45s ease 0s,transform .45s ease 0s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .menu-velo.aperto .menu-fenicottero{opacity:1;transform:scaleX(-1)}
 </style>
@@ -278,6 +289,8 @@
       <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
     </button>
   </div>
+  <!-- Prossimo show, stile "On Air" di RBL: un tocco lo aggiunge al calendario -->
+  <a class="onair" id="onair" hidden><span class="onair-lab"><i></i>Next show</span><span class="onair-txt"></span></a>
 </nav>
 <!-- Menu a tutto schermo (come El Palmas): velo di vetro, voci a cascata -->
 <div class="menu-velo" id="menu-velo" hidden>
@@ -588,6 +601,28 @@
       li.appendChild(box); lista.appendChild(li);
     });
     document.getElementById("eventi").hidden = eventi.length === 0;
+    /* striscia "On Air" sotto la barra: il primo evento, un tocco lo aggiunge al calendario */
+    var oa = document.getElementById("onair");
+    if (oa) {
+      var vecchia = oa; oa = vecchia.cloneNode(true); vecchia.replaceWith(oa);
+      if (eventi.length) {
+        var p1 = eventi[0];
+        var t = oa.querySelector(".onair-txt"); t.textContent = ""; t.classList.remove("ticker");
+        var nastro = el("span", "nastro"), pezzo = el("span", "scorre", p1.data.getDate() + " " + MESI[p1.data.getMonth()] + " · " + p1.titolo);
+        var dv = [p1.locale, p1.citta].filter(Boolean).join(", ");
+        if (dv) pezzo.appendChild(el("small", "", dv));
+        nastro.appendChild(pezzo); t.appendChild(nastro);
+        impostaCalendario(oa, p1);
+        oa.setAttribute("aria-label", "Next show: " + p1.titolo + (dv ? ", " + dv : "") + " – add to your calendar");
+        oa.hidden = false;
+        /* se non ci sta, scorre come un ticker radio */
+        if (pezzo.offsetWidth - 48 > t.clientWidth) {
+          var copia = pezzo.cloneNode(true); copia.setAttribute("aria-hidden", "true"); nastro.appendChild(copia);
+          t.style.setProperty("--dur", Math.round(pezzo.offsetWidth / 40) + "s");
+          t.classList.add("ticker");
+        }
+      } else oa.hidden = true;
+    }
   }
   window.mostraEventi = mostra;
 
