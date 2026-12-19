@@ -249,12 +249,23 @@
     box-shadow: 4px 4px 0 var(--ink); padding: 12px 16px; font-size: 14px; line-height: 1.4;
     text-align: center; z-index: 50; transition: transform .25s ease; }
   #avviso-safari.su { transform: translate(-50%, 0); }
+.marchio img.scritta{border:0;border-radius:0;width:auto;height:46px;object-fit:contain}
+.sez{position:relative}
+.el{position:absolute;pointer-events:none;height:auto;z-index:2}
+.el-fenicottero{right:18px;top:-30px;width:auto;height:150px}
+.el-consolle{right:16px;top:-22px;width:120px}
+.mix-wrap{position:relative;margin-top:18px}
+.mix-wrap .mix-card{position:relative;z-index:1}
+.el-disco{right:-6px;top:-58px;width:120px;z-index:0}
+.menu-voci{position:relative}
+.menu-fenicottero{position:absolute;right:-24px;top:0;bottom:0;height:100%;width:auto;max-width:calc(100% + 24px - 244px);object-fit:contain;object-position:right bottom;pointer-events:none;opacity:0;transform:translateX(40px) scaleX(-1);transition:opacity .6s ease .35s,transform .6s ease .35s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.menu-velo.aperto .menu-fenicottero{opacity:1;transform:scaleX(-1)}
 </style>
 </head>
 <body>
 <nav class="topbar" aria-label="Menu">
   <div class="barra">
-    <a class="marchio" href="#top"><img src="avatar.jpg" alt=""><span>Hemper <em class="claim">– Sonic Journey</em></span></a>
+    <a class="marchio" href="#top"><img src="avatar.jpg" alt=""><img class="scritta" src="el-scritta-viola.webp" alt="Hemper – Sonic Journey"></a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-velo">
       <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
     </button>
@@ -269,6 +280,7 @@
     <a href="#passati">Past shows</a>
     <a href="#booking">Booking</a>
     <a href="#instagram">Instagram</a>
+    <img class="menu-fenicottero" src="el-fenicottero.webp" alt="">
   </nav>
   <a class="menu-prossima" id="menu-prossima" href="#eventi" hidden></a>
   <div class="menu-piede">
@@ -308,11 +320,11 @@
       <div class="sez-corpo">
         <h3>Latest mix</h3>
         <!-- Ultimo mix: per cambiarlo, cambia la foto (mix-*.jpg), il testo alt e il percorso dopo feed= -->
-        <div class="mix-card">
+        <div class="mix-wrap"><img class="el el-disco" src="el-disco.webp" alt=""><div class="mix-card">
           <img src="mix-tono.jpg" alt="Hemper live @ Tono, Turin" loading="lazy" width="900" height="900">
           <iframe title="Hemper @ Tono, Torino – 18.10.2026 (Mixcloud)" loading="lazy" width="100%" height="120" frameborder="0" allow="autoplay"
             src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;hide_artwork=1&amp;light=1&amp;feed=%2Fhempermusic%2Fhemper-tono-torino-18102026%2F"></iframe>
-        </div>
+        </div></div>
         <h3>Radio &amp; mixes</h3>
     <ul class="links">
     <li><a href="https://rbl.media/radio/resident/gold-jam-mine" target="_blank" rel="noopener">
@@ -334,7 +346,7 @@
       </div>
     </section>
     <section class="sez" id="projects">
-      <h2 class="pill">Projects</h2>
+      <h2 class="pill">Projects</h2><img class="el el-consolle" src="el-consolle.webp" alt="">
       <div class="sez-corpo">
     <ul class="links">
     <li><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">
