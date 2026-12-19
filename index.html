@@ -87,7 +87,20 @@
   }
   .evento { position: relative; cursor: pointer; }
   .evento:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
-  .evento .cal { position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+  .evento .cal { position: absolute; inset: 0; border-radius: inherit; z-index: 1;
+    margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .cal-menu { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: rgba(10, 30, 28, .55); }
+  .cal-menu[hidden] { display: none; }
+  .cal-box { width: 100%; max-width: 340px; padding: 20px 18px 16px; text-align: center; background: var(--accent);
+    border: 2px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--ink); }
+  .cal-box h2 { margin: 0 0 4px; font-size: 18px; }
+  .cal-titolo { margin: 0 0 14px; font-size: 13px; }
+  .cal-scelta { display: flex; flex-direction: column; gap: 10px; }
+  .cal-scelta a { display: block; padding: 11px 10px; font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); }
+  .cal-chiudi { margin-top: 14px; padding: 4px 12px; font: inherit; font-size: 13px; color: var(--ink);
+    background: none; border: 0; text-decoration: underline; cursor: pointer; }
   .evento .vai { position: relative; z-index: 2; flex: 0 0 auto; padding: 4px 10px; font-size: 12px; color: var(--ink);
     text-decoration: none; background: var(--accent); border: 2px solid var(--ink); border-radius: 999px; }
   .evento .giorno {
@@ -166,6 +179,17 @@
   </section>
 
   <footer>© Hemper · Turin</footer>
+  <div id="cal-menu" class="cal-menu" hidden role="dialog" aria-label="Add to calendar">
+    <div class="cal-box">
+      <h2>Add to calendar</h2>
+      <p class="cal-titolo"></p>
+      <div class="cal-scelta">
+        <a class="cal-google" target="_blank" rel="noopener">Google Calendar</a>
+        <a class="cal-apple">Apple Calendar · Outlook</a>
+      </div>
+      <button type="button" class="cal-chiudi">Close</button>
+    </div>
+  </div>
 </main>
 <script>
 /* Eventi dal foglio Google "Eventi Hemper (sito hemperdj.com)".
@@ -215,11 +239,10 @@
       g.appendChild(el("span", "mese", MESI[e.data.getMonth()]));
       var info = el("div", "info");
       /* tutta la scheda propone di aggiungere l'evento al calendario */
-      var cal = el("a", "cal");
-      cal.href = linkCalendario(e);
-      if (!/android/i.test(navigator.userAgent)) cal.download = "hemper-" + ymd(e.data) + ".ics";
-      else { cal.target = "_blank"; cal.rel = "noopener"; }
+      var cal = el("button", "cal");
+      cal.type = "button";
       cal.title = "Add to calendar";
+      cal.onclick = function () { apriCalendario(e); };
       cal.setAttribute("aria-label", "Add " + e.titolo + " to your calendar");
       info.appendChild(el("span", "titolo", e.titolo));
       var inizio = (e.ora || "").split(/\s*[–—-]\s*/)[0];
@@ -256,26 +279,57 @@
     return [a, b];
   }
   function esc(t) { return String(t).replace(/([\\,;])/g, "\\$1").replace(/\n/g, "\\n"); }
-  function linkCalendario(e) {
-    var o = orari(e), luogo = [e.locale, e.citta].filter(Boolean).join(", ");
-    var inizio, fine;
-    if (o) { inizio = stamp(o[0]); fine = stamp(o[1]); }
-    else { var f = new Date(e.data); f.setDate(f.getDate() + 1); inizio = ymd(e.data); fine = ymd(f); }
-    var note = "hemperdj.com" + (e.link ? " · " + e.link : "");
-    if (/android/i.test(navigator.userAgent)) {
-      return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-        "&text=" + encodeURIComponent(e.titolo) + "&dates=" + inizio + "/" + fine +
-        (o ? "&ctz=Europe/Rome" : "") + "&location=" + encodeURIComponent(luogo) + "&details=" + encodeURIComponent(note);
-    }
-    var tz = o ? ";TZID=Europe/Rome:" : ";VALUE=DATE:";
-    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//hemperdj.com//Eventi//IT", "BEGIN:VEVENT",
+  function tempi(e) {
+    var o = orari(e);
+    if (o) return { inizio: stamp(o[0]), fine: stamp(o[1]), ore: true };
+    var f = new Date(e.data); f.setDate(f.getDate() + 1);
+    return { inizio: ymd(e.data), fine: ymd(f), ore: false };
+  }
+  function luogo(e) { return [e.locale, e.citta].filter(Boolean).join(", "); }
+  function nota(e) { return "hemperdj.com" + (e.link ? " · " + e.link : ""); }
+  function linkGoogle(e) {
+    var t = tempi(e);
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(e.titolo) + "&dates=" + t.inizio + "/" + t.fine +
+      (t.ore ? "&ctz=Europe/Rome" : "") + "&location=" + encodeURIComponent(luogo(e)) +
+      "&details=" + encodeURIComponent(nota(e));
+  }
+  function testoIcs(e) {
+    var t = tempi(e), tz = t.ore ? ";TZID=Europe/Rome:" : ";VALUE=DATE:";
+    var fuso = t.ore ? ["BEGIN:VTIMEZONE", "TZID:Europe/Rome",
+      "BEGIN:STANDARD", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU",
+      "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "END:STANDARD",
+      "BEGIN:DAYLIGHT", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU",
+      "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "END:DAYLIGHT", "END:VTIMEZONE"] : [];
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//hemperdj.com//Eventi//IT", "METHOD:PUBLISH"].concat(fuso, ["BEGIN:VEVENT",
       "UID:" + ymd(e.data) + "-" + e.titolo.replace(/\W+/g, "").toLowerCase() + "@hemperdj.com",
       "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
-      "DTSTART" + tz + inizio, "DTEND" + tz + fine,
-      "SUMMARY:" + esc(e.titolo), "LOCATION:" + esc(luogo), "DESCRIPTION:" + esc(note),
-      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-    return "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+      "DTSTART" + tz + t.inizio, "DTEND" + tz + t.fine,
+      "SUMMARY:" + esc(e.titolo), "LOCATION:" + esc(luogo(e)), "DESCRIPTION:" + esc(nota(e)),
+      "END:VEVENT", "END:VCALENDAR"]).join("\r\n");
   }
+
+  /* Finestrella "Add to calendar": Google Calendar (web, ovunque) o Apple Calendar (file .ics).
+     Se sul sito esiste cal-AAAAMMGG.ics lo usa: un file vero si apre bene su iPhone. */
+  var menu = document.getElementById("cal-menu");
+  function apriCalendario(e) {
+    menu.querySelector(".cal-titolo").textContent = e.titolo;
+    menu.querySelector(".cal-google").href = linkGoogle(e);
+    var apple = menu.querySelector(".cal-apple");
+    apple.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(testoIcs(e));
+    apple.setAttribute("download", "hemper-" + ymd(e.data) + ".ics");
+    var file = "cal-" + ymd(e.data) + ".ics";
+    fetch(file, { method: "HEAD" }).then(function (r) {
+      if (r.ok) { apple.href = file; apple.removeAttribute("download"); }
+    }).catch(function () {});
+    menu.hidden = false;
+  }
+  menu.addEventListener("click", function (ev) {
+    if (ev.target === menu || ev.target.closest(".cal-chiudi") || ev.target.closest(".cal-scelta a")) {
+      setTimeout(function () { menu.hidden = true; }, 50);
+    }
+  });
+
 
   fetch(URL_DATI).then(function (r) { return r.text(); }).then(function (t) {
     var json = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
