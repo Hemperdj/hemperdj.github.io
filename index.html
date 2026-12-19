@@ -379,5 +379,27 @@
   }).catch(function () { /* se il foglio non risponde, la sezione resta nascosta */ });
 })();
 </script>
+<script>
+/* Statistiche GoatCounter (hemperdj.goatcounter.com): visite + clic su pulsanti, icone, eventi.
+   Niente cookie, niente dati personali. */
+(function () {
+  function nome(t) {
+    var a = t.closest("a, button"); if (!a) return null;
+    if (a.closest(".booking-righe")) return "booking-" + a.textContent.trim().toLowerCase();
+    if (a.closest(".socials")) return "contatto-" + (a.getAttribute("aria-label") || "").toLowerCase();
+    if (a.classList.contains("cal")) return "calendario-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
+    if (a.classList.contains("poster")) return "locandina-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
+    if (a.classList.contains("vai")) return "info-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
+    if (a.closest(".links")) return "link-" + a.textContent.trim();
+    return null;
+  }
+  document.addEventListener("click", function (ev) {
+    var n = nome(ev.target);
+    if (n && window.goatcounter && window.goatcounter.count)
+      window.goatcounter.count({ path: n.replace(/\s+/g, " ").trim(), title: n, event: true });
+  }, true);
+})();
+</script>
+<script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
