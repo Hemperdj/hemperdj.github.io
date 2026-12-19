@@ -85,6 +85,11 @@
     background: var(--accent); border: 2px solid var(--ink); border-radius: 999px;
     box-shadow: 3px 3px 0 var(--ink);
   }
+  /* tutte le etichette delle sezioni: stessa larghezza e altezza, testo centrato */
+  .eventi h2, .sezione h2, .passati .pill {
+    box-sizing: border-box; width: 172px; height: 36px; padding: 0 12px; line-height: 32px;
+    text-align: center; white-space: nowrap; font-size: 15px; font-weight: 700;
+  }
   .player { margin: 0 0 14px; background: #fff; border: 2px solid var(--ink); border-radius: 18px;
     box-shadow: 4px 4px 0 var(--ink); overflow: hidden; line-height: 0; }
   .player iframe { display: block; border: 0; }
