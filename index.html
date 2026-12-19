@@ -87,20 +87,7 @@
   }
   .evento { position: relative; cursor: pointer; }
   .evento:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
-  .evento .cal { position: absolute; inset: 0; border-radius: inherit; z-index: 1;
-    margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
-  .cal-menu { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
-    padding: 20px; background: rgba(10, 30, 28, .55); }
-  .cal-menu[hidden] { display: none; }
-  .cal-box { width: 100%; max-width: 340px; padding: 20px 18px 16px; text-align: center; background: var(--accent);
-    border: 2px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--ink); }
-  .cal-box h2 { margin: 0 0 4px; font-size: 18px; }
-  .cal-titolo { margin: 0 0 14px; font-size: 13px; }
-  .cal-scelta { display: flex; flex-direction: column; gap: 10px; }
-  .cal-scelta a { display: block; padding: 11px 10px; font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none;
-    background: var(--card); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); }
-  .cal-chiudi { margin-top: 14px; padding: 4px 12px; font: inherit; font-size: 13px; color: var(--ink);
-    background: none; border: 0; text-decoration: underline; cursor: pointer; }
+  .evento .cal { position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
   .evento .vai { position: relative; z-index: 2; flex: 0 0 auto; padding: 4px 10px; font-size: 12px; color: var(--ink);
     text-decoration: none; background: var(--accent); border: 2px solid var(--ink); border-radius: 999px; }
   .evento .giorno {
@@ -179,17 +166,6 @@
   </section>
 
   <footer>© Hemper · Turin</footer>
-  <div id="cal-menu" class="cal-menu" hidden role="dialog" aria-label="Add to calendar">
-    <div class="cal-box">
-      <h2>Add to calendar</h2>
-      <p class="cal-titolo"></p>
-      <div class="cal-scelta">
-        <a class="cal-google" target="_blank" rel="noopener">Google Calendar</a>
-        <a class="cal-apple">Apple Calendar · Outlook</a>
-      </div>
-      <button type="button" class="cal-chiudi">Close</button>
-    </div>
-  </div>
 </main>
 <script>
 /* Eventi dal foglio Google "Eventi Hemper (sito hemperdj.com)".
@@ -239,10 +215,9 @@
       g.appendChild(el("span", "mese", MESI[e.data.getMonth()]));
       var info = el("div", "info");
       /* tutta la scheda propone di aggiungere l'evento al calendario */
-      var cal = el("button", "cal");
-      cal.type = "button";
+      var cal = el("a", "cal");
       cal.title = "Add to calendar";
-      cal.onclick = function () { apriCalendario(e); };
+      impostaCalendario(cal, e);
       cal.setAttribute("aria-label", "Add " + e.titolo + " to your calendar");
       info.appendChild(el("span", "titolo", e.titolo));
       var inizio = (e.ora || "").split(/\s*[–—-]\s*/)[0];
@@ -309,26 +284,20 @@
       "END:VEVENT", "END:VCALENDAR"]).join("\r\n");
   }
 
-  /* Finestrella "Add to calendar": Google Calendar (web, ovunque) o Apple Calendar (file .ics).
-     Se sul sito esiste cal-AAAAMMGG.ics lo usa: un file vero si apre bene su iPhone. */
-  var menu = document.getElementById("cal-menu");
-  function apriCalendario(e) {
-    menu.querySelector(".cal-titolo").textContent = e.titolo;
-    menu.querySelector(".cal-google").href = linkGoogle(e);
-    var apple = menu.querySelector(".cal-apple");
-    apple.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(testoIcs(e));
-    apple.setAttribute("download", "hemper-" + ymd(e.data) + ".ics");
+  /* Un tocco sull'evento: iPhone/iPad -> Apple Calendar (file cal-AAAAMMGG.ics sul sito,
+     o quello creato al volo se manca); Android e computer -> Google Calendar. */
+  var APPLE = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+              (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  function impostaCalendario(a, e) {
+    if (!APPLE) { a.href = linkGoogle(e); a.target = "_blank"; a.rel = "noopener"; return; }
+    a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(testoIcs(e));
+    a.setAttribute("download", "hemper-" + ymd(e.data) + ".ics");
     var file = "cal-" + ymd(e.data) + ".ics";
     fetch(file, { method: "HEAD" }).then(function (r) {
-      if (r.ok) { apple.href = file; apple.removeAttribute("download"); }
+      if (r.ok) { a.href = file; a.removeAttribute("download"); }
     }).catch(function () {});
-    menu.hidden = false;
   }
-  menu.addEventListener("click", function (ev) {
-    if (ev.target === menu || ev.target.closest(".cal-chiudi") || ev.target.closest(".cal-scelta a")) {
-      setTimeout(function () { menu.hidden = true; }, 50);
-    }
-  });
+
 
 
   fetch(URL_DATI).then(function (r) { return r.text(); }).then(function (t) {
