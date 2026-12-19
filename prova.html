@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #111;
@@ -29,7 +29,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
   body {
-    font-family: "Syne", system-ui, sans-serif;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
     color: var(--ink);
     background: #27968a;
     min-height: 100vh;
@@ -183,14 +183,12 @@
   .eventi h2, .sezione h2 { display: block; margin-left: 0; }
   .passati .tutte { display: block; width: max-content; }
   /* Menu: sezioni a tendina che escono dal pulsante "Menu", chiuse, una sotto l'altra */
-  .menu-sezioni { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+  .menu-sezioni { display: flex; flex-direction: column; gap: 34px; margin-top: 34px; }
   .menu-sezioni[hidden] { display: none; }
-  .sez summary { list-style: none; cursor: pointer; display: block; width: max-content; }
-  .sez summary::-webkit-details-marker { display: none; }
-  .sez .pill { display: block; box-sizing: border-box; width: 172px; height: 36px; line-height: 32px; padding: 0 12px;
+  .sez .pill { margin: 0; display: block; box-sizing: border-box; width: 172px; height: 36px; line-height: 32px; padding: 0 12px;
     text-align: center; white-space: nowrap; font-size: 15px; font-weight: 700;
     background: var(--accent); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); }
-  .sez-corpo { padding: 14px 0 10px; }
+  .sez-corpo { padding: 14px 0 0; }
   .sez h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin: 18px 0 10px;
     color: var(--card); text-shadow: 0 1px 2px rgba(0,0,0,.7); }
   .sez h3:first-child { margin-top: 0; }
@@ -235,19 +233,18 @@
   .evento .poster img { border: 1.5px solid rgba(255, 255, 255, .8); }
   .passati li + li { border-top: 1px solid rgba(255, 255, 255, .25); }
   .player-scheda small, .passati .cosa small, .about-card p:last-child { opacity: .85; }
-  .sez[open] .pill { background: rgba(191, 227, 214, .34); }
   .sez { scroll-margin-top: 84px; }
   /* menu a tutto schermo */
   .menu-velo { position: fixed; inset: 0; z-index: 25; padding: 96px 24px 32px; overflow-y: auto;
-    background: rgba(10, 32, 28, .38);
-    -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
+    background: rgba(10, 32, 28, .30);
+    -webkit-backdrop-filter: blur(7px) saturate(140%); backdrop-filter: blur(7px) saturate(140%);
     opacity: 0; transition: opacity .3s ease; }
   .menu-velo[hidden] { display: none; }
   .menu-velo.aperto { opacity: 1; }
   .menu-voci { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
   .menu-voci a { display: block; padding: 8px 0; color: #fff; text-decoration: none;
-    font-size: 26px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, .45);
+    font-size: 26px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .7);
     opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
   .menu-velo.aperto .menu-voci a { opacity: 1; transform: none; }
   .menu-voci a[hidden] { display: none; }
@@ -294,10 +291,10 @@
     <ul id="eventi-lista"></ul>
   </section>
 
-  <!-- Sezioni a tendina: si aprono toccando l'etichetta o la voce del menu -->
+  <!-- Sezioni sempre aperte, una sotto l'altra; il menu a tutto schermo porta a ognuna -->
   <div class="menu-sezioni" id="menu-sezioni">
-    <details class="sez" id="about">
-      <summary><span class="pill">About</span></summary>
+    <section class="sez" id="about">
+      <h2 class="pill">About</h2>
       <div class="sez-corpo">
 
     <div class="about-card">
@@ -310,9 +307,9 @@
       <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
     </div>
       </div>
-    </details>
-    <details class="sez" id="music">
-      <summary><span class="pill">Music</span></summary>
+    </section>
+    <section class="sez" id="music">
+      <h2 class="pill">Music</h2>
       <div class="sez-corpo">
         <h3>Latest mix</h3>
     <!-- Ultimo mix su Mixcloud: per cambiarlo, cambia data-feed, aria-label, titolo e durata -->
@@ -341,9 +338,9 @@
       Bandcamp</a></li>
     </ul>
       </div>
-    </details>
-    <details class="sez" id="projects">
-      <summary><span class="pill">Projects</span></summary>
+    </section>
+    <section class="sez" id="projects">
+      <h2 class="pill">Projects</h2>
       <div class="sez-corpo">
     <ul class="links">
     <li><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">
@@ -354,16 +351,16 @@
       Hemper Home – Instagram channel</a></li>
     </ul>
       </div>
-    </details>
-    <details class="sez passati" id="passati">
-      <summary><span class="pill">Past shows</span></summary>
+    </section>
+    <section class="sez passati" id="passati">
+      <h2 class="pill">Past shows</h2>
       <div class="sez-corpo">
       <ul id="passati-lista"></ul>
       <button type="button" class="tutte" id="passati-tutte" hidden>All past shows ▾</button>
       </div>
-    </details>
-    <details class="sez" id="booking">
-      <summary><span class="pill">Booking</span></summary>
+    </section>
+    <section class="sez" id="booking">
+      <h2 class="pill">Booking</h2>
       <div class="sez-corpo">
 
     <div class="booking-righe">
@@ -375,9 +372,9 @@
         WhatsApp</a>
     </div>
       </div>
-    </details>
-    <details class="sez" id="instagram">
-      <summary><span class="pill">Instagram</span></summary>
+    </section>
+    <section class="sez" id="instagram">
+      <h2 class="pill">Instagram</h2>
       <div class="sez-corpo">
     <ul class="links">
     <li><a href="https://instagram.com/hemperdj" target="_blank" rel="noopener">
@@ -385,7 +382,7 @@
       @hemperdj</a></li>
     </ul>
       </div>
-    </details>
+    </section>
   </div>
 
   <footer>© Hemper · Turin</footer>
