@@ -1,14 +1,21 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hemper · Global grooves & record digging</title>
 <meta name="description" content="Hemper – DJ, Turin. Global grooves & record digging.">
-<meta property="og:title" content="Hemper">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hemperdj.com/">
+<meta property="og:title" content="Hemper · DJ">
 <meta property="og:description" content="Global grooves & record digging · Turin">
-<meta property="og:image" content="avatar.jpg">
-<link rel="icon" href="avatar.jpg">
+<meta property="og:image" content="https://hemperdj.com/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap" rel="stylesheet">
@@ -88,6 +95,15 @@
   .evento { position: relative; cursor: pointer; }
   .evento:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
   .evento .cal { position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+  .evento .cal-ico { flex: 0 0 auto; width: 22px; height: 22px; opacity: .65; }
+  .evento .cal-ico svg { width: 100%; height: 100%; display: block; }
+  .booking-righe { display: flex; gap: 12px; }
+  .booking-righe a { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 58px; padding: 8px 12px; font-size: 14px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s; }
+  .booking-righe a:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  .booking-righe svg { flex: 0 0 22px; width: 22px; height: 22px; }
   .evento .vai { position: relative; z-index: 2; flex: 0 0 auto; padding: 4px 10px; font-size: 12px; color: var(--ink);
     text-decoration: none; background: var(--accent); border: 2px solid var(--ink); border-radius: 999px; }
   .evento .giorno {
@@ -134,6 +150,18 @@
     <ul id="eventi-lista"></ul>
   </section>
 
+  <section class="sezione booking" aria-labelledby="sez-booking">
+    <h2 id="sez-booking">Booking</h2>
+    <div class="booking-righe">
+      <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
+        Email</a>
+      <a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        WhatsApp</a>
+    </div>
+  </section>
+
   <section class="sezione" aria-labelledby="sez-radio">
     <h2 id="sez-radio">Radio &amp; mixes</h2>
     <ul class="links">
@@ -142,7 +170,7 @@
       Gold Jam Mine – resident @ RBL Radio</a></li>
     <li><a href="https://www.mixcloud.com/hempermusic" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 18.8 9.5 4.75 4.75 0 0 1 18 19z"/></svg>
-      Mix su Mixcloud</a></li>
+      Mixes on Mixcloud</a></li>
     </ul>
   </section>
 
@@ -166,7 +194,7 @@
       Gran Bei Dischi – Hemper &amp; Blaffert</a></li>
     <li><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
-      Hemper Home – canale Instagram</a></li>
+      Hemper Home – Instagram channel</a></li>
     </ul>
   </section>
 
@@ -230,6 +258,9 @@
       var dove = [e.locale, e.citta, inizio].filter(Boolean).join(" · ");
       if (dove) info.appendChild(el("span", "dove", dove));
       box.appendChild(g); box.appendChild(info); box.appendChild(cal);
+      var ico = el("span", "cal-ico"); ico.setAttribute("aria-hidden", "true");
+      ico.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
+      box.appendChild(ico);
       if (e.link) {
         var vai = el("a", "vai", "info ↗");
         vai.href = e.link; vai.target = "_blank"; vai.rel = "noopener";
