@@ -258,6 +258,10 @@
 .mix-wrap .mix-card{position:relative;z-index:1}
 .el-disco{right:-6px;top:-58px;width:120px;z-index:0}
 .menu-voci{position:relative}
+.menu-voci{gap:2px}
+.menu-voci .sotto{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:-4px 0 6px}
+.menu-voci .sotto a{font-size:14px;font-weight:600;letter-spacing:.08em;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.55)}
+.sez h3{scroll-margin-top:84px}
 .menu-fenicottero{position:absolute;right:-24px;top:0;bottom:0;height:100%;width:auto;max-width:calc(100% + 24px - 244px);object-fit:contain;object-position:right bottom;pointer-events:none;opacity:0;transform:translateX(40px) scaleX(-1);transition:opacity .6s ease .35s,transform .6s ease .35s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .menu-velo.aperto .menu-fenicottero{opacity:1;transform:scaleX(-1)}
 </style>
@@ -276,7 +280,9 @@
   <nav class="menu-voci" aria-label="Sections">
     <a href="#about">About</a>
     <a href="#music">Music</a>
+    <div class="sotto"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div>
     <a href="#projects">Projects</a>
+    <div class="sotto"><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">Gran Bei Dischi</a><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">Hemper Home</a></div>
     <a href="#passati">Past shows</a>
     <a href="#booking">Booking</a>
     <a href="#instagram">Instagram</a>
@@ -318,14 +324,14 @@
     <section class="sez" id="music">
       <h2 class="pill">Music</h2>
       <div class="sez-corpo">
-        <h3>Latest mix</h3>
+        <h3 id="latest-mix">Latest mix</h3>
         <!-- Ultimo mix: per cambiarlo, cambia la foto (mix-*.jpg), il testo alt e il percorso dopo feed= -->
-        <div class="mix-wrap"><img class="el el-disco" src="el-disco.webp" alt=""><div class="mix-card">
+        <div class="mix-wrap"><div class="mix-card">
           <img src="mix-tono.jpg" alt="Hemper live @ Tono, Turin" loading="lazy" width="900" height="900">
           <iframe title="Hemper @ Tono, Torino – 18.10.2026 (Mixcloud)" loading="lazy" width="100%" height="120" frameborder="0" allow="autoplay"
             src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;hide_artwork=1&amp;light=1&amp;feed=%2Fhempermusic%2Fhemper-tono-torino-18102026%2F"></iframe>
         </div></div>
-        <h3>Radio &amp; mixes</h3>
+        <h3 id="radio">Radio &amp; mixes</h3>
     <ul class="links">
     <li><a href="https://rbl.media/radio/resident/gold-jam-mine" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7l10-4"/><circle cx="15" cy="13.5" r="2.5"/><path d="M6 11h4M6 14h4M6 17h4"/></svg>
@@ -334,7 +340,7 @@
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 18.8 9.5 4.75 4.75 0 0 1 18 19z"/></svg>
       Mixes on Mixcloud</a></li>
     </ul>
-        <h3>Listen &amp; dig</h3>
+        <h3 id="listen">Listen &amp; dig</h3>
     <ul class="links">
     <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -403,7 +409,8 @@
   var voci = [].slice.call(velo.querySelectorAll(".menu-voci a"));
   function apri() {
     voci.forEach(function (a) {
-      var sez = document.querySelector(a.getAttribute("href"));
+      var h = a.getAttribute("href"); if (h.charAt(0) !== "#") return;
+      var sez = document.querySelector(h);
       a.hidden = !sez || sez.hidden;
     });
     var vis = voci.filter(function (a) { return !a.hidden; });
@@ -435,6 +442,7 @@
   btn.addEventListener("click", function () { btn.getAttribute("aria-expanded") === "true" ? chiudi() : apri(); });
   voci.forEach(function (a) {
     a.addEventListener("click", function (ev) {
+      if (a.getAttribute("href").charAt(0) !== "#") { chiudi(); return; }
       ev.preventDefault();
       var sez = document.querySelector(a.getAttribute("href"));
       chiudi();
