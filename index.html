@@ -260,12 +260,17 @@
     var f = new Date(e.data); f.setDate(f.getDate() + 1);
     return { inizio: ymd(e.data), fine: ymd(f), ore: false };
   }
-  function luogo(e) { return [e.locale, e.citta].filter(Boolean).join(", "); }
-  function nota(e) { return "hemperdj.com" + (e.link ? " · " + e.link : ""); }
+  /* Nel calendario: "Titolo calendario" del foglio (se c'è) e la città in italiano, così le mappe la trovano */
+  function titoloCal(e) { return e.titoloCal || e.titolo; }
+  function luogo(e) {
+    var citta = /^turin$/i.test(e.citta || "") ? "Torino" : e.citta;
+    return [e.locale, citta].filter(Boolean).join(", ");
+  }
+  function nota(e) { return (e.titoloCal ? e.titolo + " · " : "") + "hemperdj.com" + (e.link ? " · " + e.link : ""); }
   function linkGoogle(e) {
     var t = tempi(e);
     return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-      "&text=" + encodeURIComponent(e.titolo) + "&dates=" + t.inizio + "/" + t.fine +
+      "&text=" + encodeURIComponent(titoloCal(e)) + "&dates=" + t.inizio + "/" + t.fine +
       (t.ore ? "&ctz=Europe/Rome" : "") + "&location=" + encodeURIComponent(luogo(e)) +
       "&details=" + encodeURIComponent(nota(e));
   }
@@ -280,7 +285,7 @@
       "UID:" + ymd(e.data) + "-" + e.titolo.replace(/\W+/g, "").toLowerCase() + "@hemperdj.com",
       "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
       "DTSTART" + tz + t.inizio, "DTEND" + tz + t.fine,
-      "SUMMARY:" + esc(e.titolo), "LOCATION:" + esc(luogo(e)), "DESCRIPTION:" + esc(nota(e)),
+      "SUMMARY:" + esc(titoloCal(e)), "LOCATION:" + esc(luogo(e)), "DESCRIPTION:" + esc(nota(e)),
       "END:VEVENT", "END:VCALENDAR"]).join("\r\n");
   }
 
@@ -305,13 +310,15 @@
     var cols = json.table.cols.map(function (c) { return (c.label || "").trim().toLowerCase(); });
     function idx(nome) { return cols.indexOf(nome); }
     var I = { data: idx("data"), ora: idx("ora"), titolo: idx("titolo"), locale: idx("locale"),
-              citta: idx("città") >= 0 ? idx("città") : idx("citta"), link: idx("link"), locandina: idx("locandina") };
+              citta: idx("città") >= 0 ? idx("città") : idx("citta"), link: idx("link"), locandina: idx("locandina"),
+              titoloCal: idx("titolo calendario") };
     var eventi = json.table.rows.map(function (r) {
       var c = r.c || [];
       return {
         data: leggiData(c[I.data]), ora: testo(c[I.ora]), titolo: testo(c[I.titolo]),
         locale: testo(c[I.locale]), citta: testo(c[I.citta]),
-        link: linkSicuro(testo(c[I.link])), locandina: immagine(testo(c[I.locandina]))
+        link: linkSicuro(testo(c[I.link])), locandina: immagine(testo(c[I.locandina])),
+        titoloCal: testo(c[I.titoloCal])
       };
     });
     mostra(eventi);
