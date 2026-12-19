@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemper · Global grooves & record digging</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Hemper – DJ, Turin. Global grooves & record digging.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hemperdj.com/">
+<meta property="og:title" content="Hemper · DJ">
+<meta property="og:description" content="Global grooves & record digging · Turin">
+<meta property="og:image" content="https://hemperdj.com/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111;
+    --card: #f6ecd9;   /* crema: pulsanti */
+    --accent: #bfe3d6; /* verde acqua: riquadro, date, etichette */
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Arvo", Georgia, serif;
+    color: var(--ink);
+    background: #27968a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 92px 16px 40px;
+  }
+  /* Sfondo: ritaglio del tessuto wax dello shooting.
+     Per cambiarlo metti "tessuto-foglie.jpg" oppure "tessuto-spirali.jpg" */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: #0f4f4a url("tessuto-foglie.jpg") center / cover no-repeat;
+  }
+  main { width: 100%; max-width: 580px; text-align: center; }
+
+  .avatar {
+    width: 96px; height: 96px; border-radius: 50%;
+    object-fit: cover; display: block; margin: 0 auto 16px;
+  }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .bio { font-size: 15px; margin: 0 0 16px; }
+  .profile {
+    display: inline-block; padding: 20px 28px 6px; margin-bottom: 24px;
+    background: var(--accent); border: 2px solid var(--ink);
+    border-radius: 28px; box-shadow: 5px 5px 0 var(--ink);
+  }
+  .profile .socials { margin-bottom: 14px; }
+
+  .socials { display: flex; justify-content: center; gap: 22px; margin-bottom: 30px; }
+  .socials a { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; color: var(--ink); border-radius: 8px; transition: transform .15s; }
+  .socials a:hover { transform: scale(1.12); }
+  .socials svg { width: 38px; height: 38px; }
+
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .links a {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 58px; padding: 12px 56px;
+    background: var(--card); color: var(--ink);
+    text-decoration: none; font-size: 15px; line-height: 1.3;
+    border: 2px solid var(--ink); border-radius: 999px;
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .links a:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  .links a:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .links svg { position: absolute; left: 18px; width: 24px; height: 24px; }
+
+  /* Prossime date: lette dal foglio Google "Eventi Hemper" */
+  .eventi, .sezione { margin: 0 0 28px; }
+  .eventi[hidden] { display: none; }
+  /* tre blocchi: date · musica · chi sei — più spazio prima di musica e di About */
+  .sezione.mix, .sezione.about { margin-top: 52px; }
+  .eventi h2, .sezione h2 {
+    display: inline-block; margin: 0 0 14px; padding: 6px 16px; font-size: 15px;
+    background: var(--accent); border: 2px solid var(--ink); border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  /* tutte le etichette delle sezioni: stessa larghezza e altezza, testo centrato */
+  .eventi h2, .sezione h2 {
+    box-sizing: border-box; width: 172px; height: 36px; padding: 0 12px; line-height: 32px;
+    text-align: center; white-space: nowrap; font-size: 15px; font-weight: 700;
+  }
+  /* scheda del mix in stile sito: al tocco diventa il vero player Mixcloud */
+  .about-card { margin-top: 14px; background: var(--card); border: 2px solid var(--ink); border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--ink); overflow: hidden; text-align: left; }
+  .about-card img { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--ink); }
+  .about-card p { margin: 12px 16px; font-size: 14px; line-height: 1.5; }
+  .about-card p:last-child { margin-bottom: 16px; opacity: .8; }
+  .player-scheda { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px;
+    min-height: 58px; padding: 6px 16px 6px 8px; background: var(--card); color: var(--ink); cursor: pointer;
+    border: 2px solid var(--ink); border-radius: 999px; box-shadow: 5px 5px 0 var(--ink); text-align: left;
+    font-family: inherit; transition: transform .12s, box-shadow .12s; }
+  .player-scheda:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .player-scheda .play { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); border: 2px solid var(--ink); }
+  .player-scheda .play svg { width: 20px; height: 20px; margin-left: 2px; }
+  .player-scheda .mix-testo { min-width: 0; display: flex; flex-direction: column; }
+  .player-scheda .mix-titolo { font-weight: 700; font-size: 15px; line-height: 1.2; }
+  .player-scheda small { font-size: 13px; opacity: .7; }
+  .player { margin: 0; background: #fff; border: 2px solid var(--ink); border-radius: 18px;
+    box-shadow: 4px 4px 0 var(--ink); overflow: hidden; line-height: 0; }
+  .player iframe { display: block; border: 0; }
+  .passati[hidden] { display: none; }
+  .passati .quando { text-transform: capitalize; }
+  .passati ul {
+    list-style: none; margin: 0; padding: 4px 16px; text-align: left;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 18px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .passati li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; font-size: 14px; }
+  .passati li + li { border-top: 1px solid rgba(17,17,17,.2); }
+  .passati .quando { flex: 0 0 86px; font-weight: 700; white-space: nowrap; }
+  .passati .cosa { flex: 1; min-width: 0; }
+  .passati .cosa small { display: block; opacity: .7; font-size: 13px; }
+  .passati button.cosa { all: unset; flex: 1; min-width: 0; cursor: pointer; }
+  .passati button.cosa .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .eventi ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .evento {
+    display: flex; align-items: center; gap: 12px; text-align: left;
+    min-height: 58px; padding: 6px 10px; background: var(--card); color: var(--ink); text-decoration: none;
+    border: 2px solid var(--ink); border-radius: 999px; box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .evento { position: relative; cursor: pointer; }
+  .evento:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  .evento .cal { position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+  .evento .cal-ico { flex: 0 0 auto; width: 22px; height: 22px; opacity: .65; }
+  .evento .cal-ico svg { width: 100%; height: 100%; display: block; }
+  .booking-righe { display: flex; gap: 12px; }
+  .booking-righe a { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 58px; padding: 8px 12px; font-size: 14px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s; }
+  .booking-righe a:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  .booking-righe svg { flex: 0 0 22px; width: 22px; height: 22px; }
+  .evento .vai { position: relative; z-index: 2; flex: 0 0 auto; padding: 4px 10px; font-size: 12px; color: var(--ink);
+    text-decoration: none; background: var(--accent); border: 2px solid var(--ink); border-radius: 999px; }
+  .evento .giorno {
+    flex: 0 0 auto; display: flex; align-items: baseline; gap: 4px; padding: 5px 12px;
+    background: var(--accent); border: 2px solid var(--ink); border-radius: 999px; line-height: 1;
+  }
+  .giorno .num { font-size: 18px; font-weight: 700; }
+  .giorno .mese { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .evento .info { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; }
+  .info .titolo { font-weight: 700; font-size: 14px; line-height: 1.2; }
+  .info .dove { font-size: 12px; }
+  .evento .poster { position: relative; z-index: 2; flex: 0 0 auto; padding: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; }
+  .evento .poster img { width: 38px; height: 38px; object-fit: cover; border-radius: 50%; border: 2px solid var(--ink); }
+  .poster-vista { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+    padding: 16px; background: rgba(0, 0, 0, .85); cursor: zoom-out; }
+  .poster-vista[hidden] { display: none; }
+  .poster-vista img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+
+  /* barra in alto con menu a tendina a destra */
+  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 64px;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+    background: var(--card); border-bottom: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+  .marchio { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;
+    font-weight: 700; font-size: 19px; }
+  .marchio img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ink); object-fit: cover; }
+  .menu-btn { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 7px 14px;
+    font-family: inherit; font-weight: 700; font-size: 15px; background: var(--accent);
+    border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); }
+  .hamb { display: flex; flex-direction: column; gap: 3px; }
+  .hamb i { display: block; width: 16px; height: 2px; background: var(--ink); transition: transform .2s, opacity .2s; }
+  .menu-btn[aria-expanded="true"] .hamb i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .hamb i:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] .hamb i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+  .menu-tendina { position: absolute; top: 72px; right: 12px; width: 220px; display: flex; flex-direction: column;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink);
+    overflow: hidden; }
+  .menu-tendina[hidden] { display: none; }
+  .menu-tendina a { padding: 13px 18px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px; text-align: left; }
+  .menu-tendina a + a { border-top: 1px solid rgba(17,17,17,.2); }
+  .menu-tendina a:hover { background: var(--accent); }
+  .ancora, .eventi, .sezione { scroll-margin-top: 84px; }
+  html { scroll-behavior: smooth; }
+  #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
+  .passati .tutte { all: unset; cursor: pointer; margin-top: 14px; display: inline-block; padding: 6px 16px;
+    font-family: inherit; font-size: 14px; font-weight: 700; background: var(--card);
+    border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); }
+  .passati .tutte[hidden] { display: none; }
+  footer { display: inline-block; margin-top: 36px; font-size: 12px; padding: 6px 14px; border-radius: 999px; background: var(--card); border: 2px solid var(--ink); }
+  #avviso-safari { position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 160%);
+    width: min(92vw, 420px); background: var(--card); border: 2px solid var(--ink); border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--ink); padding: 12px 16px; font-size: 14px; line-height: 1.4;
+    text-align: center; z-index: 50; transition: transform .25s ease; }
+  #avviso-safari.su { transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Menu">
+  <a class="marchio" href="#top"><img src="avatar.jpg" alt=""><span>Hemper</span></a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-tendina">
+    <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
+  </button>
+  <div class="menu-tendina" id="menu-tendina" hidden>
+    <a href="#shows">Shows</a>
+    <a href="#music">Music</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#booking">Booking</a>
+    <a href="https://instagram.com/hemperdj" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+</nav>
+<main id="top">
+  <header class="profile">
+  <img class="avatar" src="avatar.jpg" alt="Hemper">
+  <h1>Hemper</h1>
+  <p class="bio">Global grooves &amp; record digging</p>
+
+  <nav class="socials" aria-label="Contatti">
+    <a href="https://instagram.com/hemperdj" aria-label="Instagram" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </nav>
+  </header>
+
+  <div id="shows" class="ancora"></div>
+  <section class="eventi" id="eventi" hidden aria-labelledby="eventi-titolo">
+    <h2 id="eventi-titolo">Next shows</h2>
+    <ul id="eventi-lista"></ul>
+  </section>
+
+  <section class="sezione passati" id="passati" hidden>
+    <h2>Past shows</h2>
+      <ul id="passati-lista"></ul>
+      <button type="button" class="tutte" id="passati-tutte" hidden>All past shows ▾</button>
+  </section>
+
+  <section class="sezione mix" id="music" aria-labelledby="sez-mix">
+    <h2 id="sez-mix">Latest mix</h2>
+    <!-- Ultimo mix su Mixcloud: per cambiarlo, cambia data-feed, aria-label, titolo e durata -->
+    <button type="button" class="player-scheda" data-feed="/hempermusic/hemper-tono-torino-18102026/"
+      aria-label="Play: Hemper @ Tono, Torino – 18.10.2026">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      <span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span>
+        <small>Mixcloud · 3 h 12'</small></span>
+    </button>
+  </section>
+
+  <section class="sezione" id="sez-radio">
+    <h2>Radio &amp; mixes</h2>
+    <ul class="links">
+    <li><a href="https://rbl.media/radio/resident/gold-jam-mine" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7l10-4"/><circle cx="15" cy="13.5" r="2.5"/><path d="M6 11h4M6 14h4M6 17h4"/></svg>
+      Gold Jam Mine – resident @ RBL Radio</a></li>
+    <li><a href="https://www.mixcloud.com/hempermusic" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 18.8 9.5 4.75 4.75 0 0 1 18 19z"/></svg>
+      Mixes on Mixcloud</a></li>
+    </ul>
+  </section>
+
+  <section class="sezione" id="sez-listen">
+    <h2>Listen &amp; dig</h2>
+    <ul class="links">
+    <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Playlist Spotify</a></li>
+    <li><a href="https://bandcamp.com/hemperdj" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6h14l-8 12H0z"/></svg>
+      Bandcamp</a></li>
+    </ul>
+  </section>
+
+  <section class="sezione about" id="about">
+    <h2>About</h2>
+    <div class="about-card">
+      <img src="about.jpg" alt="Hemper holding a record" loading="lazy" width="800" height="1000">
+      <p>Turin-based DJ and record digger. Raised on American Black music, Hemper found his groove in the
+        rhythms of Central and South America, and keeps digging for rare compilations from West Africa.</p>
+      <p>He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda
+        Larga and resident DJ and A&amp;R at the Comala community hub. Today he hosts
+        Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
+      <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
+    </div>
+  </section>
+
+  <section class="sezione" id="projects">
+    <h2>Projects</h2>
+    <ul class="links">
+    <li><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v3M18 12a6 6 0 0 1-3 5.2"/></svg>
+      Gran Bei Dischi – Hemper &amp; Blaffert</a></li>
+    <li><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      Hemper Home – Instagram channel</a></li>
+    </ul>
+  </section>
+
+  <section class="sezione booking" id="booking" aria-labelledby="sez-booking">
+    <h2 id="sez-booking">Booking</h2>
+    <div class="booking-righe">
+      <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
+        Email</a>
+      <a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>© Hemper · Turin</footer>
+  <div id="poster-vista" class="poster-vista" hidden role="dialog" aria-label="Poster"><img alt=""></div>
+</main>
+<script>
+/* Menu a tendina in alto a destra */
+(function () {
+  var btn = document.querySelector(".menu-btn"), menu = document.getElementById("menu-tendina");
+  function chiudi() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+  btn.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    var apri = menu.hidden; menu.hidden = !apri; btn.setAttribute("aria-expanded", String(apri));
+  });
+  menu.addEventListener("click", function (ev) { if (ev.target.closest("a")) chiudi(); });
+  document.addEventListener("click", function (ev) { if (!menu.hidden && !ev.target.closest(".topbar")) chiudi(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") chiudi(); });
+})();
+</script>
+<script>
+/* Eventi dal foglio Google "Eventi Hemper (sito hemperdj.com)".
+   Colonne: Data | Ora | Titolo | Locale | Città | Link | Locandina
+   Le date passate vengono nascoste da sole. */
+(function () {
+  var FOGLIO = "1MD74It4lwriAn2XJKZXPI-HAAPbMbr-1IZ1EvbG1GQE";
+  var URL_DATI = "https://docs.google.com/spreadsheets/d/" + FOGLIO + "/gviz/tq?tqx=out:json&headers=1";
+  var MESI = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+
+  function leggiData(cella) {
+    if (!cella || cella.v == null) return null;
+    var v = String(cella.v), m;
+    if ((m = v.match(/^Date\((\d+),(\d+),(\d+)/))) return new Date(+m[1], +m[2], +m[3]);
+    if ((m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], m[2] - 1, +m[3]);
+    if ((m = v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/))) {
+      var y = +m[3]; if (y < 100) y += 2000;
+      return new Date(y, m[2] - 1, +m[1]);
+    }
+    return null;
+  }
+  function testo(cella) { return cella && cella.v != null ? String(cella.f || cella.v).trim() : ""; }
+  function linkSicuro(s) { return /^https?:\/\//i.test(s) ? s : ""; }
+  function immagine(s) {
+    s = linkSicuro(s); if (!s) return "";
+    var m = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/);
+    return m ? "https://lh3.googleusercontent.com/d/" + m[1] : s;
+  }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt) e.textContent = txt;
+    return e;
+  }
+
+  /* Past shows: le date passate del foglio, dalla più recente; si apre a tendina */
+  /* chiudendo "Past shows" dopo aver scorso, si torna all'inizio della sezione */
+  function mostraPassati(tutti, oggi) {
+    var passati = tutti.filter(function (e) {
+      return e.data && e.data < oggi && e.titolo && !/^esempio/i.test(e.titolo);
+    }).sort(function (a, b) { return b.data - a.data; });
+    var lista = document.getElementById("passati-lista");
+    lista.textContent = "";
+    passati.forEach(function (e) {
+      var li = el("li");
+      var d = e.data;
+      li.appendChild(el("span", "quando", d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear()));
+      var cosa = el(e.locandina ? "button" : "span", "cosa");
+      cosa.appendChild(el("span", "t", e.titolo));
+      var dove = [e.locale, e.citta].filter(Boolean).join(" · ");
+      if (dove) cosa.appendChild(el("small", "", dove));
+      if (e.locandina) {
+        cosa.type = "button";
+        cosa.setAttribute("aria-label", e.titolo + " – show poster");
+        cosa.onclick = (function (src, alt) { return function () { apriPoster(src, alt); }; })(e.locandina, "Poster " + e.titolo);
+      }
+      li.appendChild(cosa); lista.appendChild(li);
+    });
+    document.getElementById("passati").hidden = passati.length === 0;
+    var tutte = document.getElementById("passati-tutte");
+    tutte.hidden = passati.length <= 6;
+    tutte.onclick = function () {
+      var aperte = lista.classList.toggle("tutte-visibili");
+      tutte.textContent = aperte ? "Show less ▴" : "All past shows ▾";
+      if (!aperte) document.getElementById("passati").scrollIntoView({ block: "start" });
+    };
+  }
+
+  function mostra(eventi) {
+    var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    mostraPassati(eventi, oggi);
+    eventi = eventi.filter(function (e) { return e.data && e.data >= oggi && e.titolo; })
+                   .sort(function (a, b) { return a.data - b.data; });
+    var lista = document.getElementById("eventi-lista");
+    lista.textContent = "";
+    eventi.forEach(function (e) {
+      var li = el("li");
+      var box = el("div", "evento");
+      var g = el("div", "giorno");
+      g.appendChild(el("span", "num", String(e.data.getDate())));
+      g.appendChild(el("span", "mese", MESI[e.data.getMonth()]));
+      var info = el("div", "info");
+      /* tutta la scheda propone di aggiungere l'evento al calendario */
+      var cal = el("a", "cal");
+      cal.title = "Add to calendar";
+      impostaCalendario(cal, e);
+      cal.setAttribute("aria-label", "Add " + e.titolo + " to your calendar");
+      info.appendChild(el("span", "titolo", e.titolo));
+      var inizio = (e.ora || "").split(/\s*[–—-]\s*/)[0];
+      var dove = [e.locale, e.citta, inizio].filter(Boolean).join(" · ");
+      if (dove) info.appendChild(el("span", "dove", dove));
+      box.appendChild(g); box.appendChild(info); box.appendChild(cal);
+      var ico = el("span", "cal-ico"); ico.setAttribute("aria-hidden", "true");
+      ico.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
+      box.appendChild(ico);
+      if (e.link) {
+        var vai = el("a", "vai", "info ↗");
+        vai.href = e.link; vai.target = "_blank"; vai.rel = "noopener";
+        box.appendChild(vai);
+      }
+      if (e.locandina) {
+        var pb = el("button", "poster"); pb.type = "button";
+        pb.setAttribute("aria-label", "Show poster");
+        var img = el("img"); img.src = e.locandina; img.alt = "Poster " + e.titolo; img.loading = "lazy";
+        img.onerror = function () { pb.remove(); };
+        pb.appendChild(img);
+        pb.onclick = (function (src, alt) { return function () { apriPoster(src, alt); }; })(e.locandina, img.alt);
+        box.appendChild(pb);
+      }
+      li.appendChild(box); lista.appendChild(li);
+    });
+    document.getElementById("eventi").hidden = eventi.length === 0;
+  }
+  window.mostraEventi = mostra;
+
+  /* Locandina a tutto schermo: si chiude toccando ovunque */
+  var vista = document.getElementById("poster-vista");
+  function apriPoster(src, alt) {
+    var i = vista.querySelector("img"); i.src = src; i.alt = alt;
+    vista.hidden = false;
+  }
+  vista.addEventListener("click", function () { vista.hidden = true; });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") vista.hidden = true; });
+
+  /* "Aggiungi al calendario": file .ics (iPhone, Mac, Outlook) o Google Calendar (Android) */
+  function due(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { return d.getFullYear() + due(d.getMonth() + 1) + due(d.getDate()); }
+  function stamp(d) { return ymd(d) + "T" + due(d.getHours()) + due(d.getMinutes()) + "00"; }
+  function orari(e) {
+    var m = (e.ora || "").match(/(\d{1,2})[:.](\d{2})(?:\D+(\d{1,2})[:.](\d{2}))?/);
+    if (!m) return null;
+    var a = new Date(e.data); a.setHours(+m[1], +m[2], 0, 0);
+    var b = new Date(a);
+    if (m[3] != null) { b.setHours(+m[3], +m[4], 0, 0); if (b <= a) b.setDate(b.getDate() + 1); }
+    else b.setHours(a.getHours() + 4);
+    return [a, b];
+  }
+  function esc(t) { return String(t).replace(/([\\,;])/g, "\\$1").replace(/\n/g, "\\n"); }
+  function tempi(e) {
+    var o = orari(e);
+    if (o) return { inizio: stamp(o[0]), fine: stamp(o[1]), ore: true };
+    var f = new Date(e.data); f.setDate(f.getDate() + 1);
+    return { inizio: ymd(e.data), fine: ymd(f), ore: false };
+  }
+  /* Nel calendario: "Titolo calendario" del foglio (se c'è) e la città in italiano, così le mappe la trovano */
+  function titoloCal(e) { return e.titoloCal || e.titolo; }
+  function luogo(e) {
+    var citta = /^turin$/i.test(e.citta || "") ? "Torino" : e.citta;
+    return [e.locale, citta].filter(Boolean).join(", ");
+  }
+  /* Note del calendario: Descrizione (dal foglio), titolo della scheda, link, locandina, sito */
+  function nota(e) {
+    return [e.descrizione, e.titoloCal ? e.titolo : "", e.link,
+            e.locandina ? "Poster: " + e.locandina : "", "hemperdj.com"].filter(Boolean).join("\n");
+  }
+  function linkGoogle(e) {
+    var t = tempi(e);
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(titoloCal(e)) + "&dates=" + t.inizio + "/" + t.fine +
+      (t.ore ? "&ctz=Europe/Rome" : "") + "&location=" + encodeURIComponent(luogo(e)) +
+      "&details=" + encodeURIComponent(nota(e));
+  }
+  function testoIcs(e) {
+    var t = tempi(e), tz = t.ore ? ";TZID=Europe/Rome:" : ";VALUE=DATE:";
+    var fuso = t.ore ? ["BEGIN:VTIMEZONE", "TZID:Europe/Rome",
+      "BEGIN:STANDARD", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU",
+      "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "END:STANDARD",
+      "BEGIN:DAYLIGHT", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU",
+      "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "END:DAYLIGHT", "END:VTIMEZONE"] : [];
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//hemperdj.com//Eventi//IT", "METHOD:PUBLISH"].concat(fuso, ["BEGIN:VEVENT",
+      "UID:" + ymd(e.data) + "-" + e.titolo.replace(/\W+/g, "").toLowerCase() + "@hemperdj.com",
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+      "DTSTART" + tz + t.inizio, "DTEND" + tz + t.fine,
+      "SUMMARY:" + esc(titoloCal(e)), "LOCATION:" + esc(luogo(e)), "DESCRIPTION:" + esc(nota(e)),
+      "END:VEVENT", "END:VCALENDAR"]).join("\r\n");
+  }
+
+  /* Un tocco sull'evento: iPhone/iPad -> Apple Calendar (file cal-AAAAMMGG.ics sul sito,
+     o quello creato al volo se manca); Android e computer -> Google Calendar. */
+  var APPLE = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+              (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  /* Browser interni di Instagram/Facebook/Messenger/TikTok ecc.: su iPhone ignorano i file .ics */
+  var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|TikTok|musical_ly|Snapchat|Twitter/i.test(navigator.userAgent);
+  function avvisoSafari() {
+    var t = document.getElementById("avviso-safari");
+    if (!t) {
+      t = document.createElement("div"); t.id = "avviso-safari"; t.setAttribute("role", "status");
+      t.innerHTML = "To add it to your calendar, open this page in Safari:<br>tap <b>\u2022\u2022\u2022</b> (top right) \u2192 <b>Open in external browser</b>";
+      document.body.appendChild(t);
+      t.addEventListener("click", function () { t.classList.remove("su"); });
+    }
+    t.classList.add("su");
+    clearTimeout(t._timer); t._timer = setTimeout(function () { t.classList.remove("su"); }, 6000);
+  }
+  function impostaCalendario(a, e) {
+    if (!APPLE) { a.href = linkGoogle(e); a.target = "_blank"; a.rel = "noopener"; return; }
+    var file = "cal-" + ymd(e.data) + ".ics";
+    /* iPhone: Apple Calendar. Dentro Instagram & co. il browser interno blocca sia i .ics sia
+       il passaggio a Safari (provato): un tocco mostra per pochi secondi come aprire in Safari. */
+    if (IN_APP) {
+      a.href = "#";
+      a.addEventListener("click", function (ev) { ev.preventDefault(); avvisoSafari(); });
+      return;
+    }
+    a.href = file;
+    fetch(file, { method: "HEAD" }).then(function (r) {
+      if (!r.ok) {   /* manca il file: ripiega su quello creato al volo */
+        a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(testoIcs(e));
+        a.setAttribute("download", "hemper-" + ymd(e.data) + ".ics");
+      }
+    }).catch(function () {});
+  }
+
+
+
+  fetch(URL_DATI).then(function (r) { return r.text(); }).then(function (t) {
+    var json = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+    var cols = json.table.cols.map(function (c) { return (c.label || "").trim().toLowerCase(); });
+    function idx(nome) { return cols.indexOf(nome); }
+    var I = { data: idx("data"), ora: idx("ora"), titolo: idx("titolo"), locale: idx("locale"),
+              citta: idx("città") >= 0 ? idx("città") : idx("citta"), link: idx("link"), locandina: idx("locandina"),
+              titoloCal: idx("titolo calendario"), descrizione: idx("descrizione") };
+    var eventi = json.table.rows.map(function (r) {
+      var c = r.c || [];
+      return {
+        data: leggiData(c[I.data]), ora: testo(c[I.ora]), titolo: testo(c[I.titolo]),
+        locale: testo(c[I.locale]), citta: testo(c[I.citta]),
+        link: linkSicuro(testo(c[I.link])), locandina: immagine(testo(c[I.locandina])),
+        titoloCal: testo(c[I.titoloCal]), descrizione: testo(c[I.descrizione])
+      };
+    });
+    mostra(eventi);
+  }).catch(function () { /* se il foglio non risponde, la sezione resta nascosta */ });
+})();
+</script>
+<script>
+/* Statistiche GoatCounter (hemperdj.goatcounter.com): visite + clic su pulsanti, icone, eventi.
+   Niente cookie, niente dati personali. */
+(function () {
+  function nome(t) {
+    var a = t.closest("a, button"); if (!a) return null;
+    if (a.closest(".booking-righe")) return "booking-" + a.textContent.trim().toLowerCase();
+    if (a.closest(".socials")) return "contatto-" + (a.getAttribute("aria-label") || "").toLowerCase();
+    if (a.classList.contains("cal")) return "calendario-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
+    if (a.classList.contains("poster")) return "locandina-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
+    if (a.classList.contains("vai")) return "info-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
+    if (a.classList.contains("player-scheda")) return "mix-play";
+    if (a.closest(".links")) return "link-" + a.textContent.trim();
+    return null;
+  }
+  document.querySelectorAll(".player-scheda").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = document.createElement("div"); d.className = "player";
+      var f = document.createElement("iframe");
+      f.title = b.getAttribute("aria-label") + " (Mixcloud)"; f.width = "100%"; f.height = "60";
+      f.setAttribute("frameborder", "0"); f.allow = "autoplay";
+      f.src = "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&hide_artwork=1&mini=1&light=1&autoplay=1&feed=" +
+        encodeURIComponent(b.dataset.feed);
+      d.appendChild(f);
+      setTimeout(function () { b.replaceWith(d); }, 0);
+    });
+  });
+  document.addEventListener("click", function (ev) {
+    var n = nome(ev.target);
+    if (n && window.goatcounter && window.goatcounter.count)
+      window.goatcounter.count({ path: n.replace(/\s+/g, " ").trim(), title: n, event: true });
+  }, true);
+})();
+</script>
+<script>
+/* hemperdj.com/#nocount  -> questo browser non viene più contato (lo usa Hemper sui suoi dispositivi)
+   hemperdj.com/#count    -> torna a contarlo */
+(function () {
+  var h = location.hash;
+  if (h === "#nocount" || h === "#count") {
+    try {
+      if (h === "#nocount") localStorage.setItem("skipgc", "t"); else localStorage.removeItem("skipgc");
+      alert(h === "#nocount" ? "OK: this browser won't be counted any more." : "OK: this browser is counted again.");
+    } catch (e) {}
+    history.replaceState(null, "", location.pathname);
+  }
+})();
+</script>
+<script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
