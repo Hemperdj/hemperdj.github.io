@@ -455,10 +455,12 @@
     a.addEventListener("click", function (ev) {
       if (a.getAttribute("href").charAt(0) !== "#") { chiudi(); return; }
       ev.preventDefault();
-      /* Music e Projects: il primo tocco apre le sottosezioni, il secondo porta alla sezione */
-      if (sotto && !sotto.classList.contains("aperta")) {
+      /* Music e Projects: un tocco apre le sottosezioni, un altro le richiude (senza spostare la pagina) */
+      if (sotto) {
+        var eraAperta = sotto.classList.contains("aperta");
         [].forEach.call(velo.querySelectorAll(".sotto.aperta"), function (x) { x.classList.remove("aperta"); x.previousElementSibling.classList.remove("su"); });
-        sotto.classList.add("aperta"); a.classList.add("su"); return;
+        if (!eraAperta) { sotto.classList.add("aperta"); a.classList.add("su"); }
+        return;
       }
       var sez = document.querySelector(a.getAttribute("href"));
       chiudi();
