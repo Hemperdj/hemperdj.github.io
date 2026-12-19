@@ -80,7 +80,7 @@
   .eventi, .sezione { margin: 0 0 28px; }
   .eventi[hidden] { display: none; }
   /* tre blocchi: date · musica · chi sei — più spazio prima di musica e di About */
-  .sezione.mix, .sezione.about { margin-top: 52px; }
+  #about, #music, #projects, #passati, #booking { margin-top: 40px; }
   .eventi h2, .sezione h2 {
     display: inline-block; margin: 0 0 14px; padding: 6px 16px; font-size: 15px;
     background: var(--accent); border: 2px solid var(--ink); border-radius: 999px;
@@ -192,6 +192,14 @@
   .menu-tendina.aperto .menu-voci a { opacity: 1; transform: none; }
   .ancora, .eventi, .sezione { scroll-margin-top: 84px; }
   .ancora { height: 0; }
+  main { text-align: left; }
+  .eventi h2, .sezione h2 { display: block; margin-left: 0; }
+  .passati .tutte { display: block; width: max-content; }
+  /* le sezioni "escono dal menu": entrano da sinistra, una sotto l'altra, mentre scorri */
+  .js .entra { opacity: 0; transform: translateX(-40px) rotate(-2deg); }
+  .js .entra.visibile { opacity: 1; transform: none;
+    transition: opacity .45s ease, transform .55s cubic-bezier(.3,1.4,.5,1); }
+  @media (prefers-reduced-motion: reduce) { .js .entra { opacity: 1; transform: none; } }
   html { scroll-behavior: smooth; }
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
   .passati .tutte { all: unset; cursor: pointer; margin-top: 14px; display: inline-block; padding: 6px 16px;
@@ -215,37 +223,32 @@
     </button>
   </div>
   <div class="menu-tendina" id="menu-tendina"><div><div class="menu-voci">
-    <a href="#shows">Shows</a>
-    <a href="#music">Music</a>
     <a href="#about">About</a>
+    <a href="#music">Music</a>
     <a href="#projects">Projects</a>
+    <a href="#shows">Past shows</a>
     <a href="#booking">Booking</a>
-    <a href="https://instagram.com/hemperdj" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="#instagram">Instagram</a>
   </div></div></div>
 </nav>
 <main id="top">
-  <header class="profile">
-  <img class="avatar" src="avatar.jpg" alt="Hemper">
-  <h1>Hemper</h1>
-  <p class="bio">Sonic Journey</p>
 
-  <nav class="socials" aria-label="Contatti">
-    <a href="https://instagram.com/hemperdj" aria-label="Instagram" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-    </a>
-  </nav>
-  </header>
-
-  <div id="shows" class="ancora"></div>
   <section class="eventi" id="eventi" hidden aria-labelledby="eventi-titolo">
     <h2 id="eventi-titolo">Next shows</h2>
     <ul id="eventi-lista"></ul>
   </section>
 
-  <section class="sezione passati" id="passati" hidden>
-    <h2>Past shows</h2>
-      <ul id="passati-lista"></ul>
-      <button type="button" class="tutte" id="passati-tutte" hidden>All past shows ▾</button>
+  <section class="sezione about" id="about">
+    <h2>About</h2>
+    <div class="about-card">
+      <img src="about.jpg" alt="Hemper holding a record" loading="lazy" width="800" height="1000">
+      <p>Turin-based DJ and record digger. Raised on American Black music, Hemper found his groove in the
+        rhythms of Central and South America, and keeps digging for rare compilations from West Africa.</p>
+      <p>He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda
+        Larga and resident DJ and A&amp;R at the Comala community hub. Today he hosts
+        Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
+      <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
+    </div>
   </section>
 
   <section class="sezione mix" id="music" aria-labelledby="sez-mix">
@@ -283,19 +286,6 @@
     </ul>
   </section>
 
-  <section class="sezione about" id="about">
-    <h2>About</h2>
-    <div class="about-card">
-      <img src="about.jpg" alt="Hemper holding a record" loading="lazy" width="800" height="1000">
-      <p>Turin-based DJ and record digger. Raised on American Black music, Hemper found his groove in the
-        rhythms of Central and South America, and keeps digging for rare compilations from West Africa.</p>
-      <p>He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda
-        Larga and resident DJ and A&amp;R at the Comala community hub. Today he hosts
-        Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
-      <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
-    </div>
-  </section>
-
   <section class="sezione" id="projects">
     <h2>Projects</h2>
     <ul class="links">
@@ -306,6 +296,13 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
       Hemper Home – Instagram channel</a></li>
     </ul>
+  </section>
+
+  <div id="shows" class="ancora"></div>
+  <section class="sezione passati" id="passati" hidden>
+    <h2>Past shows</h2>
+      <ul id="passati-lista"></ul>
+      <button type="button" class="tutte" id="passati-tutte" hidden>All past shows ▾</button>
   </section>
 
   <section class="sezione booking" id="booking" aria-labelledby="sez-booking">
@@ -320,9 +317,37 @@
     </div>
   </section>
 
+  <section class="sezione insta" id="instagram">
+    <h2>Instagram</h2>
+    <ul class="links">
+    <li><a href="https://instagram.com/hemperdj" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @hemperdj</a></li>
+    </ul>
+  </section>
+
   <footer>© Hemper · Turin</footer>
   <div id="poster-vista" class="poster-vista" hidden role="dialog" aria-label="Poster"><img alt=""></div>
 </main>
+<script>
+/* entrata delle sezioni da sinistra */
+document.documentElement.classList.add("js");
+(function () {
+  var el = [].slice.call(document.querySelectorAll("main > section"));
+  el.forEach(function (x) { x.classList.add("entra"); });
+  if (!("IntersectionObserver" in window)) { el.forEach(function (x) { x.classList.add("visibile"); }); return; }
+  var n = 0;
+  var io = new IntersectionObserver(function (voci) {
+    voci.forEach(function (v) {
+      if (!v.isIntersecting) return;
+      v.target.style.transitionDelay = (n++ % 4) * 0.08 + "s";
+      v.target.classList.add("visibile"); io.unobserve(v.target);
+    });
+    n = 0;
+  }, { rootMargin: "0px 0px -8% 0px" });
+  el.forEach(function (x) { io.observe(x); });
+})();
+</script>
 <script>
 /* Menu: si apre sotto la barra, a sinistra, spinge giù la pagina; voci in ordine casuale */
 (function () {
