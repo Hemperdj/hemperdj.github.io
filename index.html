@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemper · Global grooves & record digging</title>
+<meta name="description" content="Hemper – DJ, Torino. Global grooves & record digging.">
+<meta property="og:title" content="Hemper">
+<meta property="og:description" content="Global grooves & record digging · Torino">
+<meta property="og:image" content="avatar.jpg">
+<link rel="icon" href="avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111;
+    --card: #f6ecd9;   /* crema: pulsanti */
+    --orange: #e0782a; /* arancio delle foglie: riquadro */
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Arvo", Georgia, serif;
+    color: var(--ink);
+    background: #27968a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 48px 16px 40px;
+  }
+  /* Sfondo: ritaglio del tessuto wax dello shooting.
+     Per cambiarlo metti "tessuto-foglie.jpg" oppure "tessuto-spirali.jpg" */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: #0f4f4a url("tessuto-foglie.jpg") center / cover no-repeat;
+  }
+  main { width: 100%; max-width: 580px; text-align: center; }
+
+  .avatar {
+    width: 96px; height: 96px; border-radius: 50%;
+    object-fit: cover; display: block; margin: 0 auto 16px;
+  }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .bio { font-size: 15px; margin: 0 0 16px; }
+  .profile {
+    display: inline-block; padding: 20px 28px 6px; margin-bottom: 24px;
+    background: var(--orange); border: 2px solid var(--ink);
+    border-radius: 28px; box-shadow: 5px 5px 0 var(--ink);
+  }
+  .profile .socials { margin-bottom: 14px; }
+
+  .socials { display: flex; justify-content: center; gap: 22px; margin-bottom: 30px; }
+  .socials a { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; color: var(--ink); border-radius: 8px; transition: transform .15s; }
+  .socials a:hover { transform: scale(1.12); }
+  .socials svg { width: 38px; height: 38px; }
+
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .links a {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 58px; padding: 12px 56px;
+    background: var(--card); color: var(--ink);
+    text-decoration: none; font-size: 15px; line-height: 1.3;
+    border: 2px solid var(--ink); border-radius: 999px;
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .links a:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  .links a:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .links svg { position: absolute; left: 18px; width: 24px; height: 24px; }
+
+  footer { display: inline-block; margin-top: 36px; font-size: 12px; padding: 6px 14px; border-radius: 999px; background: var(--card); border: 2px solid var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <header class="profile">
+  <img class="avatar" src="avatar.jpg" alt="Hemper">
+  <h1>Hemper</h1>
+  <p class="bio">Global grooves &amp; record digging · Torino</p>
+
+  <nav class="socials" aria-label="Contatti">
+    <a href="https://instagram.com/hemperdj" aria-label="Instagram" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://api.whatsapp.com/send?phone=393491975399" aria-label="WhatsApp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    </a>
+    <a href="mailto:hemperdj@gmail.com" aria-label="Email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
+    </a>
+  </nav>
+  </header>
+
+  <ul class="links">
+    <li><a href="https://rbl.media/radio/resident/gold-jam-mine" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7l10-4"/><circle cx="15" cy="13.5" r="2.5"/><path d="M6 11h4M6 14h4M6 17h4"/></svg>
+      Gold Jam Mine – resident @ RBL Radio</a></li>
+    <li><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v3M18 12a6 6 0 0 1-3 5.2"/></svg>
+      Gran Bei Dischi – Hemper &amp; Blaffert</a></li>
+    <li><a href="https://www.mixcloud.com/hempermusic" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 18.8 9.5 4.75 4.75 0 0 1 18 19z"/></svg>
+      Mix su Mixcloud</a></li>
+    <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Playlist Spotify</a></li>
+    <li><a href="https://bandcamp.com/hemperdj" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6h14l-8 12H0z"/></svg>
+      Bandcamp</a></li>
+    <li><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      Hemper Home – canale Instagram</a></li>
+  </ul>
+
+  <footer>© Hemper · Torino</footer>
+</main>
+</body>
+</html>
