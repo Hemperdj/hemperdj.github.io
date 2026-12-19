@@ -236,8 +236,23 @@
   .passati li + li { border-top: 1px solid rgba(255, 255, 255, .25); }
   .player-scheda small, .passati .cosa small, .about-card p:last-child { opacity: .85; }
   .sez[open] .pill { background: rgba(191, 227, 214, .34); }
-  .sez.vola { transition: transform .5s cubic-bezier(.3,1.25,.5,1), opacity .35s ease; }
-  @media (prefers-reduced-motion: reduce) { .sez.vola { transition: none; } }
+  .sez { scroll-margin-top: 84px; }
+  /* menu a tutto schermo */
+  .menu-velo { position: fixed; inset: 0; z-index: 25; padding: 96px 24px 32px; overflow-y: auto;
+    background: rgba(10, 32, 28, .38);
+    -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
+    opacity: 0; transition: opacity .3s ease; }
+  .menu-velo[hidden] { display: none; }
+  .menu-velo.aperto { opacity: 1; }
+  .menu-voci { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .menu-voci a { display: block; padding: 8px 0; color: #fff; text-decoration: none;
+    font-size: 26px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .45);
+    opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+  .menu-velo.aperto .menu-voci a { opacity: 1; transform: none; }
+  .menu-voci a[hidden] { display: none; }
+  body.menu-aperto { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { .menu-velo, .menu-voci a { transition: none; } }
   html { scroll-behavior: smooth; }
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
   .passati .tutte { all: unset; cursor: pointer; margin-top: 14px; display: inline-block; padding: 6px 16px;
@@ -256,11 +271,22 @@
 <nav class="topbar" aria-label="Menu">
   <div class="barra">
     <a class="marchio" href="#top"><img src="avatar.jpg" alt=""><span>Hemper <em class="claim">– Sonic Journey</em></span></a>
-    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-sezioni">
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-velo">
       <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
     </button>
   </div>
 </nav>
+<!-- Menu a tutto schermo (come El Palmas): velo di vetro, voci a cascata -->
+<div class="menu-velo" id="menu-velo" hidden>
+  <nav class="menu-voci" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#music">Music</a>
+    <a href="#projects">Projects</a>
+    <a href="#passati">Past shows</a>
+    <a href="#booking">Booking</a>
+    <a href="#instagram">Instagram</a>
+  </nav>
+</div>
 <main id="top">
 
   <section class="eventi" id="eventi" hidden aria-labelledby="eventi-titolo">
@@ -268,8 +294,8 @@
     <ul id="eventi-lista"></ul>
   </section>
 
-  <!-- Menu: le sezioni escono dal pulsante "Menu" e si dispongono chiuse; al tocco si aprono -->
-  <div class="menu-sezioni" id="menu-sezioni" hidden>
+  <!-- Sezioni a tendina: si aprono toccando l'etichetta o la voce del menu -->
+  <div class="menu-sezioni" id="menu-sezioni">
     <details class="sez" id="about">
       <summary><span class="pill">About</span></summary>
       <div class="sez-corpo">
@@ -366,42 +392,41 @@
   <div id="poster-vista" class="poster-vista" hidden role="dialog" aria-label="Poster"><img alt=""></div>
 </main>
 <script>
-/* Menu: le sezioni (chiuse) volano fuori dal pulsante e si mettono una sotto l'altra;
-   ripremendo, rientrano nel pulsante. Toccando un'etichetta la sezione si apre. */
+/* Menu a tutto schermo: il velo copre la pagina e le voci scendono una dopo l'altra.
+   Toccando una voce il menu si chiude, la sezione si apre e la pagina ci scorre. */
 (function () {
-  var btn = document.querySelector(".menu-btn"), box = document.getElementById("menu-sezioni");
-  var lento = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function sezioni() { return [].slice.call(box.querySelectorAll(".sez")).filter(function (d) { return !d.hidden; }); }
-  function versoBottone(d) {
-    var b = btn.getBoundingClientRect(), r = d.querySelector(".pill").getBoundingClientRect();
-    return "translate(" + (b.left + b.width / 2 - r.left - r.width / 2) + "px," +
-      (b.top + b.height / 2 - r.top - r.height / 2) + "px) scale(.3) rotate(8deg)";
-  }
+  var btn = document.querySelector(".menu-btn"), velo = document.getElementById("menu-velo");
+  var voci = [].slice.call(velo.querySelectorAll("a"));
   function apri() {
-    box.hidden = false; btn.setAttribute("aria-expanded", "true");
-    var el = sezioni();
-    el.forEach(function (d) { d.open = false; d.classList.remove("vola"); d.style.transitionDelay = "0s";
-      d.style.transform = versoBottone(d); d.style.opacity = "0"; });
-    box.offsetHeight;
-    el.forEach(function (d, k) {
-      d.classList.add("vola"); d.style.transitionDelay = (lento ? 0 : k * 0.06) + "s";
-      d.style.transform = ""; d.style.opacity = "";
+    voci.forEach(function (a) {
+      var sez = document.querySelector(a.getAttribute("href"));
+      a.hidden = !sez || sez.hidden;
     });
+    voci.filter(function (a) { return !a.hidden; }).forEach(function (a, k) {
+      a.style.transitionDelay = (0.1 + k * 0.075) + "s";
+    });
+    velo.hidden = false; velo.offsetHeight;
+    velo.classList.add("aperto"); document.body.classList.add("menu-aperto");
+    btn.setAttribute("aria-expanded", "true");
   }
   function chiudi() {
+    voci.forEach(function (a) { a.style.transitionDelay = "0s"; });
+    velo.classList.remove("aperto"); document.body.classList.remove("menu-aperto");
     btn.setAttribute("aria-expanded", "false");
-    var el = sezioni(), n = el.length;
-    el.forEach(function (d) { d.open = false; });
-    if (lento || !n) { box.hidden = true; return; }
-    el.forEach(function (d, k) {
-      d.style.transitionDelay = ((n - 1 - k) * 0.04) + "s";
-      d.style.transform = versoBottone(d); d.style.opacity = "0";
-    });
-    setTimeout(function () { if (btn.getAttribute("aria-expanded") === "false") box.hidden = true; }, 520 + n * 40);
+    setTimeout(function () { if (btn.getAttribute("aria-expanded") === "false") velo.hidden = true; }, 320);
   }
   btn.addEventListener("click", function () { btn.getAttribute("aria-expanded") === "true" ? chiudi() : apri(); });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !box.hidden) chiudi(); });
-  window.apriMenu = apri;
+  voci.forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var sez = document.querySelector(a.getAttribute("href"));
+      chiudi();
+      if (sez) { if (sez.tagName === "DETAILS") sez.open = true;
+        setTimeout(function () { sez.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
+    });
+  });
+  velo.addEventListener("click", function (ev) { if (ev.target === velo) chiudi(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !velo.hidden) chiudi(); });
 })();
 
 </script>
@@ -516,7 +541,6 @@
       li.appendChild(box); lista.appendChild(li);
     });
     document.getElementById("eventi").hidden = eventi.length === 0;
-    if (eventi.length === 0 && window.apriMenu && document.getElementById("menu-sezioni").hidden) window.apriMenu();
   }
   window.mostraEventi = mostra;
 
@@ -637,8 +661,7 @@
       };
     });
     mostra(eventi);
-  }).catch(function () { /* se il foglio non risponde, la sezione resta nascosta e si apre il menu */
-    if (window.apriMenu) window.apriMenu(); });
+  }).catch(function () { /* se il foglio non risponde, la sezione resta nascosta */ });
 })();
 </script>
 <script>
