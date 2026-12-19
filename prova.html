@@ -80,7 +80,6 @@
   .eventi, .sezione { margin: 0 0 28px; }
   .eventi[hidden] { display: none; }
   /* tre blocchi: date · musica · chi sei — più spazio prima di musica e di About */
-  #about, #music, #projects, #passati, #booking { margin-top: 40px; }
   .eventi h2, .sezione h2 {
     display: inline-block; margin: 0 0 14px; padding: 6px 16px; font-size: 15px;
     background: var(--accent); border: 2px solid var(--ink); border-radius: 999px;
@@ -178,28 +177,30 @@
   .menu-btn[aria-expanded="true"] .hamb i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
   .menu-btn[aria-expanded="true"] .hamb i:nth-child(2) { opacity: 0; }
   .menu-btn[aria-expanded="true"] .hamb i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
-  /* il pannello si allarga in altezza (la pagina scende) */
-  .menu-tendina { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
-  .menu-tendina.aperto { grid-template-rows: 1fr; }
-  .menu-tendina > div { overflow: hidden; }
-  .menu-voci { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 4px 16px 18px; }
-  .menu-voci a { display: inline-block; padding: 8px 18px; color: var(--ink); text-decoration: none;
-    font-weight: 700; font-size: 17px; background: var(--card); border: 2px solid var(--ink);
-    border-radius: 999px; box-shadow: 3px 3px 0 var(--ink);
-    opacity: 0; transform: translateX(-28px) rotate(-3deg); transition: opacity .3s, transform .35s cubic-bezier(.3,1.5,.5,1); }
-  .menu-voci a:hover { background: var(--accent); }
-  /* shuffle: le voci entrano una alla volta, in ordine casuale (ritardi decisi dallo script) */
-  .menu-tendina.aperto .menu-voci a { opacity: 1; transform: none; }
   .ancora, .eventi, .sezione { scroll-margin-top: 84px; }
   .ancora { height: 0; }
   main { text-align: left; }
   .eventi h2, .sezione h2 { display: block; margin-left: 0; }
   .passati .tutte { display: block; width: max-content; }
-  /* le sezioni "escono dal menu": entrano da sinistra, una sotto l'altra, mentre scorri */
-  .js .entra { opacity: 0; transform: translateX(-40px) rotate(-2deg); }
-  .js .entra.visibile { opacity: 1; transform: none;
-    transition: opacity .45s ease, transform .55s cubic-bezier(.3,1.4,.5,1); }
-  @media (prefers-reduced-motion: reduce) { .js .entra { opacity: 1; transform: none; } }
+  /* Menu: sezioni a tendina che escono dal pulsante "Menu", chiuse, una sotto l'altra */
+  .menu-sezioni { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+  .menu-sezioni[hidden] { display: none; }
+  .sez summary { list-style: none; cursor: pointer; display: block; width: max-content; }
+  .sez summary::-webkit-details-marker { display: none; }
+  .sez .pill { display: block; box-sizing: border-box; width: 172px; height: 36px; line-height: 32px; padding: 0 12px;
+    text-align: center; white-space: nowrap; font-size: 15px; font-weight: 700;
+    background: var(--accent); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); }
+  .sez .pill::after { content: "\25BE"; display: inline-block; margin-left: 6px; transition: transform .2s; }
+  .sez[open] .pill::after { transform: rotate(180deg); }
+  .sez-corpo { padding: 14px 0 10px; }
+  .sez h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin: 18px 0 10px;
+    color: var(--card); text-shadow: 0 1px 2px rgba(0,0,0,.7); }
+  .sez h3:first-child { margin-top: 0; }
+  .sez-corpo > .about-card:first-child { margin-top: 0; }
+  .passati ul { margin: 0; }
+  /* volo delle etichette dal pulsante Menu */
+  .sez.vola { transition: transform .5s cubic-bezier(.3,1.25,.5,1), opacity .35s ease; }
+  @media (prefers-reduced-motion: reduce) { .sez.vola { transition: none; } }
   html { scroll-behavior: smooth; }
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
   .passati .tutte { all: unset; cursor: pointer; margin-top: 14px; display: inline-block; padding: 6px 16px;
@@ -218,18 +219,10 @@
 <nav class="topbar" aria-label="Menu">
   <div class="barra">
     <a class="marchio" href="#top"><img src="avatar.jpg" alt=""><span>Hemper</span></a>
-    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-tendina">
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-sezioni">
       <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
     </button>
   </div>
-  <div class="menu-tendina" id="menu-tendina"><div><div class="menu-voci">
-    <a href="#about">About</a>
-    <a href="#music">Music</a>
-    <a href="#projects">Projects</a>
-    <a href="#shows">Past shows</a>
-    <a href="#booking">Booking</a>
-    <a href="#instagram">Instagram</a>
-  </div></div></div>
 </nav>
 <main id="top">
 
@@ -238,8 +231,12 @@
     <ul id="eventi-lista"></ul>
   </section>
 
-  <section class="sezione about" id="about">
-    <h2>About</h2>
+  <!-- Menu: le sezioni escono dal pulsante "Menu" e si dispongono chiuse; al tocco si aprono -->
+  <div class="menu-sezioni" id="menu-sezioni" hidden>
+    <details class="sez" id="about">
+      <summary><span class="pill">About</span></summary>
+      <div class="sez-corpo">
+
     <div class="about-card">
       <img src="about.jpg" alt="Hemper holding a record" loading="lazy" width="800" height="1000">
       <p>Turin-based DJ and record digger. Raised on American Black music, Hemper found his groove in the
@@ -249,10 +246,12 @@
         Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
       <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
     </div>
-  </section>
-
-  <section class="sezione mix" id="music" aria-labelledby="sez-mix">
-    <h2 id="sez-mix">Latest mix</h2>
+      </div>
+    </details>
+    <details class="sez" id="music">
+      <summary><span class="pill">Music</span></summary>
+      <div class="sez-corpo">
+        <h3>Latest mix</h3>
     <!-- Ultimo mix su Mixcloud: per cambiarlo, cambia data-feed, aria-label, titolo e durata -->
     <button type="button" class="player-scheda" data-feed="/hempermusic/hemper-tono-torino-18102026/"
       aria-label="Play: Hemper @ Tono, Torino – 18.10.2026">
@@ -260,10 +259,7 @@
       <span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span>
         <small>Mixcloud · 3 h 12'</small></span>
     </button>
-  </section>
-
-  <section class="sezione" id="sez-radio">
-    <h2>Radio &amp; mixes</h2>
+        <h3>Radio &amp; mixes</h3>
     <ul class="links">
     <li><a href="https://rbl.media/radio/resident/gold-jam-mine" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7l10-4"/><circle cx="15" cy="13.5" r="2.5"/><path d="M6 11h4M6 14h4M6 17h4"/></svg>
@@ -272,10 +268,7 @@
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 18.8 9.5 4.75 4.75 0 0 1 18 19z"/></svg>
       Mixes on Mixcloud</a></li>
     </ul>
-  </section>
-
-  <section class="sezione" id="sez-listen">
-    <h2>Listen &amp; dig</h2>
+        <h3>Listen &amp; dig</h3>
     <ul class="links">
     <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -284,10 +277,11 @@
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6h14l-8 12H0z"/></svg>
       Bandcamp</a></li>
     </ul>
-  </section>
-
-  <section class="sezione" id="projects">
-    <h2>Projects</h2>
+      </div>
+    </details>
+    <details class="sez" id="projects">
+      <summary><span class="pill">Projects</span></summary>
+      <div class="sez-corpo">
     <ul class="links">
     <li><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v3M18 12a6 6 0 0 1-3 5.2"/></svg>
@@ -296,17 +290,19 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
       Hemper Home – Instagram channel</a></li>
     </ul>
-  </section>
-
-  <div id="shows" class="ancora"></div>
-  <section class="sezione passati" id="passati" hidden>
-    <h2>Past shows</h2>
+      </div>
+    </details>
+    <details class="sez passati" id="passati">
+      <summary><span class="pill">Past shows</span></summary>
+      <div class="sez-corpo">
       <ul id="passati-lista"></ul>
       <button type="button" class="tutte" id="passati-tutte" hidden>All past shows ▾</button>
-  </section>
+      </div>
+    </details>
+    <details class="sez" id="booking">
+      <summary><span class="pill">Booking</span></summary>
+      <div class="sez-corpo">
 
-  <section class="sezione booking" id="booking" aria-labelledby="sez-booking">
-    <h2 id="sez-booking">Booking</h2>
     <div class="booking-righe">
       <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
@@ -315,59 +311,62 @@
         <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         WhatsApp</a>
     </div>
-  </section>
-
-  <section class="sezione insta" id="instagram">
-    <h2>Instagram</h2>
+      </div>
+    </details>
+    <details class="sez" id="instagram">
+      <summary><span class="pill">Instagram</span></summary>
+      <div class="sez-corpo">
     <ul class="links">
     <li><a href="https://instagram.com/hemperdj" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
       @hemperdj</a></li>
     </ul>
-  </section>
+      </div>
+    </details>
+  </div>
 
   <footer>© Hemper · Turin</footer>
   <div id="poster-vista" class="poster-vista" hidden role="dialog" aria-label="Poster"><img alt=""></div>
 </main>
 <script>
-/* entrata delle sezioni da sinistra */
-document.documentElement.classList.add("js");
+/* Menu: le sezioni (chiuse) volano fuori dal pulsante e si mettono una sotto l'altra;
+   ripremendo, rientrano nel pulsante. Toccando un'etichetta la sezione si apre. */
 (function () {
-  var el = [].slice.call(document.querySelectorAll("main > section"));
-  el.forEach(function (x) { x.classList.add("entra"); });
-  if (!("IntersectionObserver" in window)) { el.forEach(function (x) { x.classList.add("visibile"); }); return; }
-  var n = 0;
-  var io = new IntersectionObserver(function (voci) {
-    voci.forEach(function (v) {
-      if (!v.isIntersecting) return;
-      v.target.style.transitionDelay = (n++ % 4) * 0.08 + "s";
-      v.target.classList.add("visibile"); io.unobserve(v.target);
-    });
-    n = 0;
-  }, { rootMargin: "0px 0px -8% 0px" });
-  el.forEach(function (x) { io.observe(x); });
-})();
-</script>
-<script>
-/* Menu: si apre sotto la barra, a sinistra, spinge giù la pagina; voci in ordine casuale */
-(function () {
-  var btn = document.querySelector(".menu-btn"), menu = document.getElementById("menu-tendina");
-  var voci = [].slice.call(menu.querySelectorAll("a"));
-  function aperto() { return menu.classList.contains("aperto"); }
-  function chiudi() {
-    voci.forEach(function (a) { a.style.transitionDelay = "0s"; });
-    menu.classList.remove("aperto"); btn.setAttribute("aria-expanded", "false");
+  var btn = document.querySelector(".menu-btn"), box = document.getElementById("menu-sezioni");
+  var lento = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function sezioni() { return [].slice.call(box.querySelectorAll(".sez")).filter(function (d) { return !d.hidden; }); }
+  function versoBottone(d) {
+    var b = btn.getBoundingClientRect(), r = d.querySelector(".pill").getBoundingClientRect();
+    return "translate(" + (b.left + b.width / 2 - r.left - r.width / 2) + "px," +
+      (b.top + b.height / 2 - r.top - r.height / 2) + "px) scale(.3) rotate(8deg)";
   }
   function apri() {
-    var ordine = voci.map(function (_, i) { return i; }).sort(function () { return Math.random() - .5; });
-    ordine.forEach(function (v, k) { voci[v].style.transitionDelay = (0.12 + k * 0.07) + "s"; });
-    menu.classList.add("aperto"); btn.setAttribute("aria-expanded", "true");
+    box.hidden = false; btn.setAttribute("aria-expanded", "true");
+    var el = sezioni();
+    el.forEach(function (d) { d.open = false; d.classList.remove("vola"); d.style.transitionDelay = "0s";
+      d.style.transform = versoBottone(d); d.style.opacity = "0"; });
+    box.offsetHeight;
+    el.forEach(function (d, k) {
+      d.classList.add("vola"); d.style.transitionDelay = (lento ? 0 : k * 0.06) + "s";
+      d.style.transform = ""; d.style.opacity = "";
+    });
   }
-  btn.addEventListener("click", function (ev) { ev.stopPropagation(); aperto() ? chiudi() : apri(); });
-  menu.addEventListener("click", function (ev) { if (ev.target.closest("a")) chiudi(); });
-  document.addEventListener("click", function (ev) { if (aperto() && !ev.target.closest(".topbar")) chiudi(); });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") chiudi(); });
+  function chiudi() {
+    btn.setAttribute("aria-expanded", "false");
+    var el = sezioni(), n = el.length;
+    el.forEach(function (d) { d.open = false; });
+    if (lento || !n) { box.hidden = true; return; }
+    el.forEach(function (d, k) {
+      d.style.transitionDelay = ((n - 1 - k) * 0.04) + "s";
+      d.style.transform = versoBottone(d); d.style.opacity = "0";
+    });
+    setTimeout(function () { if (btn.getAttribute("aria-expanded") === "false") box.hidden = true; }, 520 + n * 40);
+  }
+  btn.addEventListener("click", function () { btn.getAttribute("aria-expanded") === "true" ? chiudi() : apri(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !box.hidden) chiudi(); });
+  window.apriMenu = apri;
 })();
+
 </script>
 <script>
 /* Eventi dal foglio Google "Eventi Hemper (sito hemperdj.com)".
@@ -480,6 +479,7 @@ document.documentElement.classList.add("js");
       li.appendChild(box); lista.appendChild(li);
     });
     document.getElementById("eventi").hidden = eventi.length === 0;
+    if (eventi.length === 0 && window.apriMenu && document.getElementById("menu-sezioni").hidden) window.apriMenu();
   }
   window.mostraEventi = mostra;
 
@@ -600,7 +600,8 @@ document.documentElement.classList.add("js");
       };
     });
     mostra(eventi);
-  }).catch(function () { /* se il foglio non risponde, la sezione resta nascosta */ });
+  }).catch(function () { /* se il foglio non risponde, la sezione resta nascosta e si apre il menu */
+    if (window.apriMenu) window.apriMenu(); });
 })();
 </script>
 <script>
