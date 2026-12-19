@@ -266,7 +266,7 @@
 @keyframes sottoApri{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .menu-voci .sotto a{font-size:14px;font-weight:600;letter-spacing:.08em;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.55)}
 .sez h3{scroll-margin-top:84px}
-.menu-fenicottero{position:absolute;right:-24px;top:0;bottom:0;height:100%;width:auto;max-width:calc(100% + 24px - 244px);object-fit:contain;object-position:right bottom;pointer-events:none;opacity:0;transform:translateX(40px) scaleX(-1);transition:opacity .45s ease 0s,transform .45s ease 0s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.menu-fenicottero{position:absolute;right:-24px;top:auto;bottom:0;height:var(--fen-h,100%);width:auto;max-width:calc(100% + 24px - 244px);object-fit:contain;object-position:right bottom;pointer-events:none;opacity:0;transform:translateX(40px) scaleX(-1);transition:opacity .45s ease 0s,transform .45s ease 0s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .menu-velo.aperto .menu-fenicottero{opacity:1;transform:scaleX(-1)}
 </style>
 </head>
@@ -433,6 +433,10 @@
     pr.style.transitionDelay = dopo + "s";
     velo.querySelector(".menu-piede").style.transitionDelay = (dopo + 0.1) + "s";
     velo.hidden = false; velo.offsetHeight;
+    /* il fenicottero prende la misura della lista chiusa e la tiene, anche aprendo Music o Projects */
+    var nav = velo.querySelector(".menu-voci");
+    nav.style.removeProperty("--fen-h");
+    nav.style.setProperty("--fen-h", nav.offsetHeight + "px");
     velo.classList.add("aperto"); document.body.classList.add("menu-aperto");
     btn.setAttribute("aria-expanded", "true");
   }
