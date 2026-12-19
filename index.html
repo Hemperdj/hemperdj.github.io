@@ -85,6 +85,29 @@
     background: var(--accent); border: 2px solid var(--ink); border-radius: 999px;
     box-shadow: 3px 3px 0 var(--ink);
   }
+  .passati[hidden] { display: none; }
+  .passati summary { list-style: none; cursor: pointer; display: inline-block; }
+  .passati summary::-webkit-details-marker { display: none; }
+  .passati .pill {
+    display: inline-block; padding: 6px 16px; font-size: 15px; font-weight: 700;
+    background: var(--accent); border: 2px solid var(--ink); border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .passati .pill::after { content: "\25BE"; display: inline-block; margin-left: 6px; transition: transform .2s; }
+  .passati .quando { text-transform: capitalize; }
+  .passati details[open] .pill::after { transform: rotate(180deg); }
+  .passati ul {
+    list-style: none; margin: 14px 0 0; padding: 4px 16px; text-align: left;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 18px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .passati li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; font-size: 14px; }
+  .passati li + li { border-top: 1px solid rgba(17,17,17,.2); }
+  .passati .quando { flex: 0 0 86px; font-weight: 700; white-space: nowrap; }
+  .passati .cosa { flex: 1; min-width: 0; }
+  .passati .cosa small { display: block; opacity: .7; font-size: 13px; }
+  .passati button.cosa { all: unset; flex: 1; min-width: 0; cursor: pointer; }
+  .passati button.cosa .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .eventi ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
   .evento {
     display: flex; align-items: center; gap: 12px; text-align: left;
@@ -153,6 +176,13 @@
   <section class="eventi" id="eventi" hidden aria-labelledby="eventi-titolo">
     <h2 id="eventi-titolo">Next shows</h2>
     <ul id="eventi-lista"></ul>
+  </section>
+
+  <section class="sezione passati" id="passati" hidden>
+    <details>
+      <summary><span class="pill">Past shows</span></summary>
+      <ul id="passati-lista"></ul>
+    </details>
   </section>
 
   <section class="sezione booking" aria-labelledby="sez-booking">
@@ -240,8 +270,34 @@
     return e;
   }
 
+  /* Past shows: le date passate del foglio, dalla più recente; si apre a tendina */
+  function mostraPassati(tutti, oggi) {
+    var passati = tutti.filter(function (e) {
+      return e.data && e.data < oggi && e.titolo && !/^esempio/i.test(e.titolo);
+    }).sort(function (a, b) { return b.data - a.data; });
+    var lista = document.getElementById("passati-lista");
+    lista.textContent = "";
+    passati.forEach(function (e) {
+      var li = el("li");
+      var d = e.data;
+      li.appendChild(el("span", "quando", d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear()));
+      var cosa = el(e.locandina ? "button" : "span", "cosa");
+      cosa.appendChild(el("span", "t", e.titolo));
+      var dove = [e.locale, e.citta].filter(Boolean).join(" · ");
+      if (dove) cosa.appendChild(el("small", "", dove));
+      if (e.locandina) {
+        cosa.type = "button";
+        cosa.setAttribute("aria-label", e.titolo + " – show poster");
+        cosa.onclick = (function (src, alt) { return function () { apriPoster(src, alt); }; })(e.locandina, "Poster " + e.titolo);
+      }
+      li.appendChild(cosa); lista.appendChild(li);
+    });
+    document.getElementById("passati").hidden = passati.length === 0;
+  }
+
   function mostra(eventi) {
     var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    mostraPassati(eventi, oggi);
     eventi = eventi.filter(function (e) { return e.data && e.data >= oggi && e.titolo; })
                    .sort(function (a, b) { return a.data - b.data; });
     var lista = document.getElementById("eventi-lista");
