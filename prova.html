@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hemper · Global grooves & record digging</title>
+<title>Hemper · Sonic Journey</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Hemper – DJ, Turin. Global grooves & record digging.">
+<meta name="description" content="Hemper – DJ, Turin. Sonic Journey.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hemperdj.com/">
 <meta property="og:title" content="Hemper · DJ">
-<meta property="og:description" content="Global grooves & record digging · Turin">
+<meta property="og:description" content="Sonic Journey · Turin">
 <meta property="og:image" content="https://hemperdj.com/anteprima.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,9 +33,7 @@
     color: var(--ink);
     background: #27968a;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 92px 16px 40px;
+    padding: 0 0 40px;
   }
   /* Sfondo: ritaglio del tessuto wax dello shooting.
      Per cambiarlo metti "tessuto-foglie.jpg" oppure "tessuto-spirali.jpg" */
@@ -43,7 +41,7 @@
     content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: #0f4f4a url("tessuto-foglie.jpg") center / cover no-repeat;
   }
-  main { width: 100%; max-width: 580px; text-align: center; }
+  main { width: 100%; max-width: 612px; margin: 0 auto; padding: 28px 16px 0; text-align: center; }
 
   .avatar {
     width: 96px; height: 96px; border-radius: 50%;
@@ -165,9 +163,10 @@
   .poster-vista img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
 
   /* barra in alto con menu a tendina a destra */
-  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 64px;
-    display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
-    background: var(--card); border-bottom: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+  /* barra in alto: resta in cima (sticky). Il menu si apre sotto, a sinistra, e spinge giù la pagina */
+  .topbar { position: sticky; top: 0; z-index: 30; background: var(--card);
+    border-bottom: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+  .barra { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
   .marchio { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;
     font-weight: 700; font-size: 19px; }
   .marchio img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ink); object-fit: cover; }
@@ -179,14 +178,20 @@
   .menu-btn[aria-expanded="true"] .hamb i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
   .menu-btn[aria-expanded="true"] .hamb i:nth-child(2) { opacity: 0; }
   .menu-btn[aria-expanded="true"] .hamb i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
-  .menu-tendina { position: absolute; top: 72px; right: 12px; width: 220px; display: flex; flex-direction: column;
-    background: var(--card); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink);
-    overflow: hidden; }
-  .menu-tendina[hidden] { display: none; }
-  .menu-tendina a { padding: 13px 18px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px; text-align: left; }
-  .menu-tendina a + a { border-top: 1px solid rgba(17,17,17,.2); }
-  .menu-tendina a:hover { background: var(--accent); }
+  /* il pannello si allarga in altezza (la pagina scende) */
+  .menu-tendina { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+  .menu-tendina.aperto { grid-template-rows: 1fr; }
+  .menu-tendina > div { overflow: hidden; }
+  .menu-voci { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 4px 16px 18px; }
+  .menu-voci a { display: inline-block; padding: 8px 18px; color: var(--ink); text-decoration: none;
+    font-weight: 700; font-size: 17px; background: var(--card); border: 2px solid var(--ink);
+    border-radius: 999px; box-shadow: 3px 3px 0 var(--ink);
+    opacity: 0; transform: translateX(-28px) rotate(-3deg); transition: opacity .3s, transform .35s cubic-bezier(.3,1.5,.5,1); }
+  .menu-voci a:hover { background: var(--accent); }
+  /* shuffle: le voci entrano una alla volta, in ordine casuale (ritardi decisi dallo script) */
+  .menu-tendina.aperto .menu-voci a { opacity: 1; transform: none; }
   .ancora, .eventi, .sezione { scroll-margin-top: 84px; }
+  .ancora { height: 0; }
   html { scroll-behavior: smooth; }
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
   .passati .tutte { all: unset; cursor: pointer; margin-top: 14px; display: inline-block; padding: 6px 16px;
@@ -203,24 +208,26 @@
 </head>
 <body>
 <nav class="topbar" aria-label="Menu">
-  <a class="marchio" href="#top"><img src="avatar.jpg" alt=""><span>Hemper</span></a>
-  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-tendina">
-    <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
-  </button>
-  <div class="menu-tendina" id="menu-tendina" hidden>
+  <div class="barra">
+    <a class="marchio" href="#top"><img src="avatar.jpg" alt=""><span>Hemper</span></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-tendina">
+      <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
+    </button>
+  </div>
+  <div class="menu-tendina" id="menu-tendina"><div><div class="menu-voci">
     <a href="#shows">Shows</a>
     <a href="#music">Music</a>
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
     <a href="#booking">Booking</a>
     <a href="https://instagram.com/hemperdj" target="_blank" rel="noopener">Instagram ↗</a>
-  </div>
+  </div></div></div>
 </nav>
 <main id="top">
   <header class="profile">
   <img class="avatar" src="avatar.jpg" alt="Hemper">
   <h1>Hemper</h1>
-  <p class="bio">Global grooves &amp; record digging</p>
+  <p class="bio">Sonic Journey</p>
 
   <nav class="socials" aria-label="Contatti">
     <a href="https://instagram.com/hemperdj" aria-label="Instagram" target="_blank" rel="noopener">
@@ -317,16 +324,23 @@
   <div id="poster-vista" class="poster-vista" hidden role="dialog" aria-label="Poster"><img alt=""></div>
 </main>
 <script>
-/* Menu a tendina in alto a destra */
+/* Menu: si apre sotto la barra, a sinistra, spinge giù la pagina; voci in ordine casuale */
 (function () {
   var btn = document.querySelector(".menu-btn"), menu = document.getElementById("menu-tendina");
-  function chiudi() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
-  btn.addEventListener("click", function (ev) {
-    ev.stopPropagation();
-    var apri = menu.hidden; menu.hidden = !apri; btn.setAttribute("aria-expanded", String(apri));
-  });
+  var voci = [].slice.call(menu.querySelectorAll("a"));
+  function aperto() { return menu.classList.contains("aperto"); }
+  function chiudi() {
+    voci.forEach(function (a) { a.style.transitionDelay = "0s"; });
+    menu.classList.remove("aperto"); btn.setAttribute("aria-expanded", "false");
+  }
+  function apri() {
+    var ordine = voci.map(function (_, i) { return i; }).sort(function () { return Math.random() - .5; });
+    ordine.forEach(function (v, k) { voci[v].style.transitionDelay = (0.12 + k * 0.07) + "s"; });
+    menu.classList.add("aperto"); btn.setAttribute("aria-expanded", "true");
+  }
+  btn.addEventListener("click", function (ev) { ev.stopPropagation(); aperto() ? chiudi() : apri(); });
   menu.addEventListener("click", function (ev) { if (ev.target.closest("a")) chiudi(); });
-  document.addEventListener("click", function (ev) { if (!menu.hidden && !ev.target.closest(".topbar")) chiudi(); });
+  document.addEventListener("click", function (ev) { if (aperto() && !ev.target.closest(".topbar")) chiudi(); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") chiudi(); });
 })();
 </script>
