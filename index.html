@@ -70,6 +70,34 @@
   .links a:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
   .links svg { position: absolute; left: 18px; width: 24px; height: 24px; }
 
+  /* Prossime date: lette dal foglio Google "Eventi Hemper" */
+  .eventi { margin: 0 0 28px; }
+  .eventi[hidden] { display: none; }
+  .eventi h2 {
+    display: inline-block; margin: 0 0 14px; padding: 6px 16px; font-size: 15px;
+    background: var(--orange); border: 2px solid var(--ink); border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .eventi ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .evento {
+    display: flex; align-items: stretch; gap: 14px; text-align: left;
+    padding: 10px; background: var(--card); color: var(--ink); text-decoration: none;
+    border: 2px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
+  }
+  a.evento:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  .evento .giorno {
+    flex: 0 0 64px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--orange); border: 2px solid var(--ink); border-radius: 14px; line-height: 1.05;
+  }
+  .giorno .num { font-size: 26px; font-weight: 700; }
+  .giorno .mese { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .giorno .sett { font-size: 11px; }
+  .evento .info { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; }
+  .info .titolo { font-weight: 700; font-size: 15px; line-height: 1.25; }
+  .info .dove, .info .ora { font-size: 13px; }
+  .evento img { flex: 0 0 72px; width: 72px; height: 90px; object-fit: cover; border-radius: 10px; border: 2px solid var(--ink); }
+
   footer { display: inline-block; margin-top: 36px; font-size: 12px; padding: 6px 14px; border-radius: 999px; background: var(--card); border: 2px solid var(--ink); }
 </style>
 </head>
@@ -92,6 +120,11 @@
     </a>
   </nav>
   </header>
+
+  <section class="eventi" id="eventi" hidden aria-labelledby="eventi-titolo">
+    <h2 id="eventi-titolo">Prossime date</h2>
+    <ul id="eventi-lista"></ul>
+  </section>
 
   <ul class="links">
     <li><a href="https://rbl.media/radio/resident/gold-jam-mine" target="_blank" rel="noopener">
@@ -116,5 +149,89 @@
 
   <footer>© Hemper · Torino</footer>
 </main>
+<script>
+/* Eventi dal foglio Google "Eventi Hemper (sito hemperdj.com)".
+   Colonne: Data | Ora | Titolo | Locale | Città | Link | Locandina
+   Le date passate vengono nascoste da sole. */
+(function () {
+  var FOGLIO = "1MD74It4lwriAn2XJKZXPI-HAAPbMbr-1IZ1EvbG1GQE";
+  var URL_DATI = "https://docs.google.com/spreadsheets/d/" + FOGLIO + "/gviz/tq?tqx=out:json&headers=1";
+  var MESI = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+  var GIORNI = ["dom","lun","mar","mer","gio","ven","sab"];
+
+  function leggiData(cella) {
+    if (!cella || cella.v == null) return null;
+    var v = String(cella.v), m;
+    if ((m = v.match(/^Date\((\d+),(\d+),(\d+)/))) return new Date(+m[1], +m[2], +m[3]);
+    if ((m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], m[2] - 1, +m[3]);
+    if ((m = v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/))) {
+      var y = +m[3]; if (y < 100) y += 2000;
+      return new Date(y, m[2] - 1, +m[1]);
+    }
+    return null;
+  }
+  function testo(cella) { return cella && cella.v != null ? String(cella.f || cella.v).trim() : ""; }
+  function linkSicuro(s) { return /^https?:\/\//i.test(s) ? s : ""; }
+  function immagine(s) {
+    s = linkSicuro(s); if (!s) return "";
+    var m = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/);
+    return m ? "https://lh3.googleusercontent.com/d/" + m[1] : s;
+  }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt) e.textContent = txt;
+    return e;
+  }
+
+  function mostra(eventi) {
+    var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    eventi = eventi.filter(function (e) { return e.data && e.data >= oggi && e.titolo; })
+                   .sort(function (a, b) { return a.data - b.data; });
+    var lista = document.getElementById("eventi-lista");
+    lista.textContent = "";
+    eventi.forEach(function (e) {
+      var li = el("li");
+      var box = e.link ? el("a", "evento") : el("div", "evento");
+      if (e.link) { box.href = e.link; box.target = "_blank"; box.rel = "noopener"; }
+      var g = el("div", "giorno");
+      g.appendChild(el("span", "sett", GIORNI[e.data.getDay()]));
+      g.appendChild(el("span", "num", String(e.data.getDate())));
+      g.appendChild(el("span", "mese", MESI[e.data.getMonth()]));
+      var info = el("div", "info");
+      info.appendChild(el("span", "titolo", e.titolo));
+      var dove = [e.locale, e.citta].filter(Boolean).join(" · ");
+      if (dove) info.appendChild(el("span", "dove", dove));
+      if (e.ora) info.appendChild(el("span", "ora", e.ora));
+      box.appendChild(g); box.appendChild(info);
+      if (e.locandina) {
+        var img = el("img"); img.src = e.locandina; img.alt = "Locandina " + e.titolo; img.loading = "lazy";
+        img.onerror = function () { img.remove(); };
+        box.appendChild(img);
+      }
+      li.appendChild(box); lista.appendChild(li);
+    });
+    document.getElementById("eventi").hidden = eventi.length === 0;
+  }
+  window.mostraEventi = mostra;
+
+  fetch(URL_DATI).then(function (r) { return r.text(); }).then(function (t) {
+    var json = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+    var cols = json.table.cols.map(function (c) { return (c.label || "").trim().toLowerCase(); });
+    function idx(nome) { return cols.indexOf(nome); }
+    var I = { data: idx("data"), ora: idx("ora"), titolo: idx("titolo"), locale: idx("locale"),
+              citta: idx("città") >= 0 ? idx("città") : idx("citta"), link: idx("link"), locandina: idx("locandina") };
+    var eventi = json.table.rows.map(function (r) {
+      var c = r.c || [];
+      return {
+        data: leggiData(c[I.data]), ora: testo(c[I.ora]), titolo: testo(c[I.titolo]),
+        locale: testo(c[I.locale]), citta: testo(c[I.citta]),
+        link: linkSicuro(testo(c[I.link])), locandina: immagine(testo(c[I.locandina]))
+      };
+    });
+    mostra(eventi);
+  }).catch(function () { /* se il foglio non risponde, la sezione resta nascosta */ });
+})();
+</script>
 </body>
 </html>
