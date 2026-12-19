@@ -123,6 +123,11 @@
   .poster-vista img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
 
   footer { display: inline-block; margin-top: 36px; font-size: 12px; padding: 6px 14px; border-radius: 999px; background: var(--card); border: 2px solid var(--ink); }
+  #avviso-safari { position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 160%);
+    width: min(92vw, 420px); background: var(--card); border: 2px solid var(--ink); border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--ink); padding: 12px 16px; font-size: 14px; line-height: 1.4;
+    text-align: center; z-index: 50; transition: transform .25s ease; }
+  #avviso-safari.su { transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
@@ -349,14 +354,29 @@
               (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   /* Browser interni di Instagram/Facebook/Messenger/TikTok ecc.: su iPhone ignorano i file .ics */
   var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|TikTok|musical_ly|Snapchat|Twitter/i.test(navigator.userAgent);
+  function avvisoSafari() {
+    var t = document.getElementById("avviso-safari");
+    if (!t) {
+      t = document.createElement("div"); t.id = "avviso-safari"; t.setAttribute("role", "status");
+      t.innerHTML = "To add it to your calendar, open this page in Safari:<br>tap <b>\u2022\u2022\u2022</b> (top right) \u2192 <b>Open in external browser</b>";
+      document.body.appendChild(t);
+      t.addEventListener("click", function () { t.classList.remove("su"); });
+    }
+    t.classList.add("su");
+    clearTimeout(t._timer); t._timer = setTimeout(function () { t.classList.remove("su"); }, 6000);
+  }
   function impostaCalendario(a, e) {
     if (!APPLE) { a.href = linkGoogle(e); a.target = "_blank"; a.rel = "noopener"; return; }
     var file = "cal-" + ymd(e.data) + ".ics";
-    /* iPhone: Apple Calendar. Dentro Instagram & co. il browser interno ignora i .ics,
-       quindi "x-safari-https://" apre il file in Safari, che mostra "Aggiungi al calendario". */
-    a.href = IN_APP ? "x-safari-https://hemperdj.com/" + file : file;
+    /* iPhone: Apple Calendar. Dentro Instagram & co. il browser interno blocca sia i .ics sia
+       il passaggio a Safari (provato): un tocco mostra per pochi secondi come aprire in Safari. */
+    if (IN_APP) {
+      a.href = "#";
+      a.addEventListener("click", function (ev) { ev.preventDefault(); avvisoSafari(); });
+      return;
+    }
+    a.href = file;
     fetch(file, { method: "HEAD" }).then(function (r) {
-      if (!r.ok && IN_APP) { a.href = linkGoogle(e); a.target = "_blank"; return; }
       if (!r.ok) {   /* manca il file: ripiega su quello creato al volo */
         a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(testoIcs(e));
         a.setAttribute("download", "hemper-" + ymd(e.data) + ".ics");
