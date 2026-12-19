@@ -190,8 +190,6 @@
   .sez .pill { display: block; box-sizing: border-box; width: 172px; height: 36px; line-height: 32px; padding: 0 12px;
     text-align: center; white-space: nowrap; font-size: 15px; font-weight: 700;
     background: var(--accent); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); }
-  .sez .pill::after { content: "\25BE"; display: inline-block; margin-left: 6px; transition: transform .2s; }
-  .sez[open] .pill::after { transform: rotate(180deg); }
   .sez-corpo { padding: 14px 0 10px; }
   .sez h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin: 18px 0 10px;
     color: var(--card); text-shadow: 0 1px 2px rgba(0,0,0,.7); }
@@ -199,6 +197,45 @@
   .sez-corpo > .about-card:first-child { margin-top: 0; }
   .passati ul { margin: 0; }
   /* volo delle etichette dal pulsante Menu */
+  .marchio span { white-space: nowrap; }
+  .marchio .claim { font-style: normal; font-weight: 400; font-size: .72em; }
+  @media (max-width: 400px) { .marchio { gap: 8px; } .marchio img { width: 32px; height: 32px; } .marchio .claim { font-size: .64em; } }
+  /* etichette semitrasparenti, effetto vetro (come iOS): il tessuto si intravede dietro */
+  .eventi h2, .sez .pill {
+    background: rgba(191, 227, 214, .16);
+    -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
+    border: 1.5px solid rgba(255, 255, 255, .7);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .6);
+    color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+  }
+  /* barra e pulsante Menu in vetro, come le etichette */
+  .topbar { background: rgba(246, 236, 217, .14);
+    -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+    border-bottom: 1.5px solid rgba(255, 255, 255, .55); box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
+  .marchio { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+  .marchio img { border-color: rgba(255, 255, 255, .85); }
+  .menu-btn { background: rgba(191, 227, 214, .16); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+    -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
+    border: 1.5px solid rgba(255, 255, 255, .7);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .6); }
+  .hamb i { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+  /* finestre in vetro: scheda evento, link, mix, About, Past shows, Booking */
+  .evento, .links a, .player-scheda, .about-card, .passati ul, .booking-righe a, .passati .tutte, footer {
+    background: rgba(246, 236, 217, .14); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+    -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+    border: 1.5px solid rgba(255, 255, 255, .6);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .45);
+  }
+  .evento:hover, .links a:hover, .booking-righe a:hover { transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .5); }
+  .links a:active, .player-scheda:active { transform: translateY(1px); box-shadow: 0 3px 10px rgba(0, 0, 0, .28); }
+  .evento .giorno, .player-scheda .play, .evento .vai {
+    background: rgba(191, 227, 214, .25); border: 1.5px solid rgba(255, 255, 255, .7); color: #fff; }
+  .about-card img { border-bottom: 1.5px solid rgba(255, 255, 255, .5); }
+  .evento .poster img { border: 1.5px solid rgba(255, 255, 255, .8); }
+  .passati li + li { border-top: 1px solid rgba(255, 255, 255, .25); }
+  .player-scheda small, .passati .cosa small, .about-card p:last-child { opacity: .85; }
+  .sez[open] .pill { background: rgba(191, 227, 214, .34); }
   .sez.vola { transition: transform .5s cubic-bezier(.3,1.25,.5,1), opacity .35s ease; }
   @media (prefers-reduced-motion: reduce) { .sez.vola { transition: none; } }
   html { scroll-behavior: smooth; }
@@ -218,7 +255,7 @@
 <body>
 <nav class="topbar" aria-label="Menu">
   <div class="barra">
-    <a class="marchio" href="#top"><img src="avatar.jpg" alt=""><span>Hemper</span></a>
+    <a class="marchio" href="#top"><img src="avatar.jpg" alt=""><span>Hemper <em class="claim">– Sonic Journey</em></span></a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-sezioni">
       <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
     </button>
@@ -271,7 +308,7 @@
         <h3>Listen &amp; dig</h3>
     <ul class="links">
     <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#1d3b35" stroke-width="1.8" stroke-linecap="round"/></svg>
       Playlist Spotify</a></li>
     <li><a href="https://bandcamp.com/hemperdj" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6h14l-8 12H0z"/></svg>
