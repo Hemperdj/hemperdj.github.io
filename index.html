@@ -80,6 +80,8 @@
   /* Prossime date: lette dal foglio Google "Eventi Hemper" */
   .eventi, .sezione { margin: 0 0 28px; }
   .eventi[hidden] { display: none; }
+  /* tre blocchi: date · musica · chi sei — più spazio prima di musica e di About */
+  .sezione.mix, .sezione.about { margin-top: 52px; }
   .eventi h2, .sezione h2 {
     display: inline-block; margin: 0 0 14px; padding: 6px 16px; font-size: 15px;
     background: var(--accent); border: 2px solid var(--ink); border-radius: 999px;
@@ -201,6 +203,13 @@
     <ul id="eventi-lista"></ul>
   </section>
 
+  <section class="sezione passati tendina" id="passati" hidden>
+    <details>
+      <summary><span class="pill">Past shows</span></summary>
+      <ul id="passati-lista"></ul>
+    </details>
+  </section>
+
   <section class="sezione mix" aria-labelledby="sez-mix">
     <h2 id="sez-mix">Latest mix</h2>
     <!-- Ultimo mix su Mixcloud: per cambiarlo, cambia data-feed, aria-label, titolo e durata -->
@@ -210,40 +219,6 @@
       <span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span>
         <small>Mixcloud · 3 h 12'</small></span>
     </button>
-  </section>
-
-  <section class="sezione passati tendina" id="passati" hidden>
-    <details>
-      <summary><span class="pill">Past shows</span></summary>
-      <ul id="passati-lista"></ul>
-    </details>
-  </section>
-
-  <section class="sezione booking" aria-labelledby="sez-booking">
-    <h2 id="sez-booking">Booking</h2>
-    <div class="booking-righe">
-      <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
-        Email</a>
-      <a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-        WhatsApp</a>
-    </div>
-  </section>
-
-  <section class="sezione tendina about" id="sez-about">
-    <details>
-    <summary><span class="pill">About</span></summary>
-    <div class="about-card">
-      <img src="about.jpg" alt="Hemper holding a record" loading="lazy" width="800" height="1000">
-      <p>Turin-based DJ and record digger. Raised on American Black music, Hemper found his groove in the
-        rhythms of Central and South America, and keeps digging for rare compilations from West Africa.</p>
-      <p>He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda
-        Larga and resident DJ and A&amp;R at the Comala community hub. Today he hosts
-        Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
-      <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
-    </div>
-    </details>
   </section>
 
   <section class="sezione tendina" id="sez-radio">
@@ -274,6 +249,21 @@
     </details>
   </section>
 
+  <section class="sezione tendina about" id="sez-about">
+    <details>
+    <summary><span class="pill">About</span></summary>
+    <div class="about-card">
+      <img src="about.jpg" alt="Hemper holding a record" loading="lazy" width="800" height="1000">
+      <p>Turin-based DJ and record digger. Raised on American Black music, Hemper found his groove in the
+        rhythms of Central and South America, and keeps digging for rare compilations from West Africa.</p>
+      <p>He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda
+        Larga and resident DJ and A&amp;R at the Comala community hub. Today he hosts
+        Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
+      <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
+    </div>
+    </details>
+  </section>
+
   <section class="sezione tendina" id="sez-projects">
     <details>
     <summary><span class="pill">Projects</span></summary>
@@ -286,6 +276,18 @@
       Hemper Home – Instagram channel</a></li>
     </ul>
     </details>
+  </section>
+
+  <section class="sezione booking" aria-labelledby="sez-booking">
+    <h2 id="sez-booking">Booking</h2>
+    <div class="booking-righe">
+      <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
+        Email</a>
+      <a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        WhatsApp</a>
+    </div>
   </section>
 
   <footer>© Hemper · Turin</footer>
