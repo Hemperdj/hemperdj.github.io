@@ -260,8 +260,12 @@
 .menu-voci{position:relative}
 .menu-piede{position:relative}
 .menu-consolle{position:absolute;right:-6px;bottom:0;height:74px;width:auto;pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
-.menu-voci{gap:2px}
-.menu-voci .sotto{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:-4px 0 6px}
+.menu-voci{gap:6px}
+.menu-voci .sotto{display:none;flex-direction:column;align-items:flex-start;gap:10px;margin:2px 0 12px}
+.menu-voci .sotto.aperta{display:flex;animation:sottoApri .3s ease}
+@keyframes sottoApri{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.menu-voci a.ha-sotto::after{content:"+";display:inline-block;margin-left:10px;font-weight:400;transition:transform .25s ease}
+.menu-voci a.ha-sotto.su::after{transform:rotate(45deg)}
 .menu-voci .sotto a{font-size:14px;font-weight:600;letter-spacing:.08em;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.55)}
 .sez h3{scroll-margin-top:84px}
 .menu-fenicottero{position:absolute;right:-24px;top:0;bottom:0;height:100%;width:auto;max-width:calc(100% + 24px - 244px);object-fit:contain;object-position:right bottom;pointer-events:none;opacity:0;transform:translateX(40px) scaleX(-1);transition:opacity .45s ease 0s,transform .45s ease 0s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
@@ -416,7 +420,7 @@
       var sez = document.querySelector(h);
       a.hidden = !sez || sez.hidden;
     });
-    var vis = voci.filter(function (a) { return !a.hidden; });
+    var vis = voci.filter(function (a) { return !a.hidden && !a.parentNode.classList.contains("sotto"); });
     vis.forEach(function (a, k) { a.style.transitionDelay = (0.4 + k * 0.075) + "s"; });
     /* riquadro della prossima data, preso dalla sezione Next shows */
     var ev = document.querySelector("#eventi-lista .evento"), pr = document.getElementById("menu-prossima");
@@ -435,6 +439,7 @@
     btn.setAttribute("aria-expanded", "true");
   }
   function chiudi() {
+    [].forEach.call(velo.querySelectorAll(".sotto.aperta"), function (x) { x.classList.remove("aperta"); x.previousElementSibling.classList.remove("su"); });
     voci.forEach(function (a) { a.style.transitionDelay = "0s"; });
     document.getElementById("menu-prossima").style.transitionDelay = "0s";
     velo.querySelector(".menu-piede").style.transitionDelay = "0s";
@@ -444,9 +449,16 @@
   }
   btn.addEventListener("click", function () { btn.getAttribute("aria-expanded") === "true" ? chiudi() : apri(); });
   voci.forEach(function (a) {
+    var sotto = a.nextElementSibling;
+    if (sotto && sotto.classList.contains("sotto")) a.classList.add("ha-sotto"); else sotto = null;
     a.addEventListener("click", function (ev) {
       if (a.getAttribute("href").charAt(0) !== "#") { chiudi(); return; }
       ev.preventDefault();
+      /* Music e Projects: il primo tocco apre le sottosezioni, il secondo porta alla sezione */
+      if (sotto && !sotto.classList.contains("aperta")) {
+        [].forEach.call(velo.querySelectorAll(".sotto.aperta"), function (x) { x.classList.remove("aperta"); x.previousElementSibling.classList.remove("su"); });
+        sotto.classList.add("aperta"); a.classList.add("su"); return;
+      }
       var sez = document.querySelector(a.getAttribute("href"));
       chiudi();
       if (sez) { if (sez.tagName === "DETAILS") sez.open = true;
