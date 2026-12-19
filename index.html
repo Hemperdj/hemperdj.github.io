@@ -347,13 +347,17 @@
      o quello creato al volo se manca); Android e computer -> Google Calendar. */
   var APPLE = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
               (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  /* Browser interni di Instagram/Facebook/Messenger/TikTok ecc.: su iPhone ignorano i file .ics */
+  var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|TikTok|musical_ly|Snapchat|Twitter/i.test(navigator.userAgent);
   function impostaCalendario(a, e) {
-    if (!APPLE) { a.href = linkGoogle(e); a.target = "_blank"; a.rel = "noopener"; return; }
-    a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(testoIcs(e));
-    a.setAttribute("download", "hemper-" + ymd(e.data) + ".ics");
+    if (!APPLE || IN_APP) { a.href = linkGoogle(e); a.target = "_blank"; a.rel = "noopener"; return; }
     var file = "cal-" + ymd(e.data) + ".ics";
+    a.href = file;   /* file vero sul sito: Safari mostra "Aggiungi al calendario" */
     fetch(file, { method: "HEAD" }).then(function (r) {
-      if (r.ok) { a.href = file; a.removeAttribute("download"); }
+      if (!r.ok) {   /* manca il file: ripiega su quello creato al volo */
+        a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(testoIcs(e));
+        a.setAttribute("download", "hemper-" + ymd(e.data) + ".ics");
+      }
     }).catch(function () {});
   }
 
@@ -398,6 +402,20 @@
     if (n && window.goatcounter && window.goatcounter.count)
       window.goatcounter.count({ path: n.replace(/\s+/g, " ").trim(), title: n, event: true });
   }, true);
+})();
+</script>
+<script>
+/* hemperdj.com/#nocount  -> questo browser non viene più contato (lo usa Hemper sui suoi dispositivi)
+   hemperdj.com/#count    -> torna a contarlo */
+(function () {
+  var h = location.hash;
+  if (h === "#nocount" || h === "#count") {
+    try {
+      if (h === "#nocount") localStorage.setItem("skipgc", "t"); else localStorage.removeItem("skipgc");
+      alert(h === "#nocount" ? "OK: this browser won't be counted any more." : "OK: this browser is counted again.");
+    } catch (e) {}
+    history.replaceState(null, "", location.pathname);
+  }
 })();
 </script>
 <script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
