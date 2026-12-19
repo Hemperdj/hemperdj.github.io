@@ -91,6 +91,23 @@
     text-align: center; white-space: nowrap; font-size: 15px; font-weight: 700;
   }
   .tendina .links { margin-top: 14px; }
+  /* scheda del mix in stile sito: al tocco diventa il vero player Mixcloud */
+  .about-card { margin-top: 14px; background: var(--card); border: 2px solid var(--ink); border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--ink); overflow: hidden; text-align: left; }
+  .about-card img { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--ink); }
+  .about-card p { margin: 12px 16px; font-size: 14px; line-height: 1.5; }
+  .about-card p:last-child { margin-bottom: 16px; opacity: .8; }
+  .player-scheda { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px;
+    min-height: 58px; padding: 6px 16px 6px 8px; background: var(--card); color: var(--ink); cursor: pointer;
+    border: 2px solid var(--ink); border-radius: 999px; box-shadow: 5px 5px 0 var(--ink); text-align: left;
+    font-family: inherit; transition: transform .12s, box-shadow .12s; }
+  .player-scheda:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .player-scheda .play { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); border: 2px solid var(--ink); }
+  .player-scheda .play svg { width: 20px; height: 20px; margin-left: 2px; }
+  .player-scheda .mix-testo { min-width: 0; display: flex; flex-direction: column; }
+  .player-scheda .mix-titolo { font-weight: 700; font-size: 15px; line-height: 1.2; }
+  .player-scheda small { font-size: 13px; opacity: .7; }
   .player { margin: 0; background: #fff; border: 2px solid var(--ink); border-radius: 18px;
     box-shadow: 4px 4px 0 var(--ink); overflow: hidden; line-height: 0; }
   .player iframe { display: block; border: 0; }
@@ -176,12 +193,6 @@
     <a href="https://instagram.com/hemperdj" aria-label="Instagram" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
     </a>
-    <a href="https://api.whatsapp.com/send?phone=393715603828" aria-label="WhatsApp" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-    </a>
-    <a href="mailto:hemperdj@gmail.com" aria-label="Email">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
-    </a>
   </nav>
   </header>
 
@@ -192,11 +203,13 @@
 
   <section class="sezione mix" aria-labelledby="sez-mix">
     <h2 id="sez-mix">Latest mix</h2>
-    <!-- Ultimo mix su Mixcloud: per cambiarlo, sostituisci il percorso dopo feed= e il title -->
-    <div class="player">
-      <iframe title="Hemper @ Tono, Torino – 18.10.2026 (Mixcloud)" width="100%" height="60" loading="lazy" frameborder="0" allow="autoplay"
-        src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;hide_artwork=1&amp;mini=1&amp;light=1&amp;feed=%2Fhempermusic%2Fhemper-tono-torino-18102026%2F"></iframe>
-    </div>
+    <!-- Ultimo mix su Mixcloud: per cambiarlo, cambia data-feed, aria-label, titolo e durata -->
+    <button type="button" class="player-scheda" data-feed="/hempermusic/hemper-tono-torino-18102026/"
+      aria-label="Play: Hemper @ Tono, Torino – 18.10.2026">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      <span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span>
+        <small>Mixcloud · 3 h 12'</small></span>
+    </button>
   </section>
 
   <section class="sezione passati tendina" id="passati" hidden>
@@ -216,6 +229,21 @@
         <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         WhatsApp</a>
     </div>
+  </section>
+
+  <section class="sezione tendina about" id="sez-about">
+    <details>
+    <summary><span class="pill">About</span></summary>
+    <div class="about-card">
+      <img src="anteprima.jpg" alt="Hemper holding a record" loading="lazy" width="1200" height="630">
+      <p>Turin-based DJ and record digger. Raised on American Black music, Hemper found his groove in the
+        rhythms of Central and South America, and keeps digging for rare compilations from West Africa.</p>
+      <p>He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda
+        Larga (2020–2022) and resident DJ and A&amp;R at the Comala community hub (2021–2024). Today he hosts
+        Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
+      <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
+    </div>
+    </details>
   </section>
 
   <section class="sezione tendina" id="sez-radio">
@@ -508,9 +536,22 @@
     if (a.classList.contains("cal")) return "calendario-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("poster")) return "locandina-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("vai")) return "info-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
+    if (a.classList.contains("player-scheda")) return "mix-play";
     if (a.closest(".links")) return "link-" + a.textContent.trim();
     return null;
   }
+  document.querySelectorAll(".player-scheda").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = document.createElement("div"); d.className = "player";
+      var f = document.createElement("iframe");
+      f.title = b.getAttribute("aria-label") + " (Mixcloud)"; f.width = "100%"; f.height = "60";
+      f.setAttribute("frameborder", "0"); f.allow = "autoplay";
+      f.src = "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&hide_artwork=1&mini=1&light=1&autoplay=1&feed=" +
+        encodeURIComponent(b.dataset.feed);
+      d.appendChild(f);
+      setTimeout(function () { b.replaceWith(d); }, 0);
+    });
+  });
   document.addEventListener("click", function (ev) {
     var n = nome(ev.target);
     if (n && window.goatcounter && window.goatcounter.count)
