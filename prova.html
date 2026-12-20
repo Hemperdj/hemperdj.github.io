@@ -569,7 +569,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 /* Past shows: tutta la lista nella scheda */
 #passati-lista.scheda-aperta li:nth-child(n+7){display:flex}
 #passati-lista.scheda-aperta{padding-top:6px}
-#passati-lista.scheda-aperta .scheda-x{margin:6px -6px -40px auto}
+#passati-lista.scheda-aperta .scheda-x{margin:6px -6px -40px auto;top:6px}  /* resta ferma mentre la lista scorre */
 #passati-lista.scheda-aperta li:first-of-type .cosa,#passati-lista.scheda-aperta li:first-of-type>span:last-child{padding-right:40px}
 /* Telefono: niente schede al centro, ogni riquadro si apre sul posto dentro la pagina (classe scheda-qui) */
 .mix-card.scheda-qui .mix-altri{display:block;max-height:min(300px,45vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -863,6 +863,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     });
     b.addEventListener("click", function () {
       clearTimeout(t);
+      if (v.classList.contains("nav-passati")) { chiudiTutte(); var pt = document.getElementById("nav-passati-tot"); if (pt) pt.click(); return; }
       if (v.classList.contains("fissa")) chiudiTutte();
       else { apri(v); v.classList.add("fissa"); }
     });
@@ -1292,6 +1293,20 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     el.classList.add("scheda-aperta");
     /* misura della scheda aperta */
     el.style.top = "0px"; el.style.left = "0px"; el.style.width = W + "px"; el.style.height = "auto";
+    /* Music e Gold Jam Mine sul computer: tutta la scheda si stringe (foto, player, elenco) quanto basta
+       perché sotto si vedano i primi tre mix */
+    var LISTE = { "music": [".mix-altri", ".mx-lista li", ".mix-cop"], "gold-jam-mine": [".sc-lista", ".sc-lista li", ".gjm-cop"] };
+    if (largo && LISTE[c.nome]) {
+      var alt = el.querySelector(LISTE[c.nome][0]), li = el.querySelectorAll(LISTE[c.nome][1]), cop = el.querySelector(LISTE[c.nome][2]);
+      if (alt && cop && li.length > 2) {
+        var ca = getComputedStyle(alt), h4 = alt.querySelector("h4");
+        var tre = parseFloat(ca.paddingTop) + parseFloat(ca.paddingBottom) + 2 + (h4 ? h4.offsetHeight + 10 : 0)
+                + (li[2].getBoundingClientRect().bottom - li[0].getBoundingClientRect().top) + 10;
+        var tot = el.scrollHeight - alt.offsetHeight + tre;
+        var k = cop.getBoundingClientRect().height / W || 1;   /* quanto cresce la copertina per ogni px di larghezza */
+        if (tot > spazio) { W = Math.max(300, Math.round(W - (tot - spazio) / k)); el.style.width = W + "px"; el.style.setProperty("--w", W + "px"); }
+      }
+    }
     var H = Math.min(el.scrollHeight, spazio);
     var fine = largo
       ? { top: Math.min(Math.max(r.top, su), innerHeight - 16 - H),              /* resta dov'è, scende in basso */
@@ -1325,6 +1340,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     velo.classList.remove("on");
     setTimeout(function () {
       el.classList.remove("scheda-ferma", "scheda-va", "scheda-aperta");
+      var mc = el.querySelector(".mix-cop"); if (mc) ["height", "width", "align-self", "transition"].forEach(function (k) { mc.style.removeProperty(k); });
       ["top", "left", "width", "height", "--w"].forEach(function (k) { el.style.removeProperty(k); });
       el.scrollTop = 0;
       posto.remove(); posto = null; velo.hidden = true;
