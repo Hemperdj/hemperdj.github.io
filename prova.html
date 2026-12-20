@@ -511,14 +511,16 @@ body{padding-bottom:0}
 .passati li .foto-ico{display:none}
 .passati li .foto-ico svg{width:100%;height:100%;display:block}
 .passati li.con-locandina .quando{align-self:baseline}
+/* La barra in alto (z-index 30) resta sempre sopra velo e scheda, anche mentre la scheda torna al suo posto */
 /* ===== Schede che si aprono: About, Music, Gold Jam Mine, Booking, Past shows =====
    Tocco sul riquadro: lui stesso (non una copia) si stacca e va al centro, dietro il velo scuro.
    Ritocco sullo stesso punto, tocco fuori, X, Esc o indietro: torna al suo posto. Il player non si ricarica mai. */
-.scheda-velo{position:fixed;inset:0;z-index:60;background:rgba(14,8,10,.64);opacity:0;transition:opacity .4s ease}
+.scheda-velo{position:fixed;inset:0;z-index:28;background:rgba(14,8,10,.64);opacity:0;transition:opacity .4s ease}
 .scheda-velo.on{opacity:1}
 body.scheda-on{overflow:hidden}
+body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla barra la chiude (arriva al velo) */
 .scheda-posto{visibility:hidden;flex-shrink:0}
-.scheda-aperta{position:fixed!important;z-index:61!important;margin:0!important;box-sizing:border-box;overflow:hidden!important;
+.scheda-aperta{position:fixed!important;z-index:29!important;margin:0!important;box-sizing:border-box;overflow:hidden!important;
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-width:none!important}
 .scheda-aperta.scheda-ferma{overflow-y:auto!important}
 .scheda-aperta.scheda-va{transition:top .42s cubic-bezier(.2,.8,.2,1),left .42s cubic-bezier(.2,.8,.2,1),width .42s cubic-bezier(.2,.8,.2,1),height .42s cubic-bezier(.2,.8,.2,1)}
@@ -1290,19 +1292,21 @@ body.scheda-on{overflow:hidden}
     inCorso = true;
     var el = aperta.el, c = aperta.c;
     if (x) { x.remove(); x = null; }
-    el.classList.remove("scheda-ferma"); el.scrollTop = 0;
-    var p = posto.getBoundingClientRect();
-    if (!rid) el.classList.add("scheda-va");
-    metti(el, { top: p.top, left: p.left, width: p.width, height: p.height });
+    /* chiusura: la scheda svanisce dov'è (non torna indietro passando sopra la barra),
+       poi il riquadro ricompare al suo posto nella pagina */
+    var SV = rid ? 0 : 300;
+    el.style.transition = "opacity " + SV + "ms ease"; el.style.opacity = "0";
     velo.classList.remove("on");
     setTimeout(function () {
-      el.classList.remove("scheda-va", "scheda-aperta");
+      el.classList.remove("scheda-ferma", "scheda-va", "scheda-aperta");
       ["top", "left", "width", "height", "--w"].forEach(function (k) { el.style.removeProperty(k); });
+      el.scrollTop = 0;
       posto.remove(); posto = null; velo.hidden = true;
       document.body.classList.remove("scheda-on");
       var t = document.querySelector(c.tocca); if (t) t.setAttribute("aria-expanded", "false");
-      aperta = null; inCorso = false;
-    }, rid ? 0 : DUR);
+      el.offsetHeight; el.style.opacity = "1";
+      setTimeout(function () { el.style.removeProperty("transition"); el.style.removeProperty("opacity"); aperta = null; inCorso = false; }, SV);
+    }, SV);
     if (!daIndietro && history.state && history.state.scheda) { ignora = true; history.back(); }
   }
   var ignora = false;
