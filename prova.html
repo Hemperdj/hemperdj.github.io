@@ -391,10 +391,11 @@
 }
 @media (min-width: 1180px) {
   .booking-scheda { display: flex; flex-direction: column; }
-  .booking-tasti { order: -1; border-bottom: 2px solid var(--ink); }
-  .listen-pc { padding-top: 36px; }
-  .booking-scheda img { border-bottom: 0; }
 }
+.booking-foto{position:relative;aspect-ratio:4/5;border-bottom:2px solid var(--ink);overflow:hidden;background:#111}
+.booking-scheda .booking-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;border:0;opacity:0;transition:opacity 1.2s ease}
+.booking-scheda .booking-foto img.su{opacity:1}
+@media (min-width: 980px) { #booking { order: -1; } }
 /* computer piccolo: due colonne (About, Booking, Projects, Past shows, Instagram a sinistra; Music a destra) */
 @media (min-width: 980px) and (max-width: 1179px) {
   main, .barra { max-width: 1160px; }
@@ -528,22 +529,6 @@ body{padding-bottom:0}
     </div>
       </div>
     </section>
-    <section class="sez" id="booking">
-      <h2 class="pill">Booking</h2>
-      <div class="sez-corpo">
-    <div class="booking booking-scheda">
-    <img src="foto-booking-live-web.webp" alt="Hemper live at Balla Coi Cinghiali" loading="lazy" width="900" height="600">
-    <div class="booking-tasti">
-    <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
-        Email</a>
-    <a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-        WhatsApp</a>
-    </div>
-    </div>
-      </div>
-    </section>
   </div>
   <div class="col col-b">
     <section class="eventi" id="eventi" hidden aria-labelledby="eventi-titolo">
@@ -600,6 +585,27 @@ body{padding-bottom:0}
     </section>
   </div>
   <div class="col col-c">
+    <section class="sez" id="booking">
+      <h2 class="pill">Booking</h2>
+      <div class="sez-corpo">
+    <div class="booking booking-scheda">
+    <div class="booking-foto" aria-label="Hemper live">
+      <img src="booking-coltura1.webp" alt="Hemper playing records at Coltura, Turin" width="900" height="1200" class="su">
+      <img src="booking-papadoble1.webp" alt="Hemper live at Papa Doble" width="900" height="1200" loading="lazy">
+      <img src="booking-lapopular.webp" alt="Hemper live at La Popular" width="900" height="1200" loading="lazy">
+      <img src="booking-ttrane.webp" alt="Hemper DJ set at TTrane" width="900" height="1200" loading="lazy">
+    </div>
+    <div class="booking-tasti">
+    <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
+        Email</a>
+    <a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        WhatsApp</a>
+    </div>
+    </div>
+      </div>
+    </section>
     <section class="sez listen-pc" id="listen-pc" hidden>
       <div class="sez-corpo"><h3>Listen &amp; dig</h3></div>
     </section>
@@ -1105,6 +1111,15 @@ body{padding-bottom:0}
     else if (sez.hidden === false) { h3.after(ul); sez.hidden = true; h3.hidden = false; sez.id = "listen-pc"; h3.id = "listen"; }
   }
   metti(); mq.addEventListener("change", metti);
+})();
+</script>
+<script>
+/* Booking: le foto live scorrono a ciclo continuo (dissolvenza ogni 4 s) */
+(function () {
+  var f = document.querySelectorAll(".booking-foto img"); if (f.length < 2) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var i = 0;
+  setInterval(function () { f[i].classList.remove("su"); i = (i + 1) % f.length; f[i].classList.add("su"); }, 4000);
 })();
 </script>
 <script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js">
