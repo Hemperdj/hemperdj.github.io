@@ -356,10 +356,16 @@
 .gjm.aperto .gjm-cop{border-bottom:2px solid var(--ink)}
 .gjm:not(.aperto) .sc-lista{display:none}
 .gjm-cop img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.gjm-cop figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;text-align:left;color:#fff;
-  background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.35) 70%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.gjm-cop strong{font-size:20px;line-height:1.1}
-.gjm-cop span{font-size:13px;opacity:.95}
+/* copertina in stile grafiche RBL: scritte bianche maiuscole, riga sottile, "Live on RBL.media" */
+.gjm-cop figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;text-align:left;color:#fff;
+  font-family:"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;
+  background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,.3) 65%,rgba(0,0,0,0))}
+.rbl-titolo{display:block;font-size:15px;font-weight:400;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.75)}
+.rbl-titolo b,.rbl-riga b{font-weight:700}
+.rbl-riga{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px;font-size:11px;font-weight:400}
+.rbl-riga i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e9e9e9;margin-right:6px;vertical-align:0}
+.rbl-logo{position:absolute;top:10px;right:10px;width:30px;height:30px;background:#fff;color:#2b8fd6;display:grid;place-items:center}
+.rbl-logo svg{width:22px;height:22px}
 .sc-lista{list-style:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:12px;max-height:min(300px,45vh);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .gjm .player-scheda{box-shadow:3px 3px 0 var(--ink)}
 .sc-lista .player{border-radius:18px;box-shadow:5px 5px 0 var(--ink)}
@@ -491,7 +497,11 @@
         <div class="gjm">
           <figure class="gjm-cop" role="button" tabindex="0" aria-expanded="false" aria-controls="gjm-lista" aria-label="Gold Jam Mine: show the episodes">
             <img src="gold-jam-mine-afro.webp" alt="" loading="lazy" width="1000" height="563">
-            <figcaption><strong>Gold Jam Mine</strong><span>Every 3rd Thursday · 6 pm · RBL Radio</span></figcaption>
+            <span class="rbl-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></svg></span>
+            <figcaption>
+              <span class="rbl-titolo"><b>Gold Jam Mine</b> w/Hemper</span>
+              <span class="rbl-riga"><b>Every 3rd Thu — 06PM CET</b><span><i></i>Live on <b>RBL.media</b></span></span>
+            </figcaption>
           </figure>
         <ul class="sc-lista" id="gjm-lista">
           <li><button type="button" class="player-scheda sc" data-sc="2432106837" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-301026" aria-label="Gold Jam Mine – 30 Oct 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 30 Oct 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
