@@ -299,7 +299,7 @@
   .menu-voci a[hidden] { display: none; }
   body.menu-aperto { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) { .menu-velo, .menu-voci a { transition: none; } }
-  html { scroll-behavior: smooth; }
+  html { overscroll-behavior-y: none; scroll-behavior: smooth; }
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
   /* Testo solo per Google e lettori di schermo: non si vede */
   .solo-lettori { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
@@ -348,7 +348,7 @@
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .about-card .leggi:active{opacity:.6}
 .about-card .about-altro p:last-child{opacity:.8}
-.about-card > p:last-of-type{opacity:1;margin-bottom:12px}
+.about-testo > p:last-of-type{opacity:1;margin-bottom:12px}
 .booking-scheda{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
 .booking-scheda img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-bottom:2px solid var(--ink)}
 .booking-tasti{display:flex}
@@ -479,7 +479,7 @@
 @media (hover:hover){.booking-foto:hover .booking-scegli{opacity:1;visibility:visible}}
 /* Riga finale: larga tutta la pagina, sotto tutte le colonne */
 body{padding-bottom:0}
-.piede{display:block;width:100%;margin-top:48px;font-size:inherit;border:0;border-radius:0;background:var(--card);border-top:2px solid var(--ink);box-shadow:0 -4px 0 var(--ink);
+.piede{display:block;width:100%;margin-top:48px;font-size:inherit;border:0;border-radius:0;background:var(--card);border-top:2px solid var(--ink);box-shadow:0 -4px 0 var(--ink),0 400px 0 400px var(--card);
   padding:22px 16px calc(22px + env(safe-area-inset-bottom))}
 .piede-dentro{max-width:1680px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .piede-icone{display:flex;gap:14px}
@@ -530,6 +530,10 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 [role=button].about-card,.mix-cop,.gjm-cop,.booking-foto,#passati-lista{cursor:pointer}
 /* About: il resto della bio solo a scheda aperta */
 .about-card:not(.scheda-aperta) .about-altro{display:none}
+.about-card.scheda-aperta{display:flex;flex-direction:column}
+.about-card.scheda-aperta>*{flex:none}
+.about-card.scheda-aperta.scheda-ferma{overflow:hidden!important}
+.about-card.scheda-aperta .about-testo{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .about-card.scheda-aperta img{flex:none!important;height:auto!important;max-height:none;object-fit:contain}
 /* Music: elenco di tutti i mix solo a scheda aperta */
 .mix-altri{line-height:1.3;display:none;padding:14px 14px 16px;border-top:2px solid var(--ink)}
@@ -623,12 +627,14 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 
     <div class="about-card" role="button" tabindex="0" aria-expanded="false" aria-label="About Hemper: open">
       <img src="about-web.webp" alt="Hemper holding a record" loading="lazy" width="800" height="1000">
+      <div class="about-testo">
       <p>Turin-based DJ and record digger, from American Black music to the rhythms of Central and South America.</p>
       <div class="about-altro" id="about-altro">
       <p>He keeps digging for rare compilations from West Africa. He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda
         Larga and resident DJ and A&amp;R at the Comala community hub. Today he hosts
         Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
       <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
+      </div>
       </div>
     </div>
       </div>
@@ -1243,7 +1249,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 /* Schede che si aprono (vedi sopra nello stile). Ogni scheda: l'elemento che si ingrandisce + il punto da toccare. */
 (function () {
   var SCHEDE = [
-    { el: ".about-card", tocca: ".about-card", w: 520, nome: "about" },
+    { el: ".about-card", tocca: ".about-card", w: 520, nome: "about", foto: 0.8, testo: 230 },
     { el: ".mix-card", tocca: ".mix-cop", w: 480, nome: "music" },
     { el: ".gjm", tocca: ".gjm-cop", w: 560, nome: "gold-jam-mine" },
     { el: ".booking-scheda", tocca: ".booking-foto", w: 480, nome: "booking" },
@@ -1262,14 +1268,17 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     posto = document.createElement("div"); posto.className = "scheda-posto";
     posto.style.height = r.height + "px"; posto.style.flex = cs.flex; posto.style.marginTop = cs.marginTop; posto.style.marginBottom = cs.marginBottom;
     el.parentNode.insertBefore(posto, el);           /* l'elemento non si sposta nel DOM: il player resta vivo */
+    /* la scheda sta sempre sotto la barra in alto (logo + Next show), mai sopra */
+    var barra = document.querySelector(".topbar"), su = (barra ? Math.max(0, barra.getBoundingClientRect().bottom) : 0) + 14;
+    var spazio = innerHeight - su - 16;
     var W = Math.min(c.w, innerWidth - 24);
+    /* About: foto intera e ferma, sotto almeno "testo" px per leggere: se serve la scheda si stringe */
+    if (c.foto) W = Math.max(260, Math.min(W, (spazio - c.testo) * c.foto));
     el.style.setProperty("--w", W + "px");
     el.classList.add("scheda-aperta");
     /* misura della scheda aperta */
     el.style.top = "0px"; el.style.left = "0px"; el.style.width = W + "px"; el.style.height = "auto";
-    /* la scheda sta sempre sotto la barra in alto (logo + Next show), mai sopra */
-    var barra = document.querySelector(".topbar"), su = (barra ? Math.max(0, barra.getBoundingClientRect().bottom) : 0) + 14;
-    var spazio = innerHeight - su - 16, H = Math.min(el.scrollHeight, spazio);
+    var H = Math.min(el.scrollHeight, spazio);
     var fine = { top: su + Math.max(0, (spazio - H) / 2), left: (innerWidth - W) / 2, width: W, height: H };
     metti(el, r); el.offsetHeight;
     velo.hidden = false; velo.offsetHeight; velo.classList.add("on");
