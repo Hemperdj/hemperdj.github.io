@@ -381,8 +381,8 @@
   #about { order: 1; } #eventi { order: 2; } #music { order: 3; } #projects { order: 4; }
   #passati { order: 5; } #booking { order: 6; }
 @media (min-width: 980px) {
-  main { max-width: 1360px; padding: 40px 32px 0; }
-  .barra { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
+  main { max-width: 1680px; padding: 40px 40px 0; }
+  .barra { max-width: 1680px; margin: 0 auto; padding: 0 40px; }
   .menu-sezioni { flex-direction: row; align-items: flex-start; gap: 40px; }
   .menu-sezioni > .col { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
   .col-a { flex: 1; } .col-b { flex: 1.15; } .col-c { flex: 1; }
@@ -431,7 +431,7 @@
 body{padding-bottom:0}
 .piede{display:block;width:100%;margin-top:48px;font-size:inherit;border:0;border-radius:0;background:var(--card);border-top:2px solid var(--ink);box-shadow:0 -4px 0 var(--ink);
   padding:22px 16px calc(22px + env(safe-area-inset-bottom))}
-.piede-dentro{max-width:1360px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.piede-dentro{max-width:1680px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .piede-icone{display:flex;gap:14px}
 .piede-icone a{width:46px;height:46px;display:grid;place-items:center;color:var(--ink);background:var(--card);
   border:2px solid var(--ink);border-radius:50%;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
@@ -440,7 +440,7 @@ body{padding-bottom:0}
 .piede-diritti{margin:0;font-size:13px}
 @media (min-width:980px){
   .piede{padding:20px 32px}
-  .piede-dentro{flex-direction:row;justify-content:space-between}
+  .piede-dentro{flex-direction:row;justify-content:center;gap:28px}
 }
 /* Segnaposto sotto il player Mixcloud: lo copre l'iframe quando carica, nessun clic in più */
 .mix-player{position:relative;height:120px;background:var(--card)}
@@ -458,7 +458,7 @@ body{padding-bottom:0}
 .passati li.con-locandina:hover{background:rgba(191,227,214,.6)}
 .passati li.con-locandina:active{background:var(--accent)}
 .passati li.con-locandina:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.passati li .foto-ico{flex:0 0 auto;width:20px;height:20px;opacity:.55}
+.passati li .foto-ico{display:none}
 .passati li .foto-ico svg{width:100%;height:100%;display:block}
 .passati li.con-locandina .quando{align-self:baseline}
 </style>
