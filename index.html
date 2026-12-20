@@ -378,10 +378,10 @@
 /* Computer: pagina larga, due colonne (sul telefono .col non esiste: ordine originale) */
   .menu-sezioni > .col { display: contents; }
   #about { order: 1; } #eventi { order: 2; } #music { order: 3; } #projects { order: 4; }
-  #passati { order: 5; } #booking { order: 6; } #instagram { order: 7; }
+  #passati { order: 5; } #booking { order: 6; }
 @media (min-width: 980px) {
-  main { max-width: 1360px; padding: 40px 32px 0; }
-  .barra { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
+  main { max-width: 1680px; padding: 40px 40px 0; }
+  .barra { max-width: 1680px; margin: 0 auto; padding: 0 40px; }
   .menu-sezioni { flex-direction: row; align-items: flex-start; gap: 40px; }
   .menu-sezioni > .col { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
   .col-a { flex: 1; } .col-b { flex: 1.15; } .col-c { flex: 1; }
@@ -390,10 +390,13 @@
 }
 @media (min-width: 1180px) {
   .booking-scheda { display: flex; flex-direction: column; }
-  .booking-tasti { order: -1; border-bottom: 2px solid var(--ink); }
-  .listen-pc { padding-top: 36px; }
-  .booking-scheda img { border-bottom: 0; }
 }
+.booking-foto{position:relative;aspect-ratio:4/5;border-bottom:2px solid var(--ink);overflow:hidden;background:#111}
+.booking-scheda .booking-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;border:0;opacity:0;transition:opacity 1.2s ease}
+.booking-scheda .booking-foto img.su{opacity:1}
+.booking-scheda .booking-foto img{object-position:center top}
+.booking-scheda .booking-foto img[src*="coltura"]{object-position:center 60%}
+@media (min-width: 980px) { #booking { order: -1; } }
 /* computer piccolo: due colonne (About, Booking, Projects, Past shows, Instagram a sinistra; Music a destra) */
 @media (min-width: 980px) and (max-width: 1179px) {
   main, .barra { max-width: 1160px; }
@@ -401,12 +404,102 @@
     align-items: start; column-gap: 36px; row-gap: 34px; }
   .col-a { grid-area: a; } .col-b { grid-area: b; } .col-c { grid-area: c; }
 }
+/* Computer largo (≥1180px): due fasce. In alto About, Music (Tono) e Booking alti uguali;
+   sotto Projects, poi al centro le sottosezioni di Music (Radio & mixes, Listen & dig), poi Past shows */
+@media (min-width: 1180px) {
+  .menu-sezioni { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "about music booking" "projects radio passati" "projects listen passati";
+    column-gap: 32px; row-gap: 40px; align-items: start; }
+  .menu-sezioni > .col { display: contents; }
+  #about { grid-area: about; } #music { grid-area: music; } #booking { grid-area: booking; }
+  #listen, #listen-pc { grid-area: listen; } #projects { grid-area: projects; }
+  #radio-pc { grid-area: radio; } #passati { grid-area: passati; }
+  #about, #music, #booking { align-self: stretch; display: flex; flex-direction: column; }
+  #about > .sez-corpo, #booking > .sez-corpo { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .about-card, .booking-scheda { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .about-card img { flex: 1 1 0; min-height: 220px; height: 0; object-fit: cover; object-position: center 25%; }
+  .booking-scheda .booking-foto { flex: 1 1 0; min-height: 220px; aspect-ratio: auto; }
+  #latest-mix { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #music .mix-wrap { margin-top: 0; }
+  #radio-pc > .sez-corpo > #radio-blocco > h3:first-child, #listen > .sez-corpo > h3:first-child { margin-top: 0; }
+  #radio-pc .sez-corpo, #listen-pc .sez-corpo, #listen .sez-corpo { padding-top: 0; }
+}
+/* Menu da computer (≥1144px): voci in fila nella barra; sotto resta il pulsante Menu col velo */
+.nav-pc{display:none}
+@media (min-width:1144px){
+  .menu-btn{display:none}
+  .menu-velo{display:none !important}
+  body.menu-aperto{overflow:visible}
+  .nav-pc{display:flex;align-items:center;gap:12px}
+}
+.nav-pc > a,.nav-voce > button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;padding:7px 16px;
+  font-family:inherit;font-weight:700;font-size:15px;line-height:1.2;color:var(--ink);text-decoration:none;background:var(--card);
+  border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+.nav-pc > a:hover,.nav-voce > button:hover,.nav-voce.aperta > button{background:var(--accent)}
+.nav-pc > a:hover,.nav-voce > button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.nav-pc > a:active,.nav-voce > button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.nav-pc > a:focus-visible,.nav-voce > button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.nav-voce{position:relative}
+.freccia{display:inline-flex}
+.freccia svg{width:12px;height:12px;transition:transform .2s}
+.nav-voce.aperta .freccia svg{transform:rotate(180deg)}
+.nav-tendina{position:absolute;top:calc(100% + 12px);left:0;z-index:40;min-width:190px;display:none;flex-direction:column;gap:2px;padding:8px;
+  background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
+.nav-tendina::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.nav-voce.aperta .nav-tendina{display:flex;animation:sottoApri .2s ease}
+.nav-tendina a{padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.nav-tendina a:hover,.nav-tendina a:focus-visible{background:var(--accent);outline:none}
+/* Riga finale: larga tutta la pagina, sotto tutte le colonne */
+body{padding-bottom:0}
+.piede{display:block;width:100%;margin-top:48px;font-size:inherit;border:0;border-radius:0;background:var(--card);border-top:2px solid var(--ink);box-shadow:0 -4px 0 var(--ink);
+  padding:22px 16px calc(22px + env(safe-area-inset-bottom))}
+.piede-dentro{max-width:1680px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.piede-icone{display:flex;gap:14px}
+.piede-icone a{width:46px;height:46px;display:grid;place-items:center;color:var(--ink);background:var(--card);
+  border:2px solid var(--ink);border-radius:50%;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+.piede-icone a:hover{background:var(--accent);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.piede-icone svg{width:22px;height:22px}
+.piede-diritti{margin:0;font-size:13px}
+@media (min-width:980px){
+  .piede{padding:20px 32px}
+  .piede-dentro{flex-direction:row;justify-content:center;gap:28px}
+}
+/* Segnaposto sotto il player Mixcloud: lo copre l'iframe quando carica, nessun clic in più */
+.mix-player{position:relative;height:120px;background:var(--card)}
+.mix-player iframe{position:relative;z-index:1}
+.mix-segnaposto{position:absolute;inset:0;z-index:0;display:flex;align-items:center;gap:12px;padding:0 18px;line-height:1.2;
+  pointer-events:none;transition:opacity .3s ease}
+.mix-player.caricato .mix-segnaposto{opacity:0}
+.mix-segnaposto .play{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);border:2px solid var(--ink)}
+.mix-segnaposto .play svg{width:20px;height:20px;margin-left:2px}
+.mix-segnaposto .mix-testo{min-width:0;display:flex;flex-direction:column;gap:3px}
+.mix-segnaposto .mix-titolo{font-weight:700;font-size:15px}
+.mix-segnaposto small{font-size:13px;opacity:.7}
+/* Past shows: è tutta la riga ad aprire la locandina (solo se c'è) */
+.passati li.con-locandina{cursor:pointer;margin:0 -16px;padding:10px 16px;align-items:center;transition:background .12s}
+.passati li.con-locandina:hover{background:rgba(191,227,214,.6)}
+.passati li.con-locandina:active{background:var(--accent)}
+.passati li.con-locandina:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.passati li .foto-ico{display:none}
+.passati li .foto-ico svg{width:100%;height:100%;display:block}
+.passati li.con-locandina .quando{align-self:baseline}
 </style>
 </head>
 <body>
 <nav class="topbar" aria-label="Menu">
   <div class="barra">
     <a class="marchio" href="#top"><img src="avatar-web.webp" alt="Hemper"><img class="scritta" src="el-scritta-viola-web.webp" alt="Hemper – Sonic Journey"></a>
+    <!-- Computer (≥1144px): voci in fila nella barra, come El Palmas; Music e Projects con tendina -->
+    <div class="nav-pc">
+      <a href="#about">About</a>
+      <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Music <span class="freccia" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span></button>
+        <div class="nav-tendina"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div></div>
+      <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Projects <span class="freccia" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span></button>
+        <div class="nav-tendina"><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">Gran Bei Dischi</a><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">Hemper Home</a></div></div>
+      <a href="#passati">Past shows</a>
+      <a href="#booking">Booking</a>
+    </div>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-velo">
       <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
     </button>
@@ -424,7 +517,6 @@
     <div class="sotto"><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">Gran Bei Dischi</a><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">Hemper Home</a></div>
     <a href="#passati">Past shows</a>
     <a href="#booking">Booking</a>
-    <a href="#instagram">Instagram</a>
     <img class="menu-fenicottero" src="el-fenicottero-web.webp" alt="">
   </nav>
   <div class="menu-piede">
@@ -459,22 +551,6 @@
     </div>
       </div>
     </section>
-    <section class="sez" id="booking">
-      <h2 class="pill">Booking</h2>
-      <div class="sez-corpo">
-    <div class="booking booking-scheda">
-    <img src="foto-booking-live-web.webp" alt="Hemper live at Balla Coi Cinghiali" loading="lazy" width="900" height="600">
-    <div class="booking-tasti">
-    <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
-        Email</a>
-    <a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-        WhatsApp</a>
-    </div>
-    </div>
-      </div>
-    </section>
   </div>
   <div class="col col-b">
     <section class="eventi" id="eventi" hidden aria-labelledby="eventi-titolo">
@@ -488,9 +564,15 @@
         <!-- Ultimo mix: per cambiarlo, cambia la foto (mix-*.jpg), il testo alt e il percorso dopo feed= -->
         <div class="mix-wrap"><div class="mix-card">
           <img src="mix-tono-web.webp" alt="Hemper live @ Tono, Turin" loading="lazy" width="800" height="800">
-          <iframe title="Hemper @ Tono, Torino – 18.10.2026 (Mixcloud)" width="100%" height="120" frameborder="0" allow="autoplay"
-            src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;hide_artwork=1&amp;light=1&amp;feed=%2Fhempermusic%2Fhemper-tono-torino-18102026%2F"></iframe>
+          <div class="mix-player" id="mix-player">
+            <!-- segnaposto: sta sotto l'iframe; quando il player carica lo copre e sparisce da solo -->
+            <div class="mix-segnaposto" aria-hidden="true"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span><small>Mixcloud · 3:12:14</small></span></div>
+            <iframe title="Hemper @ Tono, Torino – 18.10.2026 (Mixcloud)" width="100%" height="120" frameborder="0" allow="autoplay"
+              onload="var p=this.parentNode;setTimeout(function(){p.classList.add('caricato')},600)"
+              src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;hide_artwork=1&amp;light=1&amp;feed=%2Fhempermusic%2Fhemper-tono-torino-18102026%2F"></iframe>
+          </div>
         </div></div>
+        <div id="radio-blocco">
         <h3 id="radio">Radio &amp; mixes</h3>
         <!-- Copertina dello show + episodi da soundcloud.com/rblmedia in un riquadro che scorre (come Past shows) -->
         <div class="gjm">
@@ -513,6 +595,7 @@
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 18.8 9.5 4.75 4.75 0 0 1 18 19z"/></svg>
       Mixes on Mixcloud</a></li>
     </ul>
+        </div>
         <h3 id="listen">Listen &amp; dig</h3>
     <ul class="links" id="listen-lista">
     <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
@@ -524,8 +607,30 @@
     </ul>
       </div>
     </section>
+    <section class="sez radio-pc" id="radio-pc" hidden><div class="sez-corpo"></div></section>
   </div>
   <div class="col col-c">
+    <section class="sez" id="booking">
+      <h2 class="pill">Booking</h2>
+      <div class="sez-corpo">
+    <div class="booking booking-scheda">
+    <div class="booking-foto" aria-label="Hemper live">
+      <img src="booking-coltura1.webp" alt="Hemper playing records at Coltura, Turin" width="900" height="1200" class="su">
+      <img src="booking-papadoble1.webp" alt="Hemper live at Papa Doble" width="900" height="1200" loading="lazy">
+      <img src="booking-lapopular.webp" alt="Hemper live at La Popular" width="900" height="1200" loading="lazy">
+      <img src="booking-ttrane.webp" alt="Hemper DJ set at TTrane" width="900" height="1200" loading="lazy">
+    </div>
+    <div class="booking-tasti">
+    <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
+        Email</a>
+    <a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        WhatsApp</a>
+    </div>
+    </div>
+      </div>
+    </section>
     <section class="sez listen-pc" id="listen-pc" hidden>
       <div class="sez-corpo"><h3>Listen &amp; dig</h3></div>
     </section>
@@ -548,22 +653,23 @@
       <ul id="passati-lista"></ul>
       </div>
     </section>
-    <section class="sez" id="instagram">
-      <h2 class="pill">Instagram</h2>
-      <div class="sez-corpo">
-    <ul class="links">
-    <li><a href="https://instagram.com/hemperdj" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-      @hemperdj</a></li>
-    </ul>
-      </div>
-    </section>
   </div>
   </div>
 
-  <footer>© Hemper · DJ &amp; record digger · Turin</footer>
   <div id="poster-vista" class="poster-vista" hidden role="dialog" aria-label="Poster"><img alt=""></div>
 </main>
+<!-- Riga finale, larga tutta la pagina: contatti + diritti -->
+<footer class="piede">
+  <div class="piede-dentro">
+    <div class="piede-icone">
+      <a href="https://instagram.com/hemperdj" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="mailto:hemperdj@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg></a>
+      <a href="https://api.whatsapp.com/send?phone=393715603828" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+    </div>
+    <p class="piede-diritti">© 2026 Hemper · All rights reserved · Turin</p>
+    <!-- Esibirsi: nome coop, P.IVA, sede – da inserire -->
+  </div>
+</footer>
 <script>
 /* About: "Read more" apre il resto della bio, "Read less" lo richiude */
 (function () {
@@ -629,6 +735,47 @@
   });
   velo.addEventListener("click", function (ev) { if (ev.target === velo) chiudi(); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !velo.hidden) chiudi(); });
+  /* allargando la finestra oltre 1144px col velo aperto, lo si chiude */
+  matchMedia("(min-width: 1144px)").addEventListener("change", function (m) { if (m.matches && !velo.hidden) chiudi(); });
+})();
+
+/* Menu da computer: Music e Projects aprono la tendina al passaggio del mouse o al clic;
+   un secondo clic la richiude; una sottovoce porta alla sezione. */
+(function () {
+  var pc = document.querySelector(".nav-pc"); if (!pc) return;
+  var voci = [].slice.call(pc.querySelectorAll(".nav-voce"));
+  function chiudiTutte(tranne) {
+    voci.forEach(function (v) {
+      if (v === tranne) return;
+      v.classList.remove("aperta", "fissa"); v.querySelector("button").setAttribute("aria-expanded", "false");
+    });
+  }
+  function apri(v) { chiudiTutte(v); v.classList.add("aperta"); v.querySelector("button").setAttribute("aria-expanded", "true"); }
+  voci.forEach(function (v) {
+    var b = v.querySelector("button"), t;
+    v.addEventListener("mouseenter", function () { clearTimeout(t); if (!v.classList.contains("aperta")) apri(v); });
+    v.addEventListener("mouseleave", function () {
+      if (v.classList.contains("fissa")) return;
+      t = setTimeout(function () { v.classList.remove("aperta"); b.setAttribute("aria-expanded", "false"); }, 250);
+    });
+    b.addEventListener("click", function () {
+      clearTimeout(t);
+      if (v.classList.contains("fissa")) chiudiTutte();
+      else { apri(v); v.classList.add("fissa"); }
+    });
+  });
+  document.addEventListener("click", function (ev) { if (!ev.target.closest(".nav-voce")) chiudiTutte(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") chiudiTutte(); });
+  pc.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a"); if (!a) return;
+    var h = a.getAttribute("href");
+    chiudiTutte();
+    if (h.charAt(0) !== "#") return;
+    ev.preventDefault();
+    /* cercata al momento del clic: sul PC largo #listen è la sottosezione spostata in cima alla colonna destra */
+    var sez = document.querySelector(h);
+    if (sez && !sez.hidden) sez.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 })();
 
 </script>
@@ -678,16 +825,24 @@
       var li = el("li");
       var d = e.data;
       li.appendChild(el("span", "quando", d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear()));
-      var cosa = el(e.locandina ? "button" : "span", "cosa");
+      var cosa = el("span", "cosa");
       cosa.appendChild(el("span", "t", e.titolo));
       var dove = [e.locale, e.citta].filter(Boolean).join(" · ");
       if (dove) cosa.appendChild(el("small", "", dove));
+      li.appendChild(cosa);
+      /* con locandina: tutta la riga la apre a tutto schermo (un tocco); senza, la riga resta testo */
       if (e.locandina) {
-        cosa.type = "button";
-        cosa.setAttribute("aria-label", e.titolo + " – show poster");
-        cosa.onclick = (function (src, alt) { return function () { apriPoster(src, alt); }; })(e.locandina, "Poster " + e.titolo);
+        li.className = "con-locandina";
+        li.setAttribute("role", "button"); li.tabIndex = 0;
+        li.setAttribute("aria-label", d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear() + ", " + e.titolo + (dove ? ", " + dove : "") + " – show poster");
+        var ico = el("span", "foto-ico"); ico.setAttribute("aria-hidden", "true");
+        ico.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="9" cy="9" r="1.6"/><path d="M20.5 15.5l-5-5L5 20.5"/></svg>';
+        li.appendChild(ico);
+        var vedi = (function (src, alt) { return function () { apriPoster(src, alt); }; })(e.locandina, "Poster " + e.titolo);
+        li.onclick = vedi;
+        li.onkeydown = function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); vedi(); } };
       }
-      li.appendChild(cosa); lista.appendChild(li);
+      lista.appendChild(li);
     });
     document.getElementById("passati").hidden = passati.length === 0;
     var sez = document.getElementById("passati"), btn = document.getElementById("passati-apri");
@@ -705,7 +860,7 @@
     btn.onclick = function () { apriChiudi(!lista.classList.contains("tutte-visibili")); };
     /* anche un tocco sul riquadro chiuso lo apre (non sulle locandine) */
     lista.onclick = function (ev) {
-      if (!lista.classList.contains("tutte-visibili") && !ev.target.closest("button")) apriChiudi(true);
+      if (!lista.classList.contains("tutte-visibili") && !ev.target.closest("button, .con-locandina")) apriChiudi(true);
     };
   }
 
@@ -902,9 +1057,11 @@
    Niente cookie, niente dati personali. */
 (function () {
   function nome(t) {
+    var r = t.closest(".con-locandina");
+    if (r) return "locandina-" + ((r.querySelector(".t") || {}).textContent || "");
     var a = t.closest("a, button"); if (!a) return null;
     if (a.closest(".booking")) return "booking-" + a.textContent.trim().toLowerCase();
-    if (a.closest(".socials")) return "contatto-" + (a.getAttribute("aria-label") || "").toLowerCase();
+    if (a.closest(".socials, .piede-icone")) return "contatto-" + (a.getAttribute("aria-label") || "").toLowerCase();
     if (a.classList.contains("cal")) return "calendario-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("poster")) return "locandina-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("vai")) return "info-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
@@ -969,7 +1126,20 @@
 })();
 </script>
 <script>
-/* Listen & dig: sul computer largo va in cima alla colonna destra */
+/* Radio & mixes: sul computer largo scende nella seconda fascia, sotto Tono */
+(function () {
+  var b = document.getElementById("radio-blocco"), sez = document.getElementById("radio-pc");
+  if (!b || !sez) return;
+  var casa = b.parentNode, dopo = b.nextSibling, mq = matchMedia("(min-width: 1180px)");
+  function metti() {
+    if (mq.matches) { sez.querySelector(".sez-corpo").appendChild(b); sez.hidden = false; }
+    else if (!sez.hidden) { casa.insertBefore(b, dopo); sez.hidden = true; }
+  }
+  metti(); mq.addEventListener("change", metti);
+})();
+</script>
+<script>
+/* Listen & dig: sul computer largo va al centro, sotto Radio & mixes */
 (function () {
   var h3 = document.getElementById("listen"), ul = document.getElementById("listen-lista"),
       sez = document.getElementById("listen-pc"); if (!h3 || !ul || !sez) return;
@@ -979,6 +1149,15 @@
     else if (sez.hidden === false) { h3.after(ul); sez.hidden = true; h3.hidden = false; sez.id = "listen-pc"; h3.id = "listen"; }
   }
   metti(); mq.addEventListener("change", metti);
+})();
+</script>
+<script>
+/* Booking: le foto live scorrono a ciclo continuo (dissolvenza ogni 4 s) */
+(function () {
+  var f = document.querySelectorAll(".booking-foto img"); if (f.length < 2) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var i = 0;
+  setInterval(function () { f[i].classList.remove("su"); i = (i + 1) % f.length; f[i].classList.add("su"); }, 4000);
 })();
 </script>
 <script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js">
