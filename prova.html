@@ -334,8 +334,9 @@
 @keyframes sottoApri{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .menu-voci .sotto a{font-size:14px;font-weight:600;letter-spacing:.08em;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.55)}
 .sez h3{scroll-margin-top:120px}
-.menu-fenicottero{position:absolute;right:-24px;top:0;bottom:auto;height:var(--fen-h,100%);width:auto;max-width:calc(100% + 24px - 276px);object-fit:contain;object-position:right bottom;pointer-events:none;opacity:0;transform:translateX(40px) scaleX(-1);transition:opacity .45s ease 0s,transform .45s ease 0s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.menu-fenicottero{position:absolute;right:8px;top:0;bottom:auto;height:var(--fen-h,100%);width:auto;max-width:calc(100% - 8px - 276px);object-fit:contain;object-position:right bottom;pointer-events:none;opacity:0;transform:translateX(40px) scaleX(-1);transition:opacity .45s ease 0s,transform .45s ease 0s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .menu-velo.aperto .menu-fenicottero{opacity:1;transform:scaleX(-1)}
+@media (max-width:420px){.menu-fenicottero{right:-10px;max-width:calc(100% + 10px - 236px)}}
 /* prova-notte: About corto, Booking a scheda, Gold Jam Mine, Past shows che scorre */
 .about-altro[hidden]{display:none}
 .about-card .leggi{all:unset;cursor:pointer;display:inline-block;margin:0 16px 14px;padding:4px 0;font-family:inherit;font-size:13px;font-weight:700;
