@@ -529,7 +529,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 .scheda-aperta .scheda-x{position:sticky;float:right;align-self:flex-end;flex:none;margin:10px 10px -46px 0}
 [role=button].about-card,.mix-cop,.gjm-cop,.booking-foto,#passati-lista{cursor:pointer}
 /* About: il resto della bio solo a scheda aperta */
-.about-card:not(.scheda-aperta) .about-altro{display:none}
+.about-card:not(.scheda-aperta):not(.scheda-qui) .about-altro{display:none}
 .about-card.scheda-aperta{display:flex;flex-direction:column}
 .about-card.scheda-aperta>*{flex:none}
 .about-card.scheda-aperta.scheda-ferma{overflow:hidden!important}
@@ -544,10 +544,10 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 .mx-lista .player-scheda.scelto{background:var(--accent)}
 .mx-lista .player-scheda.scelto .play{background:var(--card)}
 /* Gold Jam Mine: a scheda chiusa si vede solo l'episodio che suona */
-.gjm:not(.scheda-aperta) .sc-lista{display:none}
-.gjm:not(.scheda-aperta) .sc-lista:has(li.suona){display:flex;max-height:none;padding:12px}
-.gjm:not(.scheda-aperta) .sc-lista li:not(.suona){display:none}
-.gjm:not(.scheda-aperta):has(li.suona) .gjm-cop{border-bottom:2px solid var(--ink)}
+.gjm:not(.scheda-aperta):not(.scheda-qui) .sc-lista{display:none}
+.gjm:not(.scheda-aperta):not(.scheda-qui) .sc-lista:has(li.suona){display:flex;max-height:none;padding:12px}
+.gjm:not(.scheda-aperta):not(.scheda-qui) .sc-lista li:not(.suona){display:none}
+.gjm:not(.scheda-aperta):has(li.suona) .gjm-cop,.gjm.scheda-qui .gjm-cop{border-bottom:2px solid var(--ink)}
 .gjm.scheda-aperta .gjm-cop{border-bottom:2px solid var(--ink)}
 /* Music e Gold Jam Mine: immagine e player fermi, scorre solo l'elenco dei player */
 .mix-card.scheda-aperta,.gjm.scheda-aperta{display:flex;flex-direction:column}
@@ -569,6 +569,15 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 /* Past shows: tutta la lista nella scheda */
 #passati-lista.scheda-aperta li:nth-child(n+7){display:flex}
 #passati-lista.scheda-aperta{padding-top:56px}
+/* Telefono: niente schede al centro, ogni riquadro si apre sul posto dentro la pagina (classe scheda-qui) */
+.mix-card.scheda-qui .mix-altri{display:block;max-height:min(300px,45vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#passati-lista.scheda-qui li:nth-child(n+7){display:flex}
+#passati-lista.scheda-qui{max-height:min(420px,60vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.booking-scheda.scheda-qui{position:relative}
+.booking-scheda.scheda-qui .booking-tasti{display:flex!important;position:absolute;left:0;right:0;bottom:0;z-index:3;gap:12px;
+  padding:56px 16px 18px;background:linear-gradient(to bottom,rgba(10,6,8,0),rgba(10,6,8,.72))}
+.booking-scheda.scheda-qui .booking-tasti a{min-height:52px;border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
+.booking-scheda.scheda-qui .booking-tasti a + a{border-left:2px solid var(--ink)}
 </style>
 </head>
 <body>
@@ -1337,6 +1346,14 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
         if (e.target.closest("a, .scheda-x, .player-scheda, .player")) return;
         if (c.nome === "past-shows" && !document.getElementById("passati").classList.contains("si-apre")) return;
         e.preventDefault();
+        if (innerWidth < 980) {                     /* telefono: si apre e si chiude sul posto */
+          var el = document.querySelector(c.el); if (!el) return;
+          var on = el.classList.toggle("scheda-qui");
+          [].forEach.call(document.querySelectorAll(c.tocca), function (x) { x.setAttribute("aria-expanded", on); });
+          if (!on) el.scrollTop = 0;
+          if (on && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "scheda-" + c.nome, title: "scheda-" + c.nome, event: true });
+          return;
+        }
         if (aperta && aperta.c === c) chiudi(); else apri(c);
       }
       t.addEventListener("click", via);
