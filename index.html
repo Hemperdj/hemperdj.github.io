@@ -337,9 +337,9 @@
 .menu-velo.aperto .menu-fenicottero{opacity:1;transform:scaleX(-1)}
 /* prova-notte: About corto, Booking a scheda, Gold Jam Mine, Past shows che scorre */
 .about-altro[hidden]{display:none}
-.about-card .leggi{all:unset;cursor:pointer;display:inline-block;margin:0 16px 16px;padding:5px 14px;font-family:inherit;font-size:13px;font-weight:700;
-  background:var(--accent);border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
-.about-card .leggi:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.about-card .leggi{all:unset;cursor:pointer;display:inline-block;margin:0 16px 14px;padding:4px 0;font-family:inherit;font-size:13px;font-weight:700;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.about-card .leggi:active{opacity:.6}
 .about-card .about-altro p:last-child{opacity:.8}
 .about-card > p:last-of-type{opacity:1;margin-bottom:12px}
 .booking-scheda{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
@@ -354,7 +354,7 @@
 .gjm-cop{position:relative;margin:0;border-bottom:2px solid var(--ink)}
 .gjm-cop img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .gjm-cop figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;text-align:left;color:#fff;
-  background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));display:flex;flex-direction:column;gap:2px}
+  background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.35) 70%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .gjm-cop strong{font-size:20px;line-height:1.1}
 .gjm-cop span{font-size:13px;opacity:.95}
 .sc-lista{list-style:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:12px;max-height:min(300px,45vh);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -439,7 +439,7 @@
         <!-- Copertina dello show + episodi da soundcloud.com/rblmedia in un riquadro che scorre (come Past shows) -->
         <div class="gjm">
           <figure class="gjm-cop">
-            <img src="gold-jam-mine-web.webp" alt="Hemper on air for Gold Jam Mine" loading="lazy" width="1000" height="563">
+            <img src="gold-jam-mine-afro.webp" alt="" loading="lazy" width="1000" height="563">
             <figcaption><strong>Gold Jam Mine</strong><span>Every 3rd Thursday · 6 pm · RBL Radio</span></figcaption>
           </figure>
         <ul class="sc-lista">
