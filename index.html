@@ -1362,6 +1362,29 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     });
   });
 
+  /* Menu: le voci che portano a una sezione la aprono anche, come se fosse stata toccata.
+     Prima la pagina scorre fin lì, poi la sezione si apre (sul computer la scheda, sul telefono sul posto). */
+  var VOCI = { "#about": "about", "#music": "music", "#latest-mix": "music", "#radio": "gold-jam-mine", "#booking": "booking", "#passati": "past-shows" };
+  function apriDaMenu(nome) {
+    var c = SCHEDE.filter(function (x) { return x.nome === nome; })[0]; if (!c) return;
+    var el = document.querySelector(c.el); if (!el) return;
+    if (c.nome === "past-shows" && !document.getElementById("passati").classList.contains("si-apre")) return;
+    if (innerWidth < 980) {
+      el.classList.add("scheda-qui");
+      [].forEach.call(document.querySelectorAll(c.tocca), function (x) { x.setAttribute("aria-expanded", "true"); });
+    } else if (!aperta) apri(c);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest(".nav-pc a[href^='#'], .menu-velo a[href^='#']"); if (!a) return;
+    if (a.classList.contains("ha-sotto")) return;   /* nel menu del telefono "Music" apre solo le sottovoci */
+    var nome = VOCI[a.getAttribute("href")]; if (!nome) return;
+    if (aperta) chiudi();
+    var fatto = false;
+    function via() { if (fatto) return; fatto = true; removeEventListener("scrollend", via); apriDaMenu(nome); }
+    setTimeout(function () { addEventListener("scrollend", via); }, 120);   /* a fine scorrimento */
+    setTimeout(via, 1100);                                                    /* riserva */
+  });
+
   /* Music: scegliere un mix lo mette nel player in alto (parte da solo, perché l'hai scelto tu) */
   var fr = document.querySelector("#mix-player iframe"), tit = document.querySelector("#mix-player .mix-titolo"),
       dur = document.querySelector("#mix-player .mix-testo small");
