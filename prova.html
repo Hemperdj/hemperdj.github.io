@@ -299,7 +299,7 @@
   .menu-voci a[hidden] { display: none; }
   body.menu-aperto { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) { .menu-velo, .menu-voci a { transition: none; } }
-  html { overscroll-behavior-y: none; scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
   /* Testo solo per Google e lettori di schermo: non si vede */
   .solo-lettori { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
@@ -1272,6 +1272,9 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     var barra = document.querySelector(".topbar"), su = (barra ? Math.max(0, barra.getBoundingClientRect().bottom) : 0) + 14;
     var spazio = innerHeight - su - 16;
     var W = Math.min(c.w, innerWidth - 24);
+    /* pagina larga (computer): la scheda cresce sul posto, un po' più larga della sua colonna */
+    var largo = innerWidth >= 980;
+    if (largo) W = Math.min(innerWidth - 24, Math.max(r.width, Math.min(c.w + 40, r.width + 60)));
     /* About: foto intera e ferma, sotto almeno "testo" px per leggere: se serve la scheda si stringe */
     if (c.foto) W = Math.max(260, Math.min(W, (spazio - c.testo) * c.foto));
     el.style.setProperty("--w", W + "px");
@@ -1279,7 +1282,10 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     /* misura della scheda aperta */
     el.style.top = "0px"; el.style.left = "0px"; el.style.width = W + "px"; el.style.height = "auto";
     var H = Math.min(el.scrollHeight, spazio);
-    var fine = { top: su + Math.max(0, (spazio - H) / 2), left: (innerWidth - W) / 2, width: W, height: H };
+    var fine = largo
+      ? { top: Math.min(Math.max(r.top, su), innerHeight - 16 - H),              /* resta dov'è, scende in basso */
+          left: Math.min(Math.max(12, r.left + (r.width - W) / 2), innerWidth - 12 - W), width: W, height: H }
+      : { top: su + Math.max(0, (spazio - H) / 2), left: (innerWidth - W) / 2, width: W, height: H };
     metti(el, r); el.offsetHeight;
     velo.hidden = false; velo.offsetHeight; velo.classList.add("on");
     document.body.classList.add("scheda-on");
