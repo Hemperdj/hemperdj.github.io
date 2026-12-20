@@ -466,6 +466,15 @@
 .nav-voce.aperta .nav-tendina{display:flex;animation:sottoApri .2s ease}
 .nav-tendina a{padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .nav-tendina a:hover,.nav-tendina a:focus-visible{background:var(--accent);outline:none}
+.nav-passati .nav-tendina{left:auto;right:0}
+.nav-date{list-style:none;margin:0 0 4px;padding:4px 6px 8px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid rgba(0,0,0,.15);min-width:280px}
+.nav-date li{display:flex;gap:12px;font-size:13px;line-height:1.3;white-space:nowrap}
+.nav-date .quando{flex:0 0 76px;font-weight:700}
+.nav-date small{display:block;opacity:.65;font-size:12px}
+/* Booking: niente pulsanti sotto la foto; al passaggio del mouse la foto si scurisce e mostra la scelta */
+.booking-scheda .booking-tasti{display:none}
+.booking-scheda .booking-foto{border-bottom:0}
+@media (hover:hover){.booking-foto:hover .booking-scegli{opacity:1;visibility:visible}}
 /* Riga finale: larga tutta la pagina, sotto tutte le colonne */
 body{padding-bottom:0}
 .piede{display:block;width:100%;margin-top:48px;font-size:inherit;border:0;border-radius:0;background:var(--card);border-top:2px solid var(--ink);box-shadow:0 -4px 0 var(--ink);
@@ -506,15 +515,17 @@ body{padding-bottom:0}
 <nav class="topbar" aria-label="Menu">
   <div class="barra">
     <a class="marchio" href="#top"><img src="avatar-web.webp" alt="Hemper"><img class="scritta" src="el-scritta-viola-web.webp" alt="Hemper – Sonic Journey"></a>
-    <!-- Computer (≥1144px): voci in fila nella barra, come El Palmas; Music e Projects con tendina -->
+    <!-- Computer (≥1144px): voci in fila nella barra, come El Palmas; Music, Projects, Past shows e Booking con tendina al passaggio -->
     <div class="nav-pc">
       <a href="#about">About</a>
-      <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Music <span class="freccia" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span></button>
+      <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Music</button>
         <div class="nav-tendina"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div></div>
-      <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Projects <span class="freccia" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span></button>
+      <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Projects</button>
         <div class="nav-tendina"><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">Gran Bei Dischi</a><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">Hemper Home</a></div></div>
-      <a href="#passati">Past shows</a>
-      <a href="#booking">Booking</a>
+      <div class="nav-voce nav-booking"><button type="button" aria-expanded="false" aria-haspopup="true">Booking</button>
+        <div class="nav-tendina"><a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">Email</a><a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">WhatsApp</a></div></div>
+      <div class="nav-voce nav-passati"><button type="button" aria-expanded="false" aria-haspopup="true">Past shows</button>
+        <div class="nav-tendina"><ul class="nav-date" id="nav-date"></ul><a href="#passati" id="nav-passati-tot">Past shows</a></div></div>
     </div>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-velo">
       <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
@@ -531,8 +542,8 @@ body{padding-bottom:0}
     <div class="sotto"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div>
     <a href="#projects">Projects</a>
     <div class="sotto"><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">Gran Bei Dischi</a><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">Hemper Home</a></div>
-    <a href="#passati">Past shows</a>
     <a href="#booking">Booking</a>
+    <a href="#passati">Past shows</a>
     <img class="menu-fenicottero" src="el-fenicottero-web.webp" alt="">
   </nav>
   <div class="menu-piede">
@@ -858,6 +869,19 @@ body{padding-bottom:0}
       /* solo testo: nessuna riga cliccabile (le parole non si cliccano, solo le immagini) */
       lista.appendChild(li);
     });
+    var nd = document.getElementById("nav-date");
+    if (nd) {
+      nd.textContent = "";
+      var tot = document.getElementById("nav-passati-tot");
+      if (tot) tot.textContent = "Past shows " + (passati.length ? passati[0].data.getFullYear() : new Date().getFullYear());
+      passati.slice(0, 4).forEach(function (e) {
+        var li = el("li"), d = e.data;
+        li.appendChild(el("span", "quando", d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear()));
+        var c = el("span", "", e.titolo), dv = [e.locale, e.citta].filter(Boolean).join(" · ");
+        if (dv) c.appendChild(el("small", "", dv));
+        li.appendChild(c); nd.appendChild(li);
+      });
+    }
     document.getElementById("passati").hidden = passati.length === 0;
     var sez = document.getElementById("passati"), btn = document.getElementById("passati-apri");
     var piu = passati.length > 6;
@@ -1175,6 +1199,7 @@ body{padding-bottom:0}
   f.addEventListener("click", function (e) { if (e.target.closest("a")) return; metti(!f.classList.contains("scelta")); });
   f.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a")) { e.preventDefault(); metti(!f.classList.contains("scelta")); } if (e.key === "Escape") metti(false); });
   document.addEventListener("click", function (e) { if (!f.contains(e.target)) metti(false); });
+  f.addEventListener("mouseleave", function () { metti(false); });
 })();
 /* About: su computer largo, prima di aprire "Read more" blocco le altezze delle foto
    cosi la bio scende verso il basso invece di accorciare la foto */
