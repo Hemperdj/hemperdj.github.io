@@ -313,6 +313,8 @@
 @keyframes onairPulsa{0%,100%{opacity:1}50%{opacity:.25}}
 .onair-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .onair-txt .scorre{display:inline-block;padding-right:48px}
+.onair-txt .giro{display:inline-block}
+.onair{cursor:default}
 .onair-txt.ticker .nastro{display:inline-block;animation:onairScorre var(--dur,14s) linear infinite}
 @keyframes onairScorre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.onair-txt.ticker .nastro{animation:none}}
@@ -425,6 +427,20 @@
   #music .mix-wrap { margin-top: 0; }
   #radio-pc > .sez-corpo > #radio-blocco > h3:first-child, #listen > .sez-corpo > h3:first-child { margin-top: 0; }
   #radio-pc .sez-corpo, #listen-pc .sez-corpo, #listen .sez-corpo { padding-top: 0; }
+}
+/* Booking: un tocco sulla foto mostra la scelta Email / WhatsApp; un altro tocco la chiude */
+.booking-foto{cursor:pointer}
+.booking-scegli{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:rgba(20,10,13,.55);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+.booking-foto.scelta .booking-scegli{opacity:1;visibility:visible}
+.booking-scegli p{margin:0 0 4px;color:#fff;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.booking-scegli a{display:flex;align-items:center;justify-content:center;gap:10px;width:min(220px,70%);height:52px;background:var(--card);color:var(--ink);
+  text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
+.booking-scegli a:hover{background:var(--accent)}
+.booking-scegli svg{width:20px;height:20px}
+/* About aperto (computer largo): la bio scende, foto e altre schede restano come sono */
+@media (min-width: 1180px) {
+  .menu-sezioni.about-aperto #music, .menu-sezioni.about-aperto #booking { align-self: start; }
 }
 /* Menu da computer (≥1144px): voci in fila nella barra; sotto resta il pulsante Menu col velo */
 .nav-pc{display:none}
@@ -615,11 +631,20 @@ body{padding-bottom:0}
       <h2 class="pill">Booking</h2>
       <div class="sez-corpo">
     <div class="booking booking-scheda">
-    <div class="booking-foto" aria-label="Hemper live">
+    <div class="booking-foto" role="button" tabindex="0" aria-expanded="false" aria-label="Hemper live – contact for booking">
       <img src="booking-coltura1.webp" alt="Hemper playing records at Coltura, Turin" width="900" height="1200" class="su">
       <img src="booking-papadoble1.webp" alt="Hemper live at Papa Doble" width="900" height="1200" loading="lazy">
       <img src="booking-lapopular.webp" alt="Hemper live at La Popular" width="900" height="1200" loading="lazy">
       <img src="booking-ttrane.webp" alt="Hemper DJ set at TTrane" width="900" height="1200" loading="lazy">
+      <div class="booking-scegli">
+      <p>Book Hemper</p>
+    <a tabindex="-1" href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
+        Email</a>
+    <a tabindex="-1" href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        WhatsApp</a>
+      </div>
     </div>
     <div class="booking-tasti">
     <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
@@ -831,18 +856,7 @@ body{padding-bottom:0}
       var dove = [e.locale, e.citta].filter(Boolean).join(" · ");
       if (dove) cosa.appendChild(el("small", "", dove));
       li.appendChild(cosa);
-      /* con locandina: tutta la riga la apre a tutto schermo (un tocco); senza, la riga resta testo */
-      if (e.locandina) {
-        li.className = "con-locandina";
-        li.setAttribute("role", "button"); li.tabIndex = 0;
-        li.setAttribute("aria-label", d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear() + ", " + e.titolo + (dove ? ", " + dove : "") + " – show poster");
-        var ico = el("span", "foto-ico"); ico.setAttribute("aria-hidden", "true");
-        ico.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="9" cy="9" r="1.6"/><path d="M20.5 15.5l-5-5L5 20.5"/></svg>';
-        li.appendChild(ico);
-        var vedi = (function (src, alt) { return function () { apriPoster(src, alt); }; })(e.locandina, "Poster " + e.titolo);
-        li.onclick = vedi;
-        li.onkeydown = function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); vedi(); } };
-      }
+      /* solo testo: nessuna riga cliccabile (le parole non si cliccano, solo le immagini) */
       lista.appendChild(li);
     });
     document.getElementById("passati").hidden = passati.length === 0;
@@ -861,7 +875,7 @@ body{padding-bottom:0}
     btn.onclick = function () { apriChiudi(!lista.classList.contains("tutte-visibili")); };
     /* anche un tocco sul riquadro chiuso lo apre (non sulle locandine) */
     lista.onclick = function (ev) {
-      if (!lista.classList.contains("tutte-visibili") && !ev.target.closest("button, .con-locandina")) apriChiudi(true);
+      if (!lista.classList.contains("tutte-visibili") && !ev.target.closest("button")) apriChiudi(true);
     };
   }
 
@@ -879,11 +893,8 @@ body{padding-bottom:0}
       g.appendChild(el("span", "num", String(e.data.getDate())));
       g.appendChild(el("span", "mese", MESI[e.data.getMonth()]));
       var info = el("div", "info");
-      /* tutta la scheda propone di aggiungere l'evento al calendario */
-      var cal = el("a", "cal");
-      cal.title = "Add to calendar";
-      impostaCalendario(cal, e);
-      cal.setAttribute("aria-label", "Add " + e.titolo + " to your calendar");
+      /* niente più "aggiungi al calendario" (scelta dell'utente, 20-12-2026) */
+      var cal = el("span", "cal");
       info.appendChild(el("span", "titolo", e.titolo));
       var inizio = (e.ora || "").split(/\s*[–—-]\s*/)[0];
       var dove = [e.locale, e.citta, inizio].filter(Boolean).join(" · ");
@@ -909,19 +920,23 @@ body{padding-bottom:0}
       li.appendChild(box); lista.appendChild(li);
     });
     /* Next shows non si mostra più nella pagina: le date stanno nella striscia On Air */
-    /* striscia "On Air" sotto la barra: il primo evento, un tocco lo aggiunge al calendario */
+    /* striscia "On Air" sotto la barra: i prossimi eventi uno dopo l'altro, senza calendario */
     var oa = document.getElementById("onair");
     if (oa) {
       var vecchia = oa; oa = vecchia.cloneNode(true); vecchia.replaceWith(oa);
       if (eventi.length) {
-        var p1 = eventi[0];
         var t = oa.querySelector(".onair-txt"); t.textContent = ""; t.classList.remove("ticker");
-        var nastro = el("span", "nastro"), pezzo = el("span", "scorre", p1.data.getDate() + " " + MESI[p1.data.getMonth()] + " · " + p1.titolo);
-        var dv = [p1.locale, p1.citta].filter(Boolean).join(", ");
-        if (dv) pezzo.appendChild(el("small", "", dv));
+        var nastro = el("span", "nastro"), giro = el("span", "giro"), voci = [];
+        eventi.forEach(function (e) {
+          var pz = el("span", "scorre", e.data.getDate() + " " + MESI[e.data.getMonth()] + " · " + e.titolo);
+          var dv = [e.locale, e.citta].filter(Boolean).join(", ");
+          if (dv) pz.appendChild(el("small", "", dv));
+          giro.appendChild(pz); voci.push(e.titolo + (dv ? ", " + dv : ""));
+        });
+        var pezzo = giro;
         nastro.appendChild(pezzo); t.appendChild(nastro);
-        impostaCalendario(oa, p1);
-        oa.setAttribute("aria-label", "Next show: " + p1.titolo + (dv ? ", " + dv : "") + " – add to your calendar");
+        oa.removeAttribute("href");
+        oa.setAttribute("aria-label", "Next shows: " + voci.join("; "));
         oa.hidden = false;
         /* scorre sempre come un ticker radio, ripetuto quanto serve a coprire tutta la barra */
         var w = pezzo.offsetWidth || 1, k = Math.max(1, Math.ceil(t.clientWidth / w));
@@ -1150,6 +1165,30 @@ body{padding-bottom:0}
     else if (sez.hidden === false) { h3.after(ul); sez.hidden = true; h3.hidden = false; sez.id = "listen-pc"; h3.id = "listen"; }
   }
   metti(); mq.addEventListener("change", metti);
+})();
+</script>
+<script>
+/* Booking: tocco sulla foto = scegli Email o WhatsApp */
+(function () {
+  var f = document.querySelector(".booking-foto"); if (!f) return;
+  var link = f.querySelectorAll(".booking-scegli a");
+  function metti(on) { f.classList.toggle("scelta", on); f.setAttribute("aria-expanded", on); link.forEach(function (a) { a.tabIndex = on ? 0 : -1; }); }
+  f.addEventListener("click", function (e) { if (e.target.closest("a")) return; metti(!f.classList.contains("scelta")); });
+  f.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a")) { e.preventDefault(); metti(!f.classList.contains("scelta")); } if (e.key === "Escape") metti(false); });
+  document.addEventListener("click", function (e) { if (!f.contains(e.target)) metti(false); });
+})();
+/* About: su computer largo, prima di aprire "Read more" blocco le altezze delle foto
+   cosi la bio scende verso il basso invece di accorciare la foto */
+(function () {
+  var b = document.getElementById("about-leggi"), g = document.getElementById("menu-sezioni"); if (!b || !g) return;
+  var mq = matchMedia("(min-width: 1180px)");
+  var pezzi = [document.querySelector(".about-card img"), document.querySelector(".booking-foto")];
+  b.addEventListener("click", function () {
+    var aperto = b.getAttribute("aria-expanded") === "true";   /* stato prima del tocco */
+    if (!mq.matches) return;
+    if (!aperto) { pezzi.forEach(function (x) { if (x) { x.style.height = x.offsetHeight + "px"; x.style.flex = "none"; } }); g.classList.add("about-aperto"); }
+    else { pezzi.forEach(function (x) { if (x) { x.style.height = ""; x.style.flex = ""; } }); g.classList.remove("about-aperto"); }
+  }, true);
 })();
 </script>
 <script>
