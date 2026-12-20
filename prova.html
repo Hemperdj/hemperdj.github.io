@@ -300,11 +300,6 @@
   body.menu-aperto { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) { .menu-velo, .menu-voci a { transition: none; } }
   html { scroll-behavior: smooth; }
-  /* Effetto elastico: tirando oltre l'inizio o la fine, sopra la barra e sotto il piede continua il crema
-     (lo sfondo a foglie è fisso e altrimenti si vedrebbe nello spazio che si apre) */
-  .topbar::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: var(--card); pointer-events: none; }
-  .piede { position: relative; }
-  .piede::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; background: var(--card); pointer-events: none; }
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
   /* Testo solo per Google e lettori di schermo: non si vede */
   .solo-lettori { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
@@ -471,6 +466,7 @@
   background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
 .nav-tendina::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
 .nav-voce.aperta .nav-tendina{display:flex;animation:sottoApri .2s ease}
+.nav-passati .nav-tendina,.nav-voce.nav-passati.aperta .nav-tendina{display:none!important}  /* Past shows: niente tendina, il clic apre la scheda */
 .nav-tendina a{padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .nav-tendina a:hover,.nav-tendina a:focus-visible{background:var(--accent);outline:none}
 .nav-passati .nav-tendina{left:auto;right:0}
