@@ -395,6 +395,8 @@
 .booking-foto{position:relative;aspect-ratio:4/5;border-bottom:2px solid var(--ink);overflow:hidden;background:#111}
 .booking-scheda .booking-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;border:0;opacity:0;transition:opacity 1.2s ease}
 .booking-scheda .booking-foto img.su{opacity:1}
+.booking-scheda .booking-foto img{object-position:center top}
+.booking-scheda .booking-foto img[src*="coltura"]{object-position:center 60%}
 @media (min-width: 980px) { #booking { order: -1; } }
 /* computer piccolo: due colonne (About, Booking, Projects, Past shows, Instagram a sinistra; Music a destra) */
 @media (min-width: 980px) and (max-width: 1179px) {
