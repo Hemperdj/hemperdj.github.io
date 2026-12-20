@@ -467,7 +467,7 @@
 .nav-voce.aperta .nav-tendina{display:flex;animation:sottoApri .2s ease}
 .nav-tendina a{padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .nav-tendina a:hover,.nav-tendina a:focus-visible{background:var(--accent);outline:none}
-.nav-booking .nav-tendina,.nav-passati .nav-tendina{left:auto;right:0}
+.nav-passati .nav-tendina{left:auto;right:0}
 .nav-date{list-style:none;margin:0 0 4px;padding:4px 6px 8px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid rgba(0,0,0,.15);min-width:280px}
 .nav-date li{display:flex;gap:12px;font-size:13px;line-height:1.3;white-space:nowrap}
 .nav-date .quando{flex:0 0 76px;font-weight:700}
@@ -874,7 +874,7 @@ body{padding-bottom:0}
     if (nd) {
       nd.textContent = "";
       var tot = document.getElementById("nav-passati-tot");
-      if (tot) tot.textContent = passati.length + " past shows";
+      if (tot) tot.textContent = "Past shows " + (passati.length ? passati[0].data.getFullYear() : new Date().getFullYear());
       passati.slice(0, 4).forEach(function (e) {
         var li = el("li"), d = e.data;
         li.appendChild(el("span", "quando", d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear()));
