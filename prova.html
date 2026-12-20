@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hemper · Sonic Journey</title>
-<meta name="robots" content="noindex">
 <meta name="description" content="Hemper – DJ, Turin. Sonic Journey.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hemperdj.com/">
@@ -39,7 +39,7 @@
      Per cambiarlo metti "tessuto-foglie.jpg" oppure "tessuto-spirali.jpg" */
   body::before {
     content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: #0f4f4a url("tessuto-foglie.jpg") center / cover no-repeat;
+    background: #0f4f4a url("tessuto-foglie-web.webp") center / cover no-repeat;
   }
   main { width: 100%; max-width: 612px; margin: 0 auto; padding: 28px 16px 0; text-align: center; }
 
@@ -181,7 +181,6 @@
   .ancora { height: 0; }
   main { text-align: left; }
   .eventi h2, .sezione h2 { display: block; margin-left: 0; }
-  .passati .tutte { display: block; width: max-content; }
   /* Menu: sezioni a tendina che escono dal pulsante "Menu", chiuse, una sotto l'altra */
   .menu-sezioni { display: flex; flex-direction: column; gap: 34px; margin-top: 34px; }
   .menu-sezioni[hidden] { display: none; }
@@ -213,20 +212,13 @@
     -webkit-backdrop-filter: blur(7px) saturate(140%); backdrop-filter: blur(7px) saturate(140%);
     opacity: 0; transition: opacity .3s ease; }
   .menu-velo[hidden] { display: none; }
-  .menu-prossima { display: block; margin-top: 28px; padding: 12px 16px; color: var(--ink); text-decoration: none;
-    background: var(--card); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink);
-    opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
-  .menu-prossima[hidden] { display: none; }
-  .menu-prossima small { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; opacity: .7; }
-  .menu-prossima b { display: block; font-size: 16px; line-height: 1.25; margin-top: 2px; }
-  .menu-prossima span { font-size: 13px; }
   .menu-piede { margin-top: auto; padding-top: 22px; opacity: 0; transition: opacity .5s ease; }
   .menu-icone { display: flex; gap: 14px; }
   .menu-icone a { width: 48px; height: 48px; display: grid; place-items: center; color: var(--ink);
     background: var(--card); border: 2px solid var(--ink); border-radius: 50%; box-shadow: 3px 3px 0 var(--ink); }
   .menu-icone svg { width: 24px; height: 24px; }
   .menu-firma { margin: 16px 0 0; color: #fff; font-size: 14px; letter-spacing: .08em; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
-  .menu-velo.aperto .menu-prossima, .menu-velo.aperto .menu-piede { opacity: 1; transform: none; }
+  .menu-velo.aperto .menu-piede { opacity: 1; transform: none; }
   .menu-velo.aperto { opacity: 1; }
   .menu-voci { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
   .menu-voci a { display: block; padding: 5px 0; color: #fff; text-decoration: none;
@@ -239,10 +231,6 @@
   @media (prefers-reduced-motion: reduce) { .menu-velo, .menu-voci a { transition: none; } }
   html { scroll-behavior: smooth; }
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
-  .passati .tutte { all: unset; cursor: pointer; margin-top: 14px; display: inline-block; padding: 6px 16px;
-    font-family: inherit; font-size: 14px; font-weight: 700; background: var(--card);
-    border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); }
-  .passati .tutte[hidden] { display: none; }
   footer { display: inline-block; margin-top: 36px; font-size: 12px; padding: 6px 14px; border-radius: 999px; background: var(--card); border: 2px solid var(--ink); }
   #avviso-safari { position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 160%);
     width: min(92vw, 420px); background: var(--card); border: 2px solid var(--ink); border-radius: 16px;
@@ -279,12 +267,33 @@
 .sez h3{scroll-margin-top:120px}
 .menu-fenicottero{position:absolute;right:-24px;top:0;bottom:auto;height:var(--fen-h,100%);width:auto;max-width:calc(100% + 24px - 276px);object-fit:contain;object-position:right bottom;pointer-events:none;opacity:0;transform:translateX(40px) scaleX(-1);transition:opacity .45s ease 0s,transform .45s ease 0s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .menu-velo.aperto .menu-fenicottero{opacity:1;transform:scaleX(-1)}
+/* prova-notte: About corto, Booking a scheda, Gold Jam Mine, Past shows che scorre */
+.about-altro[hidden]{display:none}
+.about-card .leggi{all:unset;cursor:pointer;display:inline-block;margin:0 16px 16px;padding:5px 14px;font-family:inherit;font-size:13px;font-weight:700;
+  background:var(--accent);border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
+.about-card .leggi:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.about-card .about-altro p:last-child{opacity:.8}
+.about-card > p:last-of-type{opacity:1;margin-bottom:12px}
+.booking-scheda{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.booking-scheda img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-bottom:2px solid var(--ink)}
+.booking-tasti{display:flex}
+.booking-tasti a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:8px 12px;
+  font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--card);transition:background .12s}
+.booking-tasti a + a{border-left:2px solid var(--ink)}
+.booking-tasti a:hover,.booking-tasti a:active{background:var(--accent)}
+.booking-tasti svg{flex:0 0 22px;width:22px;height:22px}
+.sc-lista{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-direction:column;gap:14px}
+.sc-lista .player{border-radius:18px;box-shadow:5px 5px 0 var(--ink)}
+.pill-btn{all:unset;display:block;width:100%;height:100%;text-align:center;font:inherit;cursor:default}
+.passati.si-apre .pill-btn{cursor:pointer}
+.passati.si-apre #passati-lista:not(.tutte-visibili){cursor:pointer}
+#passati-lista.tutte-visibili{max-height:min(420px,60vh);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 </style>
 </head>
 <body>
 <nav class="topbar" aria-label="Menu">
   <div class="barra">
-    <a class="marchio" href="#top"><img src="avatar.jpg" alt=""><img class="scritta" src="el-scritta-viola.webp" alt="Hemper – Sonic Journey"></a>
+    <a class="marchio" href="#top"><img src="avatar-web.webp" alt=""><img class="scritta" src="el-scritta-viola-web.webp" alt="Hemper – Sonic Journey"></a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-velo">
       <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
     </button>
@@ -297,15 +306,14 @@
   <nav class="menu-voci" aria-label="Sections">
     <a href="#about">About</a>
     <a href="#music">Music</a>
-    <div class="sotto"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div>
+    <div class="sotto"><a href="#latest-mix">Latest mix</a><a href="#gold-jam-mine">Gold Jam Mine</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div>
     <a href="#projects">Projects</a>
     <div class="sotto"><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">Gran Bei Dischi</a><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">Hemper Home</a></div>
     <a href="#passati">Past shows</a>
     <a href="#booking">Booking</a>
     <a href="#instagram">Instagram</a>
-    <img class="menu-fenicottero" src="el-fenicottero.webp" alt="">
+    <img class="menu-fenicottero" src="el-fenicottero-web.webp" alt="">
   </nav>
-  <a class="menu-prossima" id="menu-prossima" href="#eventi" hidden></a>
   <div class="menu-piede">
     <div class="menu-icone">
       <a href="https://instagram.com/hemperdj" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
@@ -324,13 +332,15 @@
       <div class="sez-corpo">
 
     <div class="about-card">
-      <img src="about.jpg" alt="Hemper holding a record" loading="lazy" width="800" height="1000">
-      <p>Turin-based DJ and record digger. Raised on American Black music, Hemper found his groove in the
-        rhythms of Central and South America, and keeps digging for rare compilations from West Africa.</p>
-      <p>He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda
+      <img src="about-web.webp" alt="Hemper holding a record" loading="lazy" width="800" height="1000">
+      <p>Turin-based DJ and record digger, from American Black music to the rhythms of Central and South America.</p>
+      <div class="about-altro" id="about-altro" hidden>
+      <p>He keeps digging for rare compilations from West Africa. He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda
         Larga and resident DJ and A&amp;R at the Comala community hub. Today he hosts
         Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
       <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
+      </div>
+      <button type="button" class="leggi" id="about-leggi" aria-expanded="false" aria-controls="about-altro">Read more</button>
     </div>
       </div>
     </section>
@@ -344,10 +354,17 @@
         <h3 id="latest-mix">Latest mix</h3>
         <!-- Ultimo mix: per cambiarlo, cambia la foto (mix-*.jpg), il testo alt e il percorso dopo feed= -->
         <div class="mix-wrap"><div class="mix-card">
-          <img src="mix-tono.jpg" alt="Hemper live @ Tono, Turin" loading="lazy" width="900" height="900">
+          <img src="mix-tono-web.webp" alt="Hemper live @ Tono, Turin" loading="lazy" width="800" height="800">
           <iframe title="Hemper @ Tono, Torino – 18.10.2026 (Mixcloud)" loading="lazy" width="100%" height="120" frameborder="0" allow="autoplay"
             src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;hide_artwork=1&amp;light=1&amp;feed=%2Fhempermusic%2Fhemper-tono-torino-18102026%2F"></iframe>
         </div></div>
+        <h3 id="gold-jam-mine">Gold Jam Mine · RBL Radio</h3>
+        <!-- Episodi da soundcloud.com/rblmedia: al tocco la scheda diventa il player SoundCloud -->
+        <ul class="sc-lista">
+          <li><button type="button" class="player-scheda sc" data-sc="2432106837" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-301026" aria-label="Gold Jam Mine – 30 Oct 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 30 Oct 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+          <li><button type="button" class="player-scheda sc" data-sc="2422815804" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-1026" aria-label="Gold Jam Mine – 2 Oct 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 2 Oct 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+          <li><button type="button" class="player-scheda sc" data-sc="2394338370" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-040926" aria-label="Gold Jam Mine – 4 Sep 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 4 Sep 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+        </ul>
         <h3 id="radio">Radio &amp; mixes</h3>
     <ul class="links">
     <li><a href="https://rbl.media/radio/resident/gold-jam-mine" target="_blank" rel="noopener">
@@ -382,25 +399,25 @@
       </div>
     </section>
     <section class="sez passati" id="passati">
-      <h2 class="pill">Past shows</h2>
+      <h2 class="pill"><button type="button" class="pill-btn" id="passati-apri" aria-expanded="false" aria-controls="passati-lista">Past shows</button></h2>
       <div class="sez-corpo">
       <ul id="passati-lista"></ul>
-      <button type="button" class="tutte" id="passati-tutte" hidden>All past shows ▾</button>
       </div>
     </section>
     <section class="sez" id="booking">
       <h2 class="pill">Booking</h2>
       <div class="sez-corpo">
-    <img class="foto-sez" src="foto-booking-live.jpg" alt="Hemper live at Balla Coi Cinghiali" loading="lazy" width="1000" height="667">
-
-    <ul class="links booking">
-    <li><a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
+    <div class="booking booking-scheda">
+    <img src="foto-booking-live-web.webp" alt="Hemper live at Balla Coi Cinghiali" loading="lazy" width="900" height="600">
+    <div class="booking-tasti">
+    <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
-        Email</a></li>
-    <li><a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
+        Email</a>
+    <a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-        WhatsApp</a></li>
-    </ul>
+        WhatsApp</a>
+    </div>
+    </div>
       </div>
     </section>
     <section class="sez" id="instagram">
@@ -419,6 +436,17 @@
   <div id="poster-vista" class="poster-vista" hidden role="dialog" aria-label="Poster"><img alt=""></div>
 </main>
 <script>
+/* About: "Read more" apre il resto della bio, "Read less" lo richiude */
+(function () {
+  var b = document.getElementById("about-leggi"), altro = document.getElementById("about-altro");
+  b.addEventListener("click", function () {
+    var apri = altro.hidden; altro.hidden = !apri;
+    b.textContent = apri ? "Read less" : "Read more";
+    b.setAttribute("aria-expanded", apri ? "true" : "false");
+  });
+})();
+</script>
+<script>
 /* Menu a tutto schermo: il velo copre la pagina e le voci scendono una dopo l'altra.
    Toccando una voce il menu si chiude, la sezione si apre e la pagina ci scorre. */
 (function () {
@@ -432,17 +460,7 @@
     });
     var vis = voci.filter(function (a) { return !a.hidden && !a.parentNode.classList.contains("sotto"); });
     vis.forEach(function (a, k) { a.style.transitionDelay = (0.4 + k * 0.075) + "s"; });
-    /* riquadro della prossima data, preso dalla sezione Next shows */
-    var ev = document.querySelector("#eventi-lista .evento"), pr = document.getElementById("menu-prossima");
-    if (ev && !document.getElementById("eventi").hidden) {
-      var g = ev.querySelector(".giorno"), t = ev.querySelector(".titolo"), d = ev.querySelector(".dove");
-      pr.innerHTML = "<small>Next show</small><b></b><span></span>";
-      pr.querySelector("b").textContent = (g ? [].map.call(g.children, function (c) { return c.textContent.trim(); }).join(" ") + " · " : "") + (t ? t.textContent : "");
-      pr.querySelector("span").textContent = d ? d.textContent : "";
-      pr.hidden = false;
-    } else pr.hidden = true;
     var dopo = 0.4 + vis.length * 0.075;
-    pr.style.transitionDelay = dopo + "s";
     velo.querySelector(".menu-piede").style.transitionDelay = (dopo + 0.1) + "s";
     velo.hidden = false; velo.offsetHeight;
     /* il fenicottero prende la misura della lista chiusa e la tiene, anche aprendo Music o Projects */
@@ -455,7 +473,6 @@
   function chiudi() {
     [].forEach.call(velo.querySelectorAll(".sotto.aperta"), function (x) { x.classList.remove("aperta"); x.previousElementSibling.classList.remove("su"); });
     voci.forEach(function (a) { a.style.transitionDelay = "0s"; });
-    document.getElementById("menu-prossima").style.transitionDelay = "0s";
     velo.querySelector(".menu-piede").style.transitionDelay = "0s";
     velo.classList.remove("aperto"); document.body.classList.remove("menu-aperto");
     btn.setAttribute("aria-expanded", "false");
@@ -480,10 +497,6 @@
       if (sez) { if (sez.tagName === "DETAILS") sez.open = true;
         setTimeout(function () { sez.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
     });
-  });
-  document.getElementById("menu-prossima").addEventListener("click", function (ev) {
-    ev.preventDefault(); chiudi();
-    setTimeout(function () { document.getElementById("eventi").scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
   });
   velo.addEventListener("click", function (ev) { if (ev.target === velo) chiudi(); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !velo.hidden) chiudi(); });
@@ -548,12 +561,22 @@
       li.appendChild(cosa); lista.appendChild(li);
     });
     document.getElementById("passati").hidden = passati.length === 0;
-    var tutte = document.getElementById("passati-tutte");
-    tutte.hidden = passati.length <= 6;
-    tutte.onclick = function () {
-      var aperte = lista.classList.toggle("tutte-visibili");
-      tutte.textContent = aperte ? "Show less ▴" : "All past shows ▾";
-      if (!aperte) document.getElementById("passati").scrollIntoView({ block: "start" });
+    var sez = document.getElementById("passati"), btn = document.getElementById("passati-apri");
+    var piu = passati.length > 6;
+    sez.classList.toggle("si-apre", piu);
+    function apriChiudi(apri) {
+      if (!piu) return;
+      lista.classList.toggle("tutte-visibili", apri);
+      btn.setAttribute("aria-expanded", apri ? "true" : "false");
+      if (!apri) {
+        lista.scrollTop = 0;
+        if (sez.getBoundingClientRect().top < 0) sez.scrollIntoView({ block: "start" });
+      }
+    }
+    btn.onclick = function () { apriChiudi(!lista.classList.contains("tutte-visibili")); };
+    /* anche un tocco sul riquadro chiuso lo apre (non sulle locandine) */
+    lista.onclick = function (ev) {
+      if (!lista.classList.contains("tutte-visibili") && !ev.target.closest("button")) apriChiudi(true);
     };
   }
 
@@ -757,11 +780,25 @@
     if (a.classList.contains("cal")) return "calendario-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("poster")) return "locandina-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("vai")) return "info-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
+    if (a.classList.contains("sc")) return "soundcloud-play-" + a.getAttribute("aria-label");
     if (a.classList.contains("player-scheda")) return "mix-play";
     if (a.closest(".links")) return "link-" + a.textContent.trim();
     return null;
   }
-  document.querySelectorAll(".player-scheda").forEach(function (b) {
+  /* episodi SoundCloud: la scheda diventa il player compatto */
+  document.querySelectorAll(".player-scheda.sc").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = document.createElement("div"); d.className = "player";
+      var f = document.createElement("iframe");
+      f.title = b.getAttribute("aria-label") + " (SoundCloud)"; f.width = "100%"; f.height = "166";
+      f.setAttribute("frameborder", "0"); f.setAttribute("scrolling", "no"); f.allow = "autoplay; encrypted-media";
+      f.src = "https://w.soundcloud.com/player/?url=" + encodeURIComponent("https://api.soundcloud.com/tracks/" + b.dataset.sc) +
+        "&color=%23111111&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false";
+      d.appendChild(f);
+      setTimeout(function () { b.replaceWith(d); }, 0);
+    });
+  });
+  document.querySelectorAll(".player-scheda:not(.sc)").forEach(function (b) {
     b.addEventListener("click", function () {
       var d = document.createElement("div"); d.className = "player";
       var f = document.createElement("iframe");
