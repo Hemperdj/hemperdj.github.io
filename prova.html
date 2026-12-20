@@ -300,6 +300,11 @@
   body.menu-aperto { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) { .menu-velo, .menu-voci a { transition: none; } }
   html { scroll-behavior: smooth; }
+  /* Effetto elastico: tirando oltre l'inizio o la fine, sopra la barra e sotto il piede continua il crema
+     (lo sfondo a foglie è fisso e altrimenti si vedrebbe nello spazio che si apre) */
+  .topbar::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: var(--card); pointer-events: none; }
+  .piede { position: relative; }
+  .piede::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; background: var(--card); pointer-events: none; }
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
   /* Testo solo per Google e lettori di schermo: non si vede */
   .solo-lettori { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
