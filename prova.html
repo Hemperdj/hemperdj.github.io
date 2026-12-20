@@ -526,7 +526,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 .scheda-aperta.scheda-va{transition:top .42s cubic-bezier(.2,.8,.2,1),left .42s cubic-bezier(.2,.8,.2,1),width .42s cubic-bezier(.2,.8,.2,1),height .42s cubic-bezier(.2,.8,.2,1)}
 .scheda-x{position:absolute;top:10px;right:10px;z-index:5;width:36px;height:36px;display:grid;place-items:center;padding:0;cursor:pointer;
   background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:50%;box-shadow:2px 2px 0 var(--ink);font:700 18px/1 inherit}
-.scheda-aperta .scheda-x{position:sticky;float:right;align-self:flex-end;flex:none;margin:10px 10px -46px 0}
+.scheda-aperta .scheda-x{position:sticky;float:none;align-self:flex-end;flex:none;margin:10px 10px -46px auto}
 [role=button].about-card,.mix-cop,.gjm-cop,.booking-foto,#passati-lista{cursor:pointer}
 /* About: il resto della bio solo a scheda aperta */
 .about-card:not(.scheda-aperta):not(.scheda-qui) .about-altro{display:none}
@@ -568,7 +568,9 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 .booking-scheda.scheda-aperta .booking-tasti a:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 /* Past shows: tutta la lista nella scheda */
 #passati-lista.scheda-aperta li:nth-child(n+7){display:flex}
-#passati-lista.scheda-aperta{padding-top:56px}
+#passati-lista.scheda-aperta{padding-top:6px}
+#passati-lista.scheda-aperta .scheda-x{margin:6px -6px -40px auto}
+#passati-lista.scheda-aperta li:first-of-type .cosa,#passati-lista.scheda-aperta li:first-of-type>span:last-child{padding-right:40px}
 /* Telefono: niente schede al centro, ogni riquadro si apre sul posto dentro la pagina (classe scheda-qui) */
 .mix-card.scheda-qui .mix-altri{display:block;max-height:min(300px,45vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #passati-lista.scheda-qui li:nth-child(n+7){display:flex}
