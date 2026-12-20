@@ -548,7 +548,13 @@ body.scheda-on{overflow:hidden}
 /* Booking: foto grandi, Email e WhatsApp sotto, solo a scheda aperta */
 .booking-scheda.scheda-aperta{display:flex;flex-direction:column}
 .booking-scheda.scheda-aperta .booking-foto{flex:none!important;height:min(62vh,calc(var(--w,480px)*1.25))!important;aspect-ratio:auto}
-.booking-scheda.scheda-aperta .booking-tasti{display:flex!important;border-top:2px solid var(--ink)}
+.booking-scheda.scheda-aperta .booking-foto{border-bottom:0}
+/* barra Email | WhatsApp appoggiata in basso sulla foto, non sotto */
+.booking-scheda.scheda-aperta .booking-tasti{display:flex!important;position:absolute;left:0;right:0;bottom:0;z-index:3;gap:12px;
+  padding:56px 16px 18px;background:linear-gradient(to bottom,rgba(10,6,8,0),rgba(10,6,8,.72))}
+.booking-scheda.scheda-aperta .booking-tasti a{min-height:52px;border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
+.booking-scheda.scheda-aperta .booking-tasti a + a{border-left:2px solid var(--ink)}
+.booking-scheda.scheda-aperta .booking-tasti a:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 /* Past shows: tutta la lista nella scheda */
 #passati-lista.scheda-aperta li:nth-child(n+7){display:flex}
 #passati-lista.scheda-aperta{padding-top:56px}
