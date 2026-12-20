@@ -403,6 +403,27 @@
     align-items: start; column-gap: 36px; row-gap: 34px; }
   .col-a { grid-area: a; } .col-b { grid-area: b; } .col-c { grid-area: c; }
 }
+/* Computer largo (≥1180px): due fasce. In alto About, Music (Tono) e Booking alti uguali;
+   sotto Listen & dig + Projects, Radio & mixes, Past shows */
+@media (min-width: 1180px) {
+  .menu-sezioni { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "about music booking" "listen radio passati" "projects radio passati";
+    column-gap: 32px; row-gap: 40px; align-items: start; }
+  .menu-sezioni > .col { display: contents; }
+  #about { grid-area: about; } #music { grid-area: music; } #booking { grid-area: booking; }
+  #listen, #listen-pc { grid-area: listen; } #projects { grid-area: projects; }
+  #radio-pc { grid-area: radio; } #passati { grid-area: passati; }
+  #about, #music, #booking { align-self: stretch; display: flex; flex-direction: column; }
+  #about > .sez-corpo, #booking > .sez-corpo { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .about-card, .booking-scheda { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .about-card img { flex: 1 1 0; min-height: 220px; height: 0; object-fit: cover; object-position: center 25%; }
+  .booking-scheda .booking-foto { flex: 1 1 0; min-height: 220px; aspect-ratio: auto; }
+  #latest-mix { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #music .mix-wrap { margin-top: 0; }
+  #radio-pc > .sez-corpo > #radio-blocco > h3:first-child, #listen > .sez-corpo > h3:first-child { margin-top: 0; }
+  #radio-pc .sez-corpo, #listen-pc .sez-corpo, #listen .sez-corpo { padding-top: 0; }
+}
 /* Menu da computer (≥1144px): voci in fila nella barra; sotto resta il pulsante Menu col velo */
 .nav-pc{display:none}
 @media (min-width:1144px){
@@ -550,6 +571,7 @@ body{padding-bottom:0}
               src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;hide_artwork=1&amp;light=1&amp;feed=%2Fhempermusic%2Fhemper-tono-torino-18102026%2F"></iframe>
           </div>
         </div></div>
+        <div id="radio-blocco">
         <h3 id="radio">Radio &amp; mixes</h3>
         <!-- Copertina dello show + episodi da soundcloud.com/rblmedia in un riquadro che scorre (come Past shows) -->
         <div class="gjm">
@@ -572,6 +594,7 @@ body{padding-bottom:0}
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 18.8 9.5 4.75 4.75 0 0 1 18 19z"/></svg>
       Mixes on Mixcloud</a></li>
     </ul>
+        </div>
         <h3 id="listen">Listen &amp; dig</h3>
     <ul class="links" id="listen-lista">
     <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
@@ -583,6 +606,7 @@ body{padding-bottom:0}
     </ul>
       </div>
     </section>
+    <section class="sez radio-pc" id="radio-pc" hidden><div class="sez-corpo"></div></section>
   </div>
   <div class="col col-c">
     <section class="sez" id="booking">
@@ -1098,6 +1122,19 @@ body{padding-bottom:0}
   function gira() { var a = cop.parentNode.classList.toggle("aperto"); cop.setAttribute("aria-expanded", a); }
   cop.addEventListener("click", function (e) { if (e.target.closest("a")) return; gira(); });
   cop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); gira(); } });
+})();
+</script>
+<script>
+/* Radio & mixes: sul computer largo scende nella seconda fascia, sotto Tono */
+(function () {
+  var b = document.getElementById("radio-blocco"), sez = document.getElementById("radio-pc");
+  if (!b || !sez) return;
+  var casa = b.parentNode, dopo = b.nextSibling, mq = matchMedia("(min-width: 1180px)");
+  function metti() {
+    if (mq.matches) { sez.querySelector(".sez-corpo").appendChild(b); sez.hidden = false; }
+    else if (!sez.hidden) { casa.insertBefore(b, dopo); sez.hidden = true; }
+  }
+  metti(); mq.addEventListener("change", metti);
 })();
 </script>
 <script>
