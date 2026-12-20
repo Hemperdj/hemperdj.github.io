@@ -1237,6 +1237,13 @@ body{padding-bottom:0}
   var i = 0;
   setInterval(function () { f[i].classList.remove("su"); i = (i + 1) % f.length; f[i].classList.add("su"); }, 4000);
 })();
+/* Link pulito: toglie dalla barra degli indirizzi ?utm_…, fbclid, ?v=… (aggiunti da Instagram o dai test),
+   così chi copia il link condivide solo hemperdj.com. Aspetta che GoatCounter abbia contato la visita. */
+(function () {
+  if (!location.search || !history.replaceState) return;
+  function pulisci() { history.replaceState(history.state, "", location.pathname + location.hash); }
+  window.addEventListener("load", function () { setTimeout(pulisci, 2500); });
+})();
 </script>
 <script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js">
 </script>
