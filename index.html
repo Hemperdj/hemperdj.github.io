@@ -333,8 +333,9 @@
 @keyframes sottoApri{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .menu-voci .sotto a{font-size:14px;font-weight:600;letter-spacing:.08em;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.55)}
 .sez h3{scroll-margin-top:120px}
-.menu-fenicottero{position:absolute;right:-24px;top:0;bottom:auto;height:var(--fen-h,100%);width:auto;max-width:calc(100% + 24px - 276px);object-fit:contain;object-position:right bottom;pointer-events:none;opacity:0;transform:translateX(40px) scaleX(-1);transition:opacity .45s ease 0s,transform .45s ease 0s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.menu-fenicottero{position:absolute;right:8px;top:0;bottom:auto;height:var(--fen-h,100%);width:auto;max-width:calc(100% - 8px - 276px);object-fit:contain;object-position:right bottom;pointer-events:none;opacity:0;transform:translateX(40px) scaleX(-1);transition:opacity .45s ease 0s,transform .45s ease 0s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .menu-velo.aperto .menu-fenicottero{opacity:1;transform:scaleX(-1)}
+@media (max-width:420px){.menu-fenicottero{right:-10px;max-width:calc(100% + 10px - 236px)}}
 /* prova-notte: About corto, Booking a scheda, Gold Jam Mine, Past shows che scorre */
 .about-altro[hidden]{display:none}
 .about-card .leggi{all:unset;cursor:pointer;display:inline-block;margin:0 16px 14px;padding:4px 0;font-family:inherit;font-size:13px;font-weight:700;
@@ -350,13 +351,22 @@
 .booking-tasti a + a{border-left:2px solid var(--ink)}
 .booking-tasti a:hover,.booking-tasti a:active{background:var(--accent)}
 .booking-tasti svg{flex:0 0 22px;width:22px;height:22px}
-.gjm{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:0 0 4px}
-.gjm-cop{position:relative;margin:0;border-bottom:2px solid var(--ink)}
+.gjm{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:0 0 18px}
+.gjm-cop{position:relative;margin:0;cursor:pointer}
+.gjm.aperto .gjm-cop{border-bottom:2px solid var(--ink)}
+.gjm:not(.aperto) .sc-lista{display:none}
 .gjm-cop img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.gjm-cop figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;text-align:left;color:#fff;
-  background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.35) 70%,rgba(0,0,0,0));display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.gjm-cop strong{font-size:20px;line-height:1.1}
-.gjm-cop span{font-size:13px;opacity:.95}
+/* copertina in stile grafiche RBL: scritte bianche maiuscole, riga sottile, "Live on RBL.media" */
+.gjm-cop figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;text-align:left;color:#fff;
+  font-family:"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;
+  background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,.3) 65%,rgba(0,0,0,0))}
+.gjm-cop img.rbl-logo{position:absolute;top:10px;right:10px;width:30px;height:30px;aspect-ratio:1}
+.rbl-titolo{display:block;font-size:15px;font-weight:400;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.75)}
+.rbl-titolo b,.rbl-riga b{font-weight:700}
+.rbl-riga{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px;font-size:11px;font-weight:400}
+.rbl-link{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;padding:4px 0}
+.rbl-riga i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e9e9e9;margin-right:6px;vertical-align:0}
+
 .sc-lista{list-style:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:12px;max-height:min(300px,45vh);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .gjm .player-scheda{box-shadow:3px 3px 0 var(--ink)}
 .sc-lista .player{border-radius:18px;box-shadow:5px 5px 0 var(--ink)}
@@ -364,6 +374,19 @@
 .passati.si-apre .pill-btn{cursor:pointer}
 .passati.si-apre #passati-lista:not(.tutte-visibili){cursor:pointer}
 #passati-lista.tutte-visibili{max-height:min(420px,60vh);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+
+/* Computer: pagina larga, due colonne (sul telefono .col non esiste: ordine originale) */
+  .menu-sezioni > .col { display: contents; }
+  #about { order: 1; } #eventi { order: 2; } #music { order: 3; } #projects { order: 4; }
+  #passati { order: 5; } #booking { order: 6; } #instagram { order: 7; }
+@media (min-width: 980px) {
+  main { max-width: 1160px; padding: 40px 32px 0; }
+  .barra { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  .menu-sezioni { flex-direction: row; align-items: flex-start; gap: 40px; }
+  .menu-sezioni > .col { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
+  .col-a { flex: 5; } .col-b { flex: 7; }
+  #eventi { display: none; }
+}
 </style>
 </head>
 <body>
@@ -382,7 +405,7 @@
   <nav class="menu-voci" aria-label="Sections">
     <a href="#about">About</a>
     <a href="#music">Music</a>
-    <div class="sotto"><a href="#latest-mix">Latest mix</a><a href="#gold-jam-mine">Gold Jam Mine</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div>
+    <div class="sotto"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div>
     <a href="#projects">Projects</a>
     <div class="sotto"><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">Gran Bei Dischi</a><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">Hemper Home</a></div>
     <a href="#passati">Past shows</a>
@@ -404,6 +427,7 @@
 
   <!-- Sezioni sempre aperte, una sotto l'altra; il menu a tutto schermo porta a ognuna -->
   <div class="menu-sezioni" id="menu-sezioni">
+  <div class="col col-a">
     <section class="sez" id="about">
       <h2 class="pill">About</h2>
       <div class="sez-corpo">
@@ -421,6 +445,40 @@
     </div>
       </div>
     </section>
+    <section class="sez" id="booking">
+      <h2 class="pill">Booking</h2>
+      <div class="sez-corpo">
+    <div class="booking booking-scheda">
+    <img src="foto-booking-live-web.webp" alt="Hemper live at Balla Coi Cinghiali" loading="lazy" width="900" height="600">
+    <div class="booking-tasti">
+    <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
+        Email</a>
+    <a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        WhatsApp</a>
+    </div>
+    </div>
+      </div>
+    </section>
+    <section class="sez passati" id="passati">
+      <h2 class="pill"><button type="button" class="pill-btn" id="passati-apri" aria-expanded="false" aria-controls="passati-lista">Past shows</button></h2>
+      <div class="sez-corpo">
+      <ul id="passati-lista"></ul>
+      </div>
+    </section>
+    <section class="sez" id="instagram">
+      <h2 class="pill">Instagram</h2>
+      <div class="sez-corpo">
+    <ul class="links">
+    <li><a href="https://instagram.com/hemperdj" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @hemperdj</a></li>
+    </ul>
+      </div>
+    </section>
+  </div>
+  <div class="col col-b">
     <section class="eventi" id="eventi" hidden aria-labelledby="eventi-titolo">
       <h2 id="eventi-titolo">Next shows</h2>
       <ul id="eventi-lista"></ul>
@@ -432,27 +490,27 @@
         <!-- Ultimo mix: per cambiarlo, cambia la foto (mix-*.jpg), il testo alt e il percorso dopo feed= -->
         <div class="mix-wrap"><div class="mix-card">
           <img src="mix-tono-web.webp" alt="Hemper live @ Tono, Turin" loading="lazy" width="800" height="800">
-          <iframe title="Hemper @ Tono, Torino – 18.10.2026 (Mixcloud)" loading="lazy" width="100%" height="120" frameborder="0" allow="autoplay"
+          <iframe title="Hemper @ Tono, Torino – 18.10.2026 (Mixcloud)" width="100%" height="120" frameborder="0" allow="autoplay"
             src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;hide_artwork=1&amp;light=1&amp;feed=%2Fhempermusic%2Fhemper-tono-torino-18102026%2F"></iframe>
         </div></div>
-        <h3 id="gold-jam-mine">Gold Jam Mine · RBL Radio</h3>
+        <h3 id="radio">Radio &amp; mixes</h3>
         <!-- Copertina dello show + episodi da soundcloud.com/rblmedia in un riquadro che scorre (come Past shows) -->
         <div class="gjm">
-          <figure class="gjm-cop">
+          <figure class="gjm-cop" role="button" tabindex="0" aria-expanded="false" aria-controls="gjm-lista" aria-label="Gold Jam Mine: show the episodes">
             <img src="gold-jam-mine-afro.webp" alt="" loading="lazy" width="1000" height="563">
-            <figcaption><strong>Gold Jam Mine</strong><span>Every 3rd Thursday · 6 pm · RBL Radio</span></figcaption>
+            <img class="rbl-logo" src="rbl-logo.webp" alt="RBL" width="120" height="120">
+            <figcaption>
+              <span class="rbl-titolo"><b>Gold Jam Mine</b> w/Hemper</span>
+              <span class="rbl-riga"><b>Every 3rd Thu — 06PM CET</b><a class="rbl-link" href="https://rbl.media/radio/resident/gold-jam-mine" target="_blank" rel="noopener"><i></i>Live on <b>RBL.media</b></a></span>
+            </figcaption>
           </figure>
-        <ul class="sc-lista">
+        <ul class="sc-lista" id="gjm-lista">
           <li><button type="button" class="player-scheda sc" data-sc="2432106837" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-301026" aria-label="Gold Jam Mine – 30 Oct 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 30 Oct 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
           <li><button type="button" class="player-scheda sc" data-sc="2422815804" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-1026" aria-label="Gold Jam Mine – 2 Oct 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 2 Oct 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
           <li><button type="button" class="player-scheda sc" data-sc="2394338370" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-040926" aria-label="Gold Jam Mine – 4 Sep 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 4 Sep 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
         </ul>
         </div>
-        <h3 id="radio">Radio &amp; mixes</h3>
     <ul class="links">
-    <li><a href="https://rbl.media/radio/resident/gold-jam-mine" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7l10-4"/><circle cx="15" cy="13.5" r="2.5"/><path d="M6 11h4M6 14h4M6 17h4"/></svg>
-      Gold Jam Mine – resident @ RBL Radio</a></li>
     <li><a href="https://www.mixcloud.com/hempermusic" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 18.8 9.5 4.75 4.75 0 0 1 18 19z"/></svg>
       Mixes on Mixcloud</a></li>
@@ -481,38 +539,7 @@
     </ul>
       </div>
     </section>
-    <section class="sez passati" id="passati">
-      <h2 class="pill"><button type="button" class="pill-btn" id="passati-apri" aria-expanded="false" aria-controls="passati-lista">Past shows</button></h2>
-      <div class="sez-corpo">
-      <ul id="passati-lista"></ul>
-      </div>
-    </section>
-    <section class="sez" id="booking">
-      <h2 class="pill">Booking</h2>
-      <div class="sez-corpo">
-    <div class="booking booking-scheda">
-    <img src="foto-booking-live-web.webp" alt="Hemper live at Balla Coi Cinghiali" loading="lazy" width="900" height="600">
-    <div class="booking-tasti">
-    <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
-        Email</a>
-    <a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-        WhatsApp</a>
-    </div>
-    </div>
-      </div>
-    </section>
-    <section class="sez" id="instagram">
-      <h2 class="pill">Instagram</h2>
-      <div class="sez-corpo">
-    <ul class="links">
-    <li><a href="https://instagram.com/hemperdj" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-      @hemperdj</a></li>
-    </ul>
-      </div>
-    </section>
+  </div>
   </div>
 
   <footer>© Hemper · DJ &amp; record digger · Turin</footer>
@@ -914,6 +941,16 @@
   }
 })();
 </script>
-<script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Gold Jam Mine: un tocco sulla copertina apre gli episodi, un altro li richiude */
+(function () {
+  var cop = document.querySelector(".gjm-cop"); if (!cop) return;
+  function gira() { var a = cop.parentNode.classList.toggle("aperto"); cop.setAttribute("aria-expanded", a); }
+  cop.addEventListener("click", function (e) { if (e.target.closest("a")) return; gira(); });
+  cop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); gira(); } });
+})();
+</script>
+<script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js">
+</script>
 </body>
 </html>
