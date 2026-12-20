@@ -388,6 +388,12 @@
   .menu-sezioni { gap: 32px; }
   #eventi { display: none; }
 }
+@media (min-width: 1180px) {
+  .booking-scheda { display: flex; flex-direction: column; }
+  .booking-tasti { order: -1; border-bottom: 2px solid var(--ink); }
+  .listen-pc { padding-top: 36px; }
+  .booking-scheda img { border-bottom: 0; }
+}
 /* computer piccolo: due colonne (About, Booking, Projects, Past shows, Instagram a sinistra; Music a destra) */
 @media (min-width: 980px) and (max-width: 1179px) {
   main, .barra { max-width: 1160px; }
@@ -508,7 +514,7 @@
       Mixes on Mixcloud</a></li>
     </ul>
         <h3 id="listen">Listen &amp; dig</h3>
-    <ul class="links">
+    <ul class="links" id="listen-lista">
     <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
       Playlist Spotify</a></li>
@@ -520,6 +526,9 @@
     </section>
   </div>
   <div class="col col-c">
+    <section class="sez listen-pc" id="listen-pc" hidden>
+      <div class="sez-corpo"><h3>Listen &amp; dig</h3></div>
+    </section>
     <section class="sez" id="projects">
       <h2 class="pill">Projects</h2>
       <div class="sez-corpo">
@@ -758,12 +767,11 @@
         impostaCalendario(oa, p1);
         oa.setAttribute("aria-label", "Next show: " + p1.titolo + (dv ? ", " + dv : "") + " – add to your calendar");
         oa.hidden = false;
-        /* se non ci sta, scorre come un ticker radio */
-        if (pezzo.offsetWidth - 48 > t.clientWidth) {
-          var copia = pezzo.cloneNode(true); copia.setAttribute("aria-hidden", "true"); nastro.appendChild(copia);
-          t.style.setProperty("--dur", Math.round(pezzo.offsetWidth / 40) + "s");
-          t.classList.add("ticker");
-        }
+        /* scorre sempre come un ticker radio, ripetuto quanto serve a coprire tutta la barra */
+        var w = pezzo.offsetWidth || 1, k = Math.max(1, Math.ceil(t.clientWidth / w));
+        for (var n = 1; n < 2 * k; n++) { var copia = pezzo.cloneNode(true); copia.setAttribute("aria-hidden", "true"); nastro.appendChild(copia); }
+        t.style.setProperty("--dur", Math.round(k * w / 40) + "s");
+        t.classList.add("ticker");
       } else oa.hidden = true;
     }
   }
@@ -958,6 +966,19 @@
   function gira() { var a = cop.parentNode.classList.toggle("aperto"); cop.setAttribute("aria-expanded", a); }
   cop.addEventListener("click", function (e) { if (e.target.closest("a")) return; gira(); });
   cop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); gira(); } });
+})();
+</script>
+<script>
+/* Listen & dig: sul computer largo va in cima alla colonna destra */
+(function () {
+  var h3 = document.getElementById("listen"), ul = document.getElementById("listen-lista"),
+      sez = document.getElementById("listen-pc"); if (!h3 || !ul || !sez) return;
+  var mq = matchMedia("(min-width: 1180px)");
+  function metti() {
+    if (mq.matches) { sez.querySelector(".sez-corpo").appendChild(ul); sez.hidden = false; h3.hidden = true; h3.id = ""; sez.id = "listen"; }
+    else if (sez.hidden === false) { h3.after(ul); sez.hidden = true; h3.hidden = false; sez.id = "listen-pc"; h3.id = "listen"; }
+  }
+  metti(); mq.addEventListener("change", metti);
 })();
 </script>
 <script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js">
