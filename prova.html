@@ -528,11 +528,10 @@ body.scheda-on{overflow:hidden}
 [role=button].about-card,.mix-cop,.gjm-cop,.booking-foto,#passati-lista{cursor:pointer}
 /* About: il resto della bio solo a scheda aperta */
 .about-card:not(.scheda-aperta) .about-altro{display:none}
-.about-card.scheda-aperta img{flex:none!important;height:auto!important;max-height:52vh;object-fit:cover;object-position:center 25%}
+.about-card.scheda-aperta img{flex:none!important;height:auto!important;max-height:none;object-fit:contain}
 /* Music: elenco di tutti i mix solo a scheda aperta */
 .mix-altri{line-height:1.3;display:none;padding:14px 14px 16px;border-top:2px solid var(--ink)}
 .mix-card.scheda-aperta .mix-altri{display:block}
-.mix-card.scheda-aperta .mix-cop{max-height:34vh;object-fit:cover}
 .mix-altri h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
 .mx-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .mx-lista .player-scheda{box-shadow:3px 3px 0 var(--ink)}
@@ -547,8 +546,9 @@ body.scheda-on{overflow:hidden}
 .gjm.scheda-aperta .sc-lista{max-height:none;overflow:visible}
 /* Booking: foto grandi, Email e WhatsApp sotto, solo a scheda aperta */
 .booking-scheda.scheda-aperta{display:flex;flex-direction:column}
-.booking-scheda.scheda-aperta .booking-foto{flex:none!important;height:min(62vh,calc(var(--w,480px)*1.25))!important;aspect-ratio:auto}
+.booking-scheda.scheda-aperta .booking-foto{flex:none!important;height:auto!important;aspect-ratio:3/4}
 .booking-scheda.scheda-aperta .booking-foto{border-bottom:0}
+.booking-scheda.scheda-aperta .booking-foto img{object-position:center top!important}
 /* barra Email | WhatsApp appoggiata in basso sulla foto, non sotto */
 .booking-scheda.scheda-aperta .booking-tasti{display:flex!important;position:absolute;left:0;right:0;bottom:0;z-index:3;gap:12px;
   padding:56px 16px 18px;background:linear-gradient(to bottom,rgba(10,6,8,0),rgba(10,6,8,.72))}
@@ -1146,7 +1146,7 @@ body.scheda-on{overflow:hidden}
       f.title = b.getAttribute("aria-label") + " (SoundCloud)"; f.width = "100%"; f.height = "166";
       f.setAttribute("frameborder", "0"); f.setAttribute("scrolling", "no"); f.allow = "autoplay; encrypted-media";
       f.src = "https://w.soundcloud.com/player/?url=" + encodeURIComponent(b.dataset.url) +
-        "&color=%23111111&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false";
+        "&color=%23111111&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false&show_artwork=false";
       d.appendChild(f); d._scheda = b;
       setTimeout(function () {
         var prima = document.querySelector(".sc-lista .player");
@@ -1236,7 +1236,7 @@ body.scheda-on{overflow:hidden}
 /* Schede che si aprono (vedi sopra nello stile). Ogni scheda: l'elemento che si ingrandisce + il punto da toccare. */
 (function () {
   var SCHEDE = [
-    { el: ".about-card", tocca: ".about-card", w: 600, nome: "about" },
+    { el: ".about-card", tocca: ".about-card", w: 520, nome: "about" },
     { el: ".mix-card", tocca: ".mix-cop", w: 560, nome: "music" },
     { el: ".gjm", tocca: ".gjm-cop", w: 560, nome: "gold-jam-mine" },
     { el: ".booking-scheda", tocca: ".booking-foto", w: 480, nome: "booking" },
