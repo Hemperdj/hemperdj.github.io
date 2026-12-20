@@ -381,12 +381,20 @@
   #about { order: 1; } #eventi { order: 2; } #music { order: 3; } #projects { order: 4; }
   #passati { order: 5; } #booking { order: 6; } #instagram { order: 7; }
 @media (min-width: 980px) {
-  main { max-width: 1160px; padding: 40px 32px 0; }
-  .barra { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  main { max-width: 1360px; padding: 40px 32px 0; }
+  .barra { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
   .menu-sezioni { flex-direction: row; align-items: flex-start; gap: 40px; }
   .menu-sezioni > .col { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
-  .col-a { flex: 5; } .col-b { flex: 7; }
+  .col-a { flex: 1; } .col-b { flex: 1.15; } .col-c { flex: 1; }
+  .menu-sezioni { gap: 32px; }
   #eventi { display: none; }
+}
+/* computer piccolo: due colonne (About, Booking, Projects, Past shows, Instagram a sinistra; Music a destra) */
+@media (min-width: 980px) and (max-width: 1179px) {
+  main, .barra { max-width: 1160px; }
+  .menu-sezioni { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-areas: "a b" "c b";
+    align-items: start; column-gap: 36px; row-gap: 34px; }
+  .col-a { grid-area: a; } .col-b { grid-area: b; } .col-c { grid-area: c; }
 }
 </style>
 </head>
@@ -462,22 +470,6 @@
     </div>
       </div>
     </section>
-    <section class="sez passati" id="passati">
-      <h2 class="pill"><button type="button" class="pill-btn" id="passati-apri" aria-expanded="false" aria-controls="passati-lista">Past shows</button></h2>
-      <div class="sez-corpo">
-      <ul id="passati-lista"></ul>
-      </div>
-    </section>
-    <section class="sez" id="instagram">
-      <h2 class="pill">Instagram</h2>
-      <div class="sez-corpo">
-    <ul class="links">
-    <li><a href="https://instagram.com/hemperdj" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-      @hemperdj</a></li>
-    </ul>
-      </div>
-    </section>
   </div>
   <div class="col col-b">
     <section class="eventi" id="eventi" hidden aria-labelledby="eventi-titolo">
@@ -527,6 +519,8 @@
     </ul>
       </div>
     </section>
+  </div>
+  <div class="col col-c">
     <section class="sez" id="projects">
       <h2 class="pill">Projects</h2>
       <div class="sez-corpo">
@@ -537,6 +531,22 @@
     <li><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
       Hemper Home – Instagram channel</a></li>
+    </ul>
+      </div>
+    </section>
+    <section class="sez passati" id="passati">
+      <h2 class="pill"><button type="button" class="pill-btn" id="passati-apri" aria-expanded="false" aria-controls="passati-lista">Past shows</button></h2>
+      <div class="sez-corpo">
+      <ul id="passati-lista"></ul>
+      </div>
+    </section>
+    <section class="sez" id="instagram">
+      <h2 class="pill">Instagram</h2>
+      <div class="sez-corpo">
+    <ul class="links">
+    <li><a href="https://instagram.com/hemperdj" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @hemperdj</a></li>
     </ul>
       </div>
     </section>
