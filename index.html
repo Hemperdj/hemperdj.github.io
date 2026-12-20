@@ -439,7 +439,7 @@
 .booking-scegli svg{width:20px;height:20px}
 /* About aperto (computer largo): la bio scende, foto e altre schede restano come sono */
 @media (min-width: 1180px) {
-  .menu-sezioni.about-aperto #music, .menu-sezioni.about-aperto #booking { align-self: start; }
+  .menu-sezioni.about-aperto #about, .menu-sezioni.about-aperto #music, .menu-sezioni.about-aperto #booking { align-self: start; }
 }
 /* Menu da computer (≥1144px): voci in fila nella barra; sotto resta il pulsante Menu col velo */
 .nav-pc{display:none}
@@ -1185,8 +1185,22 @@ body{padding-bottom:0}
   b.addEventListener("click", function () {
     var aperto = b.getAttribute("aria-expanded") === "true";   /* stato prima del tocco */
     if (!mq.matches) return;
-    if (!aperto) { pezzi.forEach(function (x) { if (x) { x.style.height = x.offsetHeight + "px"; x.style.flex = "none"; } }); g.classList.add("about-aperto"); }
-    else { pezzi.forEach(function (x) { if (x) { x.style.height = ""; x.style.flex = ""; } }); g.classList.remove("about-aperto"); }
+    var ab = document.getElementById("about"), pr = document.getElementById("projects");
+    if (!aperto) {
+      var h0 = ab.offsetHeight;
+      pezzi.forEach(function (x) { if (x) { x.style.height = x.offsetHeight + "px"; x.style.flex = "none"; } });
+      g.classList.add("about-aperto");
+      /* dopo l'apertura: la scheda cresce verso il basso, ma la fascia resta alta uguale;
+         si sposta in giù solo quello che sta sotto About (Projects), le altre colonne restano ferme */
+      setTimeout(function () {
+        var extra = Math.max(0, ab.offsetHeight - h0);
+        ab.style.marginBottom = -extra + "px"; if (pr) pr.style.marginTop = extra + "px";
+      }, 0);
+    } else {
+      pezzi.forEach(function (x) { if (x) { x.style.height = ""; x.style.flex = ""; } });
+      ab.style.marginBottom = ""; if (pr) pr.style.marginTop = "";
+      g.classList.remove("about-aperto");
+    }
   }, true);
 })();
 </script>
