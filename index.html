@@ -347,7 +347,7 @@
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .about-card .leggi:active{opacity:.6}
 .about-card .about-altro p:last-child{opacity:.8}
-.about-card > p:last-of-type{opacity:1;margin-bottom:12px}
+.about-testo > p:last-of-type{opacity:1;margin-bottom:12px}
 .booking-scheda{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
 .booking-scheda img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-bottom:2px solid var(--ink)}
 .booking-tasti{display:flex}
@@ -358,8 +358,6 @@
 .booking-tasti svg{flex:0 0 22px;width:22px;height:22px}
 .gjm{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:0 0 18px}
 .gjm-cop{position:relative;margin:0;cursor:pointer}
-.gjm.aperto .gjm-cop{border-bottom:2px solid var(--ink)}
-.gjm:not(.aperto) .sc-lista{display:none}
 .gjm-cop img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 /* copertina in stile grafiche RBL: scritte bianche maiuscole, riga sottile, "Live on RBL.media" */
 .gjm-cop figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;text-align:left;color:#fff;
@@ -480,7 +478,7 @@
 @media (hover:hover){.booking-foto:hover .booking-scegli{opacity:1;visibility:visible}}
 /* Riga finale: larga tutta la pagina, sotto tutte le colonne */
 body{padding-bottom:0}
-.piede{display:block;width:100%;margin-top:48px;font-size:inherit;border:0;border-radius:0;background:var(--card);border-top:2px solid var(--ink);box-shadow:0 -4px 0 var(--ink);
+.piede{display:block;width:100%;margin-top:48px;font-size:inherit;border:0;border-radius:0;background:var(--card);border-top:2px solid var(--ink);box-shadow:0 -4px 0 var(--ink),0 400px 0 400px var(--card);
   padding:22px 16px calc(22px + env(safe-area-inset-bottom))}
 .piede-dentro{max-width:1680px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .piede-icone{display:flex;gap:14px}
@@ -512,6 +510,75 @@ body{padding-bottom:0}
 .passati li .foto-ico{display:none}
 .passati li .foto-ico svg{width:100%;height:100%;display:block}
 .passati li.con-locandina .quando{align-self:baseline}
+/* La barra in alto (z-index 30) resta sempre sopra velo e scheda, anche mentre la scheda torna al suo posto */
+/* ===== Schede che si aprono: About, Music, Gold Jam Mine, Booking, Past shows =====
+   Tocco sul riquadro: lui stesso (non una copia) si stacca e va al centro, dietro il velo scuro.
+   Ritocco sullo stesso punto, tocco fuori, X, Esc o indietro: torna al suo posto. Il player non si ricarica mai. */
+.scheda-velo{position:fixed;inset:0;z-index:28;background:rgba(14,8,10,.64);opacity:0;transition:opacity .4s ease}
+.scheda-velo.on{opacity:1}
+body.scheda-on{overflow:hidden}
+body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla barra la chiude (arriva al velo) */
+.scheda-posto{visibility:hidden;flex-shrink:0}
+.scheda-aperta{position:fixed!important;z-index:29!important;margin:0!important;box-sizing:border-box;overflow:hidden!important;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-width:none!important}
+.scheda-aperta.scheda-ferma{overflow-y:auto!important}
+.scheda-aperta.scheda-va{transition:top .42s cubic-bezier(.2,.8,.2,1),left .42s cubic-bezier(.2,.8,.2,1),width .42s cubic-bezier(.2,.8,.2,1),height .42s cubic-bezier(.2,.8,.2,1)}
+.scheda-x{position:absolute;top:10px;right:10px;z-index:5;width:36px;height:36px;display:grid;place-items:center;padding:0;cursor:pointer;
+  background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:50%;box-shadow:2px 2px 0 var(--ink);font:700 18px/1 inherit}
+.scheda-aperta .scheda-x{position:sticky;float:none;align-self:flex-end;flex:none;margin:10px 10px -46px auto}
+[role=button].about-card,.mix-cop,.gjm-cop,.booking-foto,#passati-lista{cursor:pointer}
+/* About: il resto della bio solo a scheda aperta */
+.about-card:not(.scheda-aperta):not(.scheda-qui) .about-altro{display:none}
+.about-card.scheda-aperta{display:flex;flex-direction:column}
+.about-card.scheda-aperta>*{flex:none}
+.about-card.scheda-aperta.scheda-ferma{overflow:hidden!important}
+.about-card.scheda-aperta .about-testo{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.about-card.scheda-aperta img{flex:none!important;height:auto!important;max-height:none;object-fit:contain}
+/* Music: elenco di tutti i mix solo a scheda aperta */
+.mix-altri{line-height:1.3;display:none;padding:14px 14px 16px;border-top:2px solid var(--ink)}
+.mix-card.scheda-aperta .mix-altri{display:block}
+.mix-altri h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.mx-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mx-lista .player-scheda{box-shadow:3px 3px 0 var(--ink)}
+.mx-lista .player-scheda.scelto{background:var(--accent)}
+.mx-lista .player-scheda.scelto .play{background:var(--card)}
+/* Gold Jam Mine: a scheda chiusa si vede solo l'episodio che suona */
+.gjm:not(.scheda-aperta):not(.scheda-qui) .sc-lista{display:none}
+.gjm:not(.scheda-aperta):not(.scheda-qui) .sc-lista:has(li.suona){display:flex;max-height:none;padding:12px}
+.gjm:not(.scheda-aperta):not(.scheda-qui) .sc-lista li:not(.suona){display:none}
+.gjm:not(.scheda-aperta):has(li.suona) .gjm-cop,.gjm.scheda-qui .gjm-cop{border-bottom:2px solid var(--ink)}
+.gjm.scheda-aperta .gjm-cop{border-bottom:2px solid var(--ink)}
+/* Music e Gold Jam Mine: immagine e player fermi, scorre solo l'elenco dei player */
+.mix-card.scheda-aperta,.gjm.scheda-aperta{display:flex;flex-direction:column}
+.mix-card.scheda-aperta>*,.gjm.scheda-aperta>*{flex:none}
+.mix-card.scheda-aperta.scheda-ferma,.gjm.scheda-aperta.scheda-ferma{overflow:hidden!important}
+.mix-card.scheda-aperta .mix-altri,.gjm.scheda-aperta .sc-lista{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.scheda-aperta>.scheda-x{align-self:flex-end}
+/* Booking: foto grandi, Email e WhatsApp sotto, solo a scheda aperta */
+.booking-scheda.scheda-aperta{display:flex;flex-direction:column}
+.booking-scheda.scheda-aperta .booking-foto{flex:none!important;height:auto!important;aspect-ratio:3/4}
+.booking-scheda.scheda-aperta .booking-foto{border-bottom:0}
+.booking-scheda.scheda-aperta .booking-foto img{object-position:center top!important}
+/* barra Email | WhatsApp appoggiata in basso sulla foto, non sotto */
+.booking-scheda.scheda-aperta .booking-tasti{display:flex!important;position:absolute;left:0;right:0;bottom:0;z-index:3;gap:12px;
+  padding:56px 16px 18px;background:linear-gradient(to bottom,rgba(10,6,8,0),rgba(10,6,8,.72))}
+.booking-scheda.scheda-aperta .booking-tasti a{min-height:52px;border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
+.booking-scheda.scheda-aperta .booking-tasti a + a{border-left:2px solid var(--ink)}
+.booking-scheda.scheda-aperta .booking-tasti a:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+/* Past shows: tutta la lista nella scheda */
+#passati-lista.scheda-aperta li:nth-child(n+7){display:flex}
+#passati-lista.scheda-aperta{padding-top:6px}
+#passati-lista.scheda-aperta .scheda-x{margin:6px -6px -40px auto}
+#passati-lista.scheda-aperta li:first-of-type .cosa,#passati-lista.scheda-aperta li:first-of-type>span:last-child{padding-right:40px}
+/* Telefono: niente schede al centro, ogni riquadro si apre sul posto dentro la pagina (classe scheda-qui) */
+.mix-card.scheda-qui .mix-altri{display:block;max-height:min(300px,45vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#passati-lista.scheda-qui li:nth-child(n+7){display:flex}
+#passati-lista.scheda-qui{max-height:min(420px,60vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.booking-scheda.scheda-qui{position:relative}
+.booking-scheda.scheda-qui .booking-tasti{display:flex!important;position:absolute;left:0;right:0;bottom:0;z-index:3;gap:12px;
+  padding:56px 16px 18px;background:linear-gradient(to bottom,rgba(10,6,8,0),rgba(10,6,8,.72))}
+.booking-scheda.scheda-qui .booking-tasti a{min-height:52px;border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
+.booking-scheda.scheda-qui .booking-tasti a + a{border-left:2px solid var(--ink)}
 </style>
 </head>
 <body>
@@ -568,16 +635,17 @@ body{padding-bottom:0}
       <h2 class="pill">About</h2>
       <div class="sez-corpo">
 
-    <div class="about-card">
+    <div class="about-card" role="button" tabindex="0" aria-expanded="false" aria-label="About Hemper: open">
       <img src="about-web.webp" alt="Hemper holding a record" loading="lazy" width="800" height="1000">
+      <div class="about-testo">
       <p>Turin-based DJ and record digger, from American Black music to the rhythms of Central and South America.</p>
-      <div class="about-altro" id="about-altro" hidden>
+      <div class="about-altro" id="about-altro">
       <p>He keeps digging for rare compilations from West Africa. He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda
         Larga and resident DJ and A&amp;R at the Comala community hub. Today he hosts
         Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
       <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
       </div>
-      <button type="button" class="leggi" id="about-leggi" aria-expanded="false" aria-controls="about-altro">Read more</button>
+      </div>
     </div>
       </div>
     </section>
@@ -593,7 +661,7 @@ body{padding-bottom:0}
         <h3 id="latest-mix">Latest mix</h3>
         <!-- Ultimo mix: per cambiarlo, cambia la foto (mix-*.jpg), il testo alt e il percorso dopo feed= -->
         <div class="mix-wrap"><div class="mix-card">
-          <img src="mix-tono-web.webp" alt="Hemper live @ Tono, Turin" loading="lazy" width="800" height="800">
+          <img class="mix-cop" src="mix-hemper-live-web.webp" alt="Hemper live" role="button" tabindex="0" aria-expanded="false" loading="lazy" width="800" height="800">
           <div class="mix-player" id="mix-player">
             <!-- segnaposto: sta sotto l'iframe; quando il player carica lo copre e sparisce da solo -->
             <div class="mix-segnaposto" aria-hidden="true"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span><small>Mixcloud · 3:12:14</small></span></div>
@@ -601,12 +669,21 @@ body{padding-bottom:0}
               onload="var p=this.parentNode;setTimeout(function(){p.classList.add('caricato')},600)"
               src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;hide_artwork=1&amp;light=1&amp;feed=%2Fhempermusic%2Fhemper-tono-torino-18102026%2F"></iframe>
           </div>
+          <!-- Tutti i mix di mixcloud.com/hempermusic: si vedono solo a scheda aperta. Mix nuovo = una riga in più -->
+          <div class="mix-altri"><h4>All mixes</h4><ul class="mx-lista">
+            <li><button type="button" class="player-scheda mx scelto" data-feed="/hempermusic/hemper-tono-torino-18102026/" data-durata="3:12:14" aria-label="Hemper @ Tono, Torino – 18.10.2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span><small>Mixcloud · 3:12:14</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/mixset-chill-260430/" data-durata="42:31" aria-label="MixSet – Chill 26.04.30"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Chill 26.04.30</span><small>Mixcloud · 42:31</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemper-blaffert-vinyl-set-4/" data-durata="49:39" aria-label="Hemper &amp; Blaffert – Vinyl Set #4"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper &amp; Blaffert – Vinyl Set #4</span><small>Mixcloud · 49:39</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/afrocentric-mix-1/" data-durata="1:00:49" aria-label="MixSet – Afrosounds"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afrosounds</span><small>Mixcloud · 1:00:49</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-3/" data-durata="1:29:17" aria-label="MixSet – Afro Gems"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afro Gems</span><small>Mixcloud · 1:29:17</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-2/" data-durata="1:31:11" aria-label="MixSet – From Roots to Dancehall"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – From Roots to Dancehall</span><small>Mixcloud · 1:31:11</small></span></button></li>
+          </ul></div>
         </div></div>
         <div id="radio-blocco">
         <h3 id="radio">Radio &amp; mixes</h3>
         <!-- Copertina dello show + episodi da soundcloud.com/rblmedia in un riquadro che scorre (come Past shows) -->
         <div class="gjm">
-          <figure class="gjm-cop" role="button" tabindex="0" aria-expanded="false" aria-controls="gjm-lista" aria-label="Gold Jam Mine: show the episodes">
+          <figure class="gjm-cop" role="button" tabindex="0" aria-expanded="false" aria-controls="gjm-lista" aria-label="Gold Jam Mine: all 2026 episodes">
             <img src="gold-jam-mine-afro.webp" alt="" loading="lazy" width="1000" height="563">
             <img class="rbl-logo" src="rbl-logo.webp" alt="RBL" width="120" height="120">
             <figcaption>
@@ -615,9 +692,15 @@ body{padding-bottom:0}
             </figcaption>
           </figure>
         <ul class="sc-lista" id="gjm-lista">
-          <li><button type="button" class="player-scheda sc" data-sc="2432106837" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-301026" aria-label="Gold Jam Mine – 30 Oct 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 30 Oct 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
-          <li><button type="button" class="player-scheda sc" data-sc="2422815804" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-1026" aria-label="Gold Jam Mine – 2 Oct 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 2 Oct 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
-          <li><button type="button" class="player-scheda sc" data-sc="2394338370" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-040926" aria-label="Gold Jam Mine – 4 Sep 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 4 Sep 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+          <li><button type="button" class="player-scheda sc" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-301026" aria-label="Gold Jam Mine – 30 Oct 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 30 Oct 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+          <li><button type="button" class="player-scheda sc" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-1026" aria-label="Gold Jam Mine – 2 Oct 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 2 Oct 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+          <li><button type="button" class="player-scheda sc" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-040926" aria-label="Gold Jam Mine – 4 Sep 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 4 Sep 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+          <li><button type="button" class="player-scheda sc" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-030726" aria-label="Gold Jam Mine – 3 Jul 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 3 Jul 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+          <li><button type="button" class="player-scheda sc" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-050626" aria-label="Gold Jam Mine – 5 Jun 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 5 Jun 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+          <li><button type="button" class="player-scheda sc" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-010526" aria-label="Gold Jam Mine – 1 May 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 1 May 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+          <li><button type="button" class="player-scheda sc" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-030426" aria-label="Gold Jam Mine – 8 Apr 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 8 Apr 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+          <li><button type="button" class="player-scheda sc" data-url="https://soundcloud.com/rblmedia/gold-jam-mine-to-060326" aria-label="Gold Jam Mine – 6 Mar 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 6 Mar 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
+          <li><button type="button" class="player-scheda sc" data-url="https://soundcloud.com/rblmedia/gold-gem-mine-to-06022026" aria-label="Gold Jam Mine – 6 Feb 2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Gold Jam Mine · 6 Feb 2026</span><small>RBL Radio · SoundCloud</small></span></button></li>
         </ul>
         </div>
     <ul class="links">
@@ -644,20 +727,11 @@ body{padding-bottom:0}
       <h2 class="pill">Booking</h2>
       <div class="sez-corpo">
     <div class="booking booking-scheda">
-    <div class="booking-foto" role="button" tabindex="0" aria-expanded="false" aria-label="Hemper live – contact for booking">
+    <div class="booking-foto" role="button" tabindex="0" aria-expanded="false" aria-label="Booking: open">
       <img src="booking-coltura1.webp" alt="Hemper playing records at Coltura, Turin" width="900" height="1200" class="su">
       <img src="booking-papadoble1.webp" alt="Hemper live at Papa Doble" width="900" height="1200" loading="lazy">
       <img src="booking-lapopular.webp" alt="Hemper live at La Popular" width="900" height="1200" loading="lazy">
       <img src="booking-ttrane.webp" alt="Hemper DJ set at TTrane" width="900" height="1200" loading="lazy">
-      <div class="booking-scegli">
-      <p>Book Hemper</p>
-    <a tabindex="-1" href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg>
-        Email</a>
-    <a tabindex="-1" href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-        WhatsApp</a>
-      </div>
     </div>
     <div class="booking-tasti">
     <a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">
@@ -709,17 +783,6 @@ body{padding-bottom:0}
     <!-- Esibirsi: nome coop, P.IVA, sede – da inserire -->
   </div>
 </footer>
-<script>
-/* About: "Read more" apre il resto della bio, "Read less" lo richiude */
-(function () {
-  var b = document.getElementById("about-leggi"), altro = document.getElementById("about-altro");
-  b.addEventListener("click", function () {
-    var apri = altro.hidden; altro.hidden = !apri;
-    b.textContent = apri ? "Read less" : "Read more";
-    b.setAttribute("aria-expanded", apri ? "true" : "false");
-  });
-})();
-</script>
 <script>
 /* Menu a tutto schermo: il velo copre la pagina e le voci scendono una dopo l'altra.
    Toccando una voce il menu si chiude, la sezione si apre e la pagina ci scorre. */
@@ -886,23 +949,9 @@ body{padding-bottom:0}
       });
     }
     document.getElementById("passati").hidden = passati.length === 0;
-    var sez = document.getElementById("passati"), btn = document.getElementById("passati-apri");
+    /* Past shows: tutta la lista si apre al centro come scheda (vedi "Schede che si aprono") */
     var piu = passati.length > 6;
-    sez.classList.toggle("si-apre", piu);
-    function apriChiudi(apri) {
-      if (!piu) return;
-      lista.classList.toggle("tutte-visibili", apri);
-      btn.setAttribute("aria-expanded", apri ? "true" : "false");
-      if (!apri) {
-        lista.scrollTop = 0;
-        if (sez.getBoundingClientRect().top < 0) sez.scrollIntoView({ block: "start" });
-      }
-    }
-    btn.onclick = function () { apriChiudi(!lista.classList.contains("tutte-visibili")); };
-    /* anche un tocco sul riquadro chiuso lo apre (non sulle locandine) */
-    lista.onclick = function (ev) {
-      if (!lista.classList.contains("tutte-visibili") && !ev.target.closest("button")) apriChiudi(true);
-    };
+    document.getElementById("passati").classList.toggle("si-apre", piu);
   }
 
   function mostra(eventi) {
@@ -1108,7 +1157,7 @@ body{padding-bottom:0}
     if (a.classList.contains("poster")) return "locandina-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("vai")) return "info-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("sc")) return "soundcloud-play-" + a.getAttribute("aria-label");
-    if (a.classList.contains("player-scheda")) return "mix-play";
+    if (a.classList.contains("player-scheda")) return "mix-" + a.getAttribute("aria-label");
     if (a.closest(".links")) return "link-" + a.textContent.trim();
     return null;
   }
@@ -1119,13 +1168,17 @@ body{padding-bottom:0}
       var f = document.createElement("iframe");
       f.title = b.getAttribute("aria-label") + " (SoundCloud)"; f.width = "100%"; f.height = "166";
       f.setAttribute("frameborder", "0"); f.setAttribute("scrolling", "no"); f.allow = "autoplay; encrypted-media";
-      f.src = "https://w.soundcloud.com/player/?url=" + encodeURIComponent("https://api.soundcloud.com/tracks/" + b.dataset.sc) +
-        "&color=%23111111&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false";
-      d.appendChild(f);
-      setTimeout(function () { b.replaceWith(d); }, 0);
+      f.src = "https://w.soundcloud.com/player/?url=" + encodeURIComponent(b.dataset.url) +
+        "&color=%23111111&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false&show_artwork=false";
+      d.appendChild(f); d._scheda = b;
+      setTimeout(function () {
+        var prima = document.querySelector(".sc-lista .player");
+        if (prima) { prima.parentNode.classList.remove("suona"); prima.replaceWith(prima._scheda); }
+        b.parentNode.classList.add("suona"); b.replaceWith(d);
+      }, 0);
     });
   });
-  document.querySelectorAll(".player-scheda:not(.sc)").forEach(function (b) {
+  document.querySelectorAll(".player-scheda:not(.sc):not(.mx)").forEach(function (b) {
     b.addEventListener("click", function () {
       var d = document.createElement("div"); d.className = "player";
       var f = document.createElement("iframe");
@@ -1159,15 +1212,6 @@ body{padding-bottom:0}
 })();
 </script>
 <script>
-/* Gold Jam Mine: un tocco sulla copertina apre gli episodi, un altro li richiude */
-(function () {
-  var cop = document.querySelector(".gjm-cop"); if (!cop) return;
-  function gira() { var a = cop.parentNode.classList.toggle("aperto"); cop.setAttribute("aria-expanded", a); }
-  cop.addEventListener("click", function (e) { if (e.target.closest("a")) return; gira(); });
-  cop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); gira(); } });
-})();
-</script>
-<script>
 /* Radio & mixes: sul computer largo scende nella seconda fascia, sotto Tono */
 (function () {
   var b = document.getElementById("radio-blocco"), sez = document.getElementById("radio-pc");
@@ -1194,43 +1238,6 @@ body{padding-bottom:0}
 })();
 </script>
 <script>
-/* Booking: tocco sulla foto = scegli Email o WhatsApp */
-(function () {
-  var f = document.querySelector(".booking-foto"); if (!f) return;
-  var link = f.querySelectorAll(".booking-scegli a");
-  function metti(on) { f.classList.toggle("scelta", on); f.setAttribute("aria-expanded", on); link.forEach(function (a) { a.tabIndex = on ? 0 : -1; }); }
-  f.addEventListener("click", function (e) { if (e.target.closest("a")) return; metti(!f.classList.contains("scelta")); });
-  f.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && !e.target.closest("a")) { e.preventDefault(); metti(!f.classList.contains("scelta")); } if (e.key === "Escape") metti(false); });
-  document.addEventListener("click", function (e) { if (!f.contains(e.target)) metti(false); });
-  f.addEventListener("mouseleave", function () { metti(false); });
-})();
-/* About: su computer largo, prima di aprire "Read more" blocco le altezze delle foto
-   cosi la bio scende verso il basso invece di accorciare la foto */
-(function () {
-  var b = document.getElementById("about-leggi"), g = document.getElementById("menu-sezioni"); if (!b || !g) return;
-  var mq = matchMedia("(min-width: 1180px)");
-  var pezzi = [document.querySelector(".about-card img"), document.querySelector(".booking-foto")];
-  b.addEventListener("click", function () {
-    var aperto = b.getAttribute("aria-expanded") === "true";   /* stato prima del tocco */
-    if (!mq.matches) return;
-    var ab = document.getElementById("about"), pr = document.getElementById("projects");
-    if (!aperto) {
-      var h0 = ab.offsetHeight;
-      pezzi.forEach(function (x) { if (x) { x.style.height = x.offsetHeight + "px"; x.style.flex = "none"; } });
-      g.classList.add("about-aperto");
-      /* dopo l'apertura: la scheda cresce verso il basso, ma la fascia resta alta uguale;
-         si sposta in giù solo quello che sta sotto About (Projects), le altre colonne restano ferme */
-      setTimeout(function () {
-        var extra = Math.max(0, ab.offsetHeight - h0);
-        ab.style.marginBottom = -extra + "px"; if (pr) pr.style.marginTop = extra + "px";
-      }, 0);
-    } else {
-      pezzi.forEach(function (x) { if (x) { x.style.height = ""; x.style.flex = ""; } });
-      ab.style.marginBottom = ""; if (pr) pr.style.marginTop = "";
-      g.classList.remove("about-aperto");
-    }
-  }, true);
-})();
 </script>
 <script>
 /* Booking: le foto live scorrono a ciclo continuo (dissolvenza ogni 4 s) */
@@ -1246,6 +1253,129 @@ body{padding-bottom:0}
   if (!location.search || !history.replaceState) return;
   function pulisci() { history.replaceState(history.state, "", location.pathname + location.hash); }
   window.addEventListener("load", function () { setTimeout(pulisci, 2500); });
+})();
+</script>
+<script>
+/* Schede che si aprono (vedi sopra nello stile). Ogni scheda: l'elemento che si ingrandisce + il punto da toccare. */
+(function () {
+  var SCHEDE = [
+    { el: ".about-card", tocca: ".about-card", w: 520, nome: "about", foto: 0.8, testo: 230 },
+    { el: ".mix-card", tocca: ".mix-cop", w: 480, nome: "music" },
+    { el: ".gjm", tocca: ".gjm-cop", w: 560, nome: "gold-jam-mine" },
+    { el: ".booking-scheda", tocca: ".booking-foto", w: 480, nome: "booking" },
+    { el: "#passati-lista", tocca: "#passati-lista", w: 540, nome: "past-shows", anche: "#passati .pill-btn" }
+  ];
+  var velo = document.createElement("div"); velo.className = "scheda-velo"; velo.hidden = true; document.body.appendChild(velo);
+  var aperta = null, posto = null, x = null, inCorso = false, DUR = 440;
+  var rid = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function metti(el, r) { el.style.top = r.top + "px"; el.style.left = r.left + "px"; el.style.width = r.width + "px"; el.style.height = r.height + "px"; }
+  function apri(c) {
+    if (inCorso || aperta) return;
+    var el = document.querySelector(c.el); if (!el) return;
+    inCorso = true;
+    var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    posto = document.createElement("div"); posto.className = "scheda-posto";
+    posto.style.height = r.height + "px"; posto.style.flex = cs.flex; posto.style.marginTop = cs.marginTop; posto.style.marginBottom = cs.marginBottom;
+    el.parentNode.insertBefore(posto, el);           /* l'elemento non si sposta nel DOM: il player resta vivo */
+    /* la scheda sta sempre sotto la barra in alto (logo + Next show), mai sopra */
+    var barra = document.querySelector(".topbar"), su = (barra ? Math.max(0, barra.getBoundingClientRect().bottom) : 0) + 14;
+    var spazio = innerHeight - su - 16;
+    var W = Math.min(c.w, innerWidth - 24);
+    /* pagina larga (computer): la scheda cresce sul posto, un po' più larga della sua colonna */
+    var largo = innerWidth >= 980;
+    if (largo) W = Math.min(innerWidth - 24, Math.max(r.width, Math.min(c.w + 40, r.width + 60)));
+    /* About: foto intera e ferma, sotto almeno "testo" px per leggere: se serve la scheda si stringe */
+    if (c.foto) W = Math.max(260, Math.min(W, (spazio - c.testo) * c.foto));
+    el.style.setProperty("--w", W + "px");
+    el.classList.add("scheda-aperta");
+    /* misura della scheda aperta */
+    el.style.top = "0px"; el.style.left = "0px"; el.style.width = W + "px"; el.style.height = "auto";
+    var H = Math.min(el.scrollHeight, spazio);
+    var fine = largo
+      ? { top: Math.min(Math.max(r.top, su), innerHeight - 16 - H),              /* resta dov'è, scende in basso */
+          left: Math.min(Math.max(12, r.left + (r.width - W) / 2), innerWidth - 12 - W), width: W, height: H }
+      : { top: su + Math.max(0, (spazio - H) / 2), left: (innerWidth - W) / 2, width: W, height: H };
+    metti(el, r); el.offsetHeight;
+    velo.hidden = false; velo.offsetHeight; velo.classList.add("on");
+    document.body.classList.add("scheda-on");
+    if (!rid) el.classList.add("scheda-va");
+    metti(el, fine);
+    x = document.createElement("button"); x.type = "button"; x.className = "scheda-x"; x.setAttribute("aria-label", "Close"); x.textContent = "✕";
+    x.addEventListener("click", function (e) { e.stopPropagation(); chiudi(); });
+    setTimeout(function () {
+      el.classList.remove("scheda-va"); el.classList.add("scheda-ferma"); el.insertBefore(x, el.firstChild);
+      inCorso = false;
+    }, rid ? 0 : DUR);
+    aperta = { c: c, el: el };
+    var t = document.querySelector(c.tocca); if (t) t.setAttribute("aria-expanded", "true");
+    try { history.pushState({ scheda: c.nome }, ""); } catch (e) {}
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "scheda-" + c.nome, title: "scheda-" + c.nome, event: true });
+  }
+  function chiudi(daIndietro) {
+    if (inCorso || !aperta) return;
+    inCorso = true;
+    var el = aperta.el, c = aperta.c;
+    if (x) { x.remove(); x = null; }
+    /* chiusura: la scheda svanisce dov'è (non torna indietro passando sopra la barra),
+       poi il riquadro ricompare al suo posto nella pagina */
+    var SV = rid ? 0 : 300;
+    el.style.transition = "opacity " + SV + "ms ease"; el.style.opacity = "0";
+    velo.classList.remove("on");
+    setTimeout(function () {
+      el.classList.remove("scheda-ferma", "scheda-va", "scheda-aperta");
+      ["top", "left", "width", "height", "--w"].forEach(function (k) { el.style.removeProperty(k); });
+      el.scrollTop = 0;
+      posto.remove(); posto = null; velo.hidden = true;
+      document.body.classList.remove("scheda-on");
+      var t = document.querySelector(c.tocca); if (t) t.setAttribute("aria-expanded", "false");
+      el.offsetHeight; el.style.opacity = "1";
+      setTimeout(function () { el.style.removeProperty("transition"); el.style.removeProperty("opacity"); aperta = null; inCorso = false; }, SV);
+    }, SV);
+    if (!daIndietro && history.state && history.state.scheda) { ignora = true; history.back(); }
+  }
+  var ignora = false;
+  addEventListener("popstate", function () { if (ignora) { ignora = false; return; } if (aperta) chiudi(true); });
+  velo.addEventListener("click", function () { chiudi(); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && aperta) chiudi(); });
+  addEventListener("resize", function () { if (aperta && !inCorso) { var a = aperta.c; chiudi(); } });
+
+  SCHEDE.forEach(function (c) {
+    [c.tocca, c.anche].filter(Boolean).forEach(function (sel) {
+      var t = document.querySelector(sel); if (!t) return;
+      function via(e) {
+        if (e.target.closest("a, .scheda-x, .player-scheda, .player")) return;
+        if (c.nome === "past-shows" && !document.getElementById("passati").classList.contains("si-apre")) return;
+        e.preventDefault();
+        if (innerWidth < 980) {                     /* telefono: si apre e si chiude sul posto */
+          var el = document.querySelector(c.el); if (!el) return;
+          var on = el.classList.toggle("scheda-qui");
+          [].forEach.call(document.querySelectorAll(c.tocca), function (x) { x.setAttribute("aria-expanded", on); });
+          if (!on) el.scrollTop = 0;
+          if (on && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "scheda-" + c.nome, title: "scheda-" + c.nome, event: true });
+          return;
+        }
+        if (aperta && aperta.c === c) chiudi(); else apri(c);
+      }
+      t.addEventListener("click", via);
+      t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") via(e); });
+    });
+  });
+
+  /* Music: scegliere un mix lo mette nel player in alto (parte da solo, perché l'hai scelto tu) */
+  var fr = document.querySelector("#mix-player iframe"), tit = document.querySelector("#mix-player .mix-titolo"),
+      dur = document.querySelector("#mix-player .mix-testo small");
+  document.querySelectorAll(".player-scheda.mx").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.classList.contains("scelto") || !fr) return;
+      document.querySelectorAll(".player-scheda.mx.scelto").forEach(function (o) { o.classList.remove("scelto"); });
+      b.classList.add("scelto");
+      fr.src = "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&hide_artwork=1&light=1&autoplay=1&feed=" + encodeURIComponent(b.dataset.feed);
+      fr.title = b.getAttribute("aria-label") + " (Mixcloud)";
+      if (tit) tit.textContent = b.getAttribute("aria-label");
+      if (dur) dur.textContent = "Mixcloud · " + b.dataset.durata;
+    });
+  });
 })();
 </script>
 <script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js">
