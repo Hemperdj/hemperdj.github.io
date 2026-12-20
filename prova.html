@@ -543,7 +543,12 @@ body.scheda-on{overflow:hidden}
 .gjm:not(.scheda-aperta) .sc-lista li:not(.suona){display:none}
 .gjm:not(.scheda-aperta):has(li.suona) .gjm-cop{border-bottom:2px solid var(--ink)}
 .gjm.scheda-aperta .gjm-cop{border-bottom:2px solid var(--ink)}
-.gjm.scheda-aperta .sc-lista{max-height:none;overflow:visible}
+/* Music e Gold Jam Mine: immagine e player fermi, scorre solo l'elenco dei player */
+.mix-card.scheda-aperta,.gjm.scheda-aperta{display:flex;flex-direction:column}
+.mix-card.scheda-aperta>*,.gjm.scheda-aperta>*{flex:none}
+.mix-card.scheda-aperta.scheda-ferma,.gjm.scheda-aperta.scheda-ferma{overflow:hidden!important}
+.mix-card.scheda-aperta .mix-altri,.gjm.scheda-aperta .sc-lista{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.scheda-aperta>.scheda-x{align-self:flex-end}
 /* Booking: foto grandi, Email e WhatsApp sotto, solo a scheda aperta */
 .booking-scheda.scheda-aperta{display:flex;flex-direction:column}
 .booking-scheda.scheda-aperta .booking-foto{flex:none!important;height:auto!important;aspect-ratio:3/4}
@@ -1237,7 +1242,7 @@ body.scheda-on{overflow:hidden}
 (function () {
   var SCHEDE = [
     { el: ".about-card", tocca: ".about-card", w: 520, nome: "about" },
-    { el: ".mix-card", tocca: ".mix-cop", w: 560, nome: "music" },
+    { el: ".mix-card", tocca: ".mix-cop", w: 480, nome: "music" },
     { el: ".gjm", tocca: ".gjm-cop", w: 560, nome: "gold-jam-mine" },
     { el: ".booking-scheda", tocca: ".booking-foto", w: 480, nome: "booking" },
     { el: "#passati-lista", tocca: "#passati-lista", w: 540, nome: "past-shows", anche: "#passati .pill-btn" }
@@ -1260,8 +1265,10 @@ body.scheda-on{overflow:hidden}
     el.classList.add("scheda-aperta");
     /* misura della scheda aperta */
     el.style.top = "0px"; el.style.left = "0px"; el.style.width = W + "px"; el.style.height = "auto";
-    var H = Math.min(el.scrollHeight, innerHeight - 32);
-    var fine = { top: Math.max(16, (innerHeight - H) / 2), left: (innerWidth - W) / 2, width: W, height: H };
+    /* la scheda sta sempre sotto la barra in alto (logo + Next show), mai sopra */
+    var barra = document.querySelector(".topbar"), su = (barra ? Math.max(0, barra.getBoundingClientRect().bottom) : 0) + 14;
+    var spazio = innerHeight - su - 16, H = Math.min(el.scrollHeight, spazio);
+    var fine = { top: su + Math.max(0, (spazio - H) / 2), left: (innerWidth - W) / 2, width: W, height: H };
     metti(el, r); el.offsetHeight;
     velo.hidden = false; velo.offsetHeight; velo.classList.add("on");
     document.body.classList.add("scheda-on");
