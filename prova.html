@@ -317,7 +317,7 @@
   .menu-voci a[hidden] { display: none; }
   body.menu-aperto { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) { .menu-velo, .menu-voci a { transition: none; } }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overscroll-behavior-y: none; }  /* niente elastico del browser: lo sostituisce quello corto, vedi script "Elastico corto" */
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
   /* Testo solo per Google e lettori di schermo: non si vede */
   .solo-lettori { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
@@ -1538,6 +1538,69 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     var f = scLista.querySelector(".player iframe");
     if (f && f !== scFr) { ferma("sc"); if (attivo === "mix") pausa("mix"); agganciaSc(f); }
   }).observe(scLista, { childList: true, subtree: true });
+})();
+</script>
+<script>
+/* Elastico corto: a inizio e fine pagina barra e piede restano agganciati ai bordi e solo i contenuti
+   (main) tirano di pochi pixel, poi si bloccano e tornano a posto. Così non si vede mai lo sfondo dietro la barra. */
+(function () {
+  var m = document.querySelector("main"), MAX = 36;
+  if (!m || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var x = 0, dito = false, y0 = 0, base = null, giro = 0, prec = 0, fineDito = 0, sy = scrollY, st = 0;
+
+  function bordo() {                       /* 1 = in cima, -1 = in fondo, 0 = in mezzo */
+    var d = document.documentElement;
+    if (scrollY <= 0) return 1;
+    return scrollY + innerHeight >= d.scrollHeight - 1 ? -1 : 0;
+  }
+  function fermo(t) {                      /* scheda o menu aperti, o elenco che scorre per conto suo */
+    var menu = document.getElementById("menu-velo");
+    if (document.body.classList.contains("scheda-on") || (menu && !menu.hidden)) return true;
+    for (; t && t !== document.body && t.nodeType === 1; t = t.parentNode)
+      if (t.scrollHeight > t.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(t).overflowY)) return true;
+    return false;
+  }
+  function metti() { m.style.transform = Math.abs(x) < 0.3 ? "" : "translate3d(0," + x.toFixed(2) + "px,0)"; }
+  function molla(t) {
+    var dt = Math.max(0, Math.min(100, t - prec)); prec = t;
+    if (document.body.classList.contains("scheda-on")) x = 0;
+    if (!dito) x *= Math.exp(-dt / 90);
+    if (Math.abs(x) < 0.3) x = 0;
+    metti();
+    giro = x && !dito ? requestAnimationFrame(molla) : 0;
+  }
+  function via() { if (!giro) { prec = performance.now(); giro = requestAnimationFrame(molla); } }
+  function spinta(q) { x += q * (1 - Math.min(1, Math.abs(x) / MAX)); x = Math.max(-MAX, Math.min(MAX, x)); via(); }
+
+  /* computer: rotella e trackpad */
+  addEventListener("wheel", function (e) {
+    if (e.ctrlKey || !e.deltaY) return;
+    var b = bordo(); if (!b || (b > 0) !== (e.deltaY < 0) || fermo(e.target)) return;
+    spinta(b * Math.min(12, Math.abs(e.deltaY) * (e.deltaMode ? 4 : 0.2)));
+  }, { passive: true });
+
+  /* telefono: il dito tira i contenuti, sempre meno man mano che ci si avvicina al blocco */
+  addEventListener("touchstart", function (e) {
+    dito = e.touches.length === 1 && !fermo(e.target); base = null; y0 = dito ? e.touches[0].clientY : 0;
+  }, { passive: true });
+  addEventListener("touchmove", function (e) {
+    if (!dito || e.touches.length !== 1) return;
+    var y = e.touches[0].clientY, b = bordo();
+    if (base === null) { if (b && (y - y0) * b > 0) base = y; y0 = y; if (base === null) return; }
+    var d = y - base, verso = b || (x > 0 ? 1 : -1);
+    if (d * verso < 0) { x = 0; base = null; y0 = y; } else x = verso * MAX * (1 - Math.exp(-Math.abs(d) / 110));
+    metti();
+  }, { passive: true });
+  function lascia() { if (dito) { dito = false; fineDito = performance.now(); if (x) via(); } }
+  addEventListener("touchend", lascia, { passive: true });
+  addEventListener("touchcancel", lascia, { passive: true });
+
+  /* telefono: se la pagina arriva al bordo di slancio, un piccolo rimbalzo */
+  addEventListener("scroll", function () {
+    var t = performance.now(), v = (scrollY - sy) / Math.max(1, t - st); sy = scrollY; st = t;
+    if (dito || !fineDito || t - fineDito > 2500 || Math.abs(v) < 0.4 || fermo(null)) return;
+    var b = bordo(); if (b && (b > 0) === (v < 0)) { fineDito = 0; spinta(b * Math.min(18, Math.abs(v) * 8)); }
+  }, { passive: true });
 })();
 </script>
 <script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js">
