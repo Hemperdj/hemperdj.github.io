@@ -58,6 +58,22 @@
     },
     {
       "@type": "MusicEvent",
+      "name": "Hemper – Gran Bei Dischi",
+      "startDate": "2027-01-14",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "description": "Gran Bei Dischi: DJ set by Hemper.",
+      "location": {
+        "@type": "Place",
+        "name": "Jigeenyi",
+        "address": { "@type": "PostalAddress", "addressLocality": "Turin", "addressCountry": "IT" }
+      },
+      "performer": { "@id": "https://hemperdj.com/#hemper" },
+      "organizer": { "@id": "https://hemperdj.com/#hemper" },
+      "url": "https://hemperdj.com/"
+    },
+    {
+      "@type": "MusicEvent",
       "name": "Hemper & Blaffert – Gran Bei Dischi",
       "startDate": "2027-01-21T18:00:00+01:00",
       "endDate": "2027-01-21T23:00:00+01:00",
@@ -88,7 +104,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #111;
@@ -188,7 +204,7 @@
   }
   .passati li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; font-size: 14px; }
   .passati li + li { border-top: 1px solid rgba(17,17,17,.2); }
-  .passati .quando { flex: 0 0 86px; font-weight: 700; white-space: nowrap; }
+  .passati .quando { flex: 0 0 96px; font-weight: 700; white-space: nowrap; }
   .passati .cosa { flex: 1; min-width: 0; }
   .passati .cosa small { display: block; opacity: .7; font-size: 13px; }
   .passati button.cosa { all: unset; flex: 1; min-width: 0; cursor: pointer; }
@@ -727,7 +743,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     <ul class="links" id="listen-lista">
     <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-      Playlist Spotify</a></li>
+      Spotify playlist</a></li>
     <li><a href="https://bandcamp.com/hemperdj" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6h14l-8 12H0z"/></svg>
       Bandcamp</a></li>
