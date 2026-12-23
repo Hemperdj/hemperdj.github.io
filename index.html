@@ -57,6 +57,22 @@
     },
     {
       "@type": "MusicEvent",
+      "name": "Hemper – Gran Bei Dischi",
+      "startDate": "2027-01-14T19:00:00+01:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "description": "Gran Bei Dischi: DJ set by Hemper.",
+      "location": {
+        "@type": "Place",
+        "name": "Jigeenyi",
+        "address": { "@type": "PostalAddress", "addressLocality": "Turin", "addressCountry": "IT" }
+      },
+      "performer": { "@id": "https://hemperdj.com/#hemper" },
+      "organizer": { "@id": "https://hemperdj.com/#hemper" },
+      "url": "https://hemperdj.com/"
+    },
+    {
+      "@type": "MusicEvent",
       "name": "Hemper & Blaffert – Gran Bei Dischi",
       "startDate": "2027-01-21T18:00:00+01:00",
       "endDate": "2027-01-21T23:00:00+01:00",
@@ -87,7 +103,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #111;
@@ -187,7 +203,7 @@
   }
   .passati li { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; font-size: 14px; }
   .passati li + li { border-top: 1px solid rgba(17,17,17,.2); }
-  .passati .quando { flex: 0 0 86px; font-weight: 700; white-space: nowrap; }
+  .passati .quando { flex: 0 0 96px; font-weight: 700; white-space: nowrap; }
   .passati .cosa { flex: 1; min-width: 0; }
   .passati .cosa small { display: block; opacity: .7; font-size: 13px; }
   .passati button.cosa { all: unset; flex: 1; min-width: 0; cursor: pointer; }
@@ -323,6 +339,14 @@
 @keyframes onairScorre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.onair-txt.ticker .nastro{animation:none}}
 .onair-txt small{font-weight:500;opacity:.7;letter-spacing:.02em;margin-left:8px}
+/* Now playing: mentre suona un mix o un episodio prende il posto di Next show, con lo stop sempre a portata */
+.suona-on #onair{display:none}
+#ora-suona{padding-right:0}
+.ora-stop{flex:0 0 auto;align-self:stretch;width:52px;margin:0;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.ora-stop span{width:22px;height:22px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.ora-stop span::before{content:"";width:8px;height:8px;background:var(--ink)}
+.ora-stop:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){#ora-suona .onair-txt{text-overflow:ellipsis}}
 .marchio img.scritta{border:0;border-radius:0;width:auto;height:46px;object-fit:contain}
 .sez{position:relative}
 .el{position:absolute;pointer-events:none;height:auto;z-index:2}
@@ -360,6 +384,10 @@
 .booking-tasti svg{flex:0 0 22px;width:22px;height:22px}
 .gjm{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:0 0 18px}
 .gjm-cop{position:relative;margin:0;cursor:pointer}
+.gbd-cop{display:block;border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:0 0 18px;transition:transform .12s,box-shadow .12s}
+.gbd-cop img{display:block;width:100%;height:auto}
+.gbd-cop:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.gbd-cop:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .gjm-cop img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 /* copertina in stile grafiche RBL: scritte bianche maiuscole, riga sottile, "Live on RBL.media" */
 .gjm-cop figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;text-align:left;color:#fff;
@@ -606,6 +634,8 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
   </div>
   <!-- Prossimo show, stile "On Air" di RBL: un tocco lo aggiunge al calendario -->
   <a class="onair" id="onair" hidden><span class="onair-lab"><i></i>Next show</span><span class="onair-txt"></span></a>
+  <!-- Al suo posto mentre suona qualcosa: titolo che scorre + stop -->
+  <div class="onair" id="ora-suona" hidden><span class="onair-lab"><i></i>Now playing</span><span class="onair-txt"></span><button type="button" class="ora-stop" aria-label="Stop"><span aria-hidden="true"></span></button></div>
 </nav>
 <!-- Menu a tutto schermo (come El Palmas): velo di vetro, voci a cascata -->
 <div class="menu-velo" id="menu-velo" hidden>
@@ -716,7 +746,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     <ul class="links" id="listen-lista">
     <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-      Playlist Spotify</a></li>
+      Spotify playlist</a></li>
     <li><a href="https://bandcamp.com/hemperdj" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6h14l-8 12H0z"/></svg>
       Bandcamp</a></li>
@@ -753,10 +783,9 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     <section class="sez" id="projects">
       <h2 class="pill">Projects</h2>
       <div class="sez-corpo">
+    <!-- Gran Bei Dischi: tutta l'immagine porta al profilo Instagram -->
+    <a class="gbd-cop" href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener" aria-label="Gran Bei Dischi – Hemper &amp; Blaffert, on Instagram"><img src="gran-bei-dischi-web.webp" width="960" height="568" alt="Gran Bei Dischi: Hemper and Blaffert at the turntables" loading="lazy" decoding="async"></a>
     <ul class="links">
-    <li><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v3M18 12a6 6 0 0 1-3 5.2"/></svg>
-      Gran Bei Dischi – Hemper &amp; Blaffert</a></li>
     <li><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
       Hemper Home – Instagram channel</a></li>
@@ -1007,7 +1036,8 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
         var t = oa.querySelector(".onair-txt"); t.textContent = ""; t.classList.remove("ticker");
         var nastro = el("span", "nastro"), giro = el("span", "giro"), voci = [];
         eventi.forEach(function (e) {
-          var pz = el("span", "scorre", e.data.getDate() + " " + MESI[e.data.getMonth()] + " · " + e.titolo);
+          var ini = ((e.ora || "").match(/^\d{1,2}[:.]\d{2}/) || [""])[0];   /* solo l'ora di inizio, se c'è */
+          var pz = el("span", "scorre", e.data.getDate() + " " + MESI[e.data.getMonth()] + (ini ? " · " + ini : "") + " · " + e.titolo);
           var dv = [e.locale, e.citta].filter(Boolean).join(", ");
           if (dv) pz.appendChild(el("small", "", dv));
           giro.appendChild(pz); voci.push(e.titolo + (dv ? ", " + dv : ""));
@@ -1162,6 +1192,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     if (a.classList.contains("vai")) return "info-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("sc")) return "soundcloud-play-" + a.getAttribute("aria-label");
     if (a.classList.contains("player-scheda")) return "mix-" + a.getAttribute("aria-label");
+    if (a.classList.contains("gbd-cop")) return "link-Gran Bei Dischi – Hemper & Blaffert";
     if (a.closest(".links")) return "link-" + a.textContent.trim();
     return null;
   }
@@ -1412,12 +1443,100 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
       if (b.classList.contains("scelto") || !fr) return;
       document.querySelectorAll(".player-scheda.mx.scelto").forEach(function (o) { o.classList.remove("scelto"); });
       b.classList.add("scelto");
+      fr.parentNode.classList.remove("caricato");   /* finché il nuovo player carica si vede il titolo del mix */
       fr.src = "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&hide_artwork=1&light=1&autoplay=1&feed=" + encodeURIComponent(b.dataset.feed);
       fr.title = b.getAttribute("aria-label") + " (Mixcloud)";
       if (tit) tit.textContent = b.getAttribute("aria-label");
       if (dur) dur.textContent = "Mixcloud · " + b.dataset.durata;
     });
   });
+})();
+</script>
+<script>
+/* Un solo audio alla volta + barra "Now playing".
+   Usa le API dei widget: Mixcloud (widgetApi.js) e SoundCloud (api.js, caricata solo al primo episodio).
+   Quando parte uno, l'altro va in pausa; fermato uno, l'altro non riparte. */
+(function () {
+  var mixFr = document.querySelector("#mix-player iframe"), scLista = document.querySelector(".sc-lista"),
+      barra = document.getElementById("ora-suona");
+  if (!barra) return;
+  var txt = barra.querySelector(".onair-txt"), attivo = null, attesa = 0;
+  var mix = null, sc = null, scFr = null, scApi = null;
+
+  function carica(src) {
+    return new Promise(function (ok, no) {
+      var s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = no;
+      document.head.appendChild(s);
+    });
+  }
+  function titolo(chi) {
+    if (chi === "mix") { var b = document.querySelector(".player-scheda.mx.scelto"); return [b ? b.getAttribute("aria-label") : "Hemper", "Mixcloud"]; }
+    return [scFr ? scFr.title.replace(/ \(SoundCloud\)$/, "") : "Gold Jam Mine", "RBL Radio"];
+  }
+  function mostra(chi) {
+    var t = titolo(chi), nastro = document.createElement("span"), pz = document.createElement("span"), sm = document.createElement("small");
+    nastro.className = "nastro"; pz.className = "scorre"; pz.textContent = t[0]; sm.textContent = t[1]; pz.appendChild(sm); nastro.appendChild(pz);
+    txt.textContent = ""; txt.classList.remove("ticker"); txt.appendChild(nastro);
+    barra.hidden = false; document.body.classList.add("suona-on");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var w = pz.offsetWidth || 1, k = Math.max(1, Math.ceil(txt.clientWidth / w));
+      for (var n = 1; n < 2 * k; n++) { var c = pz.cloneNode(true); c.setAttribute("aria-hidden", "true"); nastro.appendChild(c); }
+      txt.style.setProperty("--dur", Math.round(k * w / 40) + "s"); txt.classList.add("ticker");
+    }
+  }
+  function pausa(chi) {
+    try { if (chi === "mix") { if (mix && mix.pause) mix.pause(); } else if (sc) sc.pause(); } catch (e) {}
+  }
+  function parte(chi) {
+    clearTimeout(attesa);
+    if (attivo !== chi) pausa(chi === "mix" ? "sc" : "mix");
+    attivo = chi; mostra(chi);
+  }
+  function ferma(chi) {
+    if (attivo !== chi) return;
+    clearTimeout(attesa);   /* piccola attesa: spostandosi nel brano il player fa pausa e riparte subito */
+    attesa = setTimeout(function () { attivo = null; barra.hidden = true; document.body.classList.remove("suona-on"); }, 350);
+  }
+  barra.querySelector(".ora-stop").addEventListener("click", function (e) {
+    e.stopPropagation(); var chi = attivo; if (!chi) return; pausa(chi); ferma(chi);
+  });
+
+  /* Mixcloud: a ogni mix scelto l'iframe si ricarica, quindi ci si riaggancia. Gli eventi si leggono dai
+     messaggi del player: la libreria rifà il suo elenco a ogni risposta e perderebbe chi era in ascolto. */
+  function agganciaMix() { if (window.Mixcloud) mix = window.Mixcloud.PlayerWidget(mixFr); }
+  if (mixFr) addEventListener("message", function (e) {
+    if (e.source !== mixFr.contentWindow || e.origin !== "https://player-widget.mixcloud.com") return;
+    var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+    if (!m || m.type !== "event" || !m.data) return;
+    if (m.data.eventName === "play") parte("mix");
+    else if (m.data.eventName === "pause" || m.data.eventName === "ended") ferma("mix");
+  });
+  if (mixFr) {
+    mixFr.addEventListener("load", agganciaMix);
+    carica("https://widget.mixcloud.com/media/js/widgetApi.js").then(agganciaMix, function () {});
+    document.querySelectorAll(".player-scheda.mx").forEach(function (b) {
+      b.addEventListener("click", function () { if (attivo === "sc") pausa("sc"); else ferma("mix"); });
+    });
+  }
+
+  /* SoundCloud: il player nasce quando si sceglie un episodio */
+  function agganciaSc(f) {
+    scFr = f; sc = null;
+    scApi = scApi || carica("https://w.soundcloud.com/player/api.js");
+    scApi.then(function () {
+      if (scFr !== f || !f.isConnected) return;
+      var w = window.SC.Widget(f), E = window.SC.Widget.Events; sc = w;
+      w.bind(E.PLAY, function () { if (sc === w) parte("sc"); });
+      w.bind(E.PAUSE, function () { if (sc === w) ferma("sc"); });
+      w.bind(E.FINISH, function () { if (sc === w) ferma("sc"); });
+      /* se era già partito prima dell'aggancio */
+      w.bind(E.READY, function () { w.isPaused(function (p) { if (sc === w && !p) parte("sc"); }); });
+    }, function () { scApi = null; });
+  }
+  if (scLista) new MutationObserver(function () {
+    var f = scLista.querySelector(".player iframe");
+    if (f && f !== scFr) { ferma("sc"); if (attivo === "mix") pausa("mix"); agganciaSc(f); }
+  }).observe(scLista, { childList: true, subtree: true });
 })();
 </script>
 <script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js">
