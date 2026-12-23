@@ -102,10 +102,13 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Bricolage Grotesque (licenza OFL), sul sito e non da Google: nessun dato dei visitatori a Google Fonts */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(bricolage-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(bricolage-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   :root {
     --ink: #111;
     --card: #f6ecd9;   /* crema: pulsanti */
@@ -533,6 +536,7 @@ body{padding-bottom:0}
 .piede-icone a:hover{background:var(--accent);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
 .piede-icone svg{width:22px;height:22px}
 .piede-diritti{margin:0;font-size:13px}
+.piede-diritti a{color:inherit;text-underline-offset:2px}
 .piede-coop{margin:4px 0 0;font-size:12px;line-height:1.45;opacity:.75}
 .piede-coop span{white-space:nowrap}
 .piede-coop span+span::before{content:"· "}
@@ -542,11 +546,14 @@ body{padding-bottom:0}
   .piede-dentro{flex-direction:row;justify-content:center;gap:28px}
   .piede-testi{text-align:left}
 }
-/* Segnaposto sotto il player Mixcloud: lo copre l'iframe quando carica, nessun clic in più */
+/* Player Mixcloud: prima del tocco c'è solo questo pulsante; poi l'iframe carica e lo copre */
 .mix-player{position:relative;height:120px;background:var(--card)}
 .mix-player iframe{position:relative;z-index:1}
-.mix-segnaposto{position:absolute;inset:0;z-index:0;display:flex;align-items:center;gap:12px;padding:0 18px;line-height:1.2;
-  pointer-events:none;transition:opacity .3s ease}
+.mix-player:not(.avviato) iframe{visibility:hidden}
+.mix-segnaposto{all:unset;box-sizing:border-box;cursor:pointer;color:var(--ink);position:absolute;inset:0;z-index:0;display:flex;align-items:center;gap:12px;padding:0 18px;line-height:1.2;
+  transition:opacity .3s ease}
+.mix-segnaposto:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:14px}
+.mix-segnaposto:hover .play{box-shadow:2px 2px 0 var(--ink)}
 .mix-player.caricato .mix-segnaposto{opacity:0}
 .mix-segnaposto .play{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);border:2px solid var(--ink)}
 .mix-segnaposto .play svg{width:20px;height:20px;margin-left:2px}
@@ -722,11 +729,10 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
         <div class="mix-wrap"><div class="mix-card">
           <img class="mix-cop" src="mix-hemper-live-web.webp" alt="Hemper live" role="button" tabindex="0" aria-expanded="false" loading="lazy" width="800" height="800">
           <div class="mix-player" id="mix-player">
-            <!-- segnaposto: sta sotto l'iframe; quando il player carica lo copre e sparisce da solo -->
-            <div class="mix-segnaposto" aria-hidden="true"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span><small>Mixcloud · 3:12:14</small></span></div>
-            <iframe title="Hemper @ Tono, Torino – 18.10.2026 (Mixcloud)" width="100%" height="120" frameborder="0" allow="autoplay"
-              onload="var p=this.parentNode;setTimeout(function(){p.classList.add('caricato')},600)"
-              src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&amp;hide_artwork=1&amp;light=1&amp;feed=%2Fhempermusic%2Fhemper-tono-torino-18102026%2F"></iframe>
+            <!-- Mixcloud si carica solo quando si tocca play (privacy: niente dati a Mixcloud all'apertura).
+                 Il mix di partenza è quello con la classe "scelto" nell'elenco qui sotto. -->
+            <button type="button" class="mix-segnaposto"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span><small>Mixcloud · 3:12:14</small></span></button>
+            <iframe title="Mixcloud" width="100%" height="120" frameborder="0" allow="autoplay"></iframe>
           </div>
           <!-- Tutti i mix di mixcloud.com/hempermusic: si vedono solo a scheda aperta. Mix nuovo = una riga in più -->
           <div class="mix-altri"><h4>All mixes</h4><ul class="mx-lista">
@@ -848,7 +854,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
       <a href="https://api.whatsapp.com/send?phone=393715603828" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
     </div>
     <div class="piede-testi">
-      <p class="piede-diritti">© 2026 Hemper · All rights reserved · Turin</p>
+      <p class="piede-diritti"><span>© 2026 Hemper · All rights reserved · Turin</span> · <a href="prova-privacy.html">Privacy</a></p>
       <p class="piede-coop"><span>Bookings and invoicing via Esibirsi Soc. Coop.</span> <span>Viale Grigoletti 72/E, 33170 Pordenone</span> <span>VAT IT01463820934</span></p>
     </div>
   </div>
@@ -1369,6 +1375,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     if (a.classList.contains("vai")) return "info-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("sc")) return "soundcloud-play-" + a.getAttribute("aria-label");
     if (a.classList.contains("player-scheda")) return "mix-" + a.getAttribute("aria-label");
+    if (a.classList.contains("mix-segnaposto")) return "mix-" + a.querySelector(".mix-titolo").textContent;
     if (a.classList.contains("gbd-ig")) return "link-Gran Bei Dischi – Hemper & Blaffert";
     if (a.closest(".links")) return "link-" + window.testoInglese(a).trim();
     return null;
@@ -1616,16 +1623,26 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
   /* Music: scegliere un mix lo mette nel player in alto (parte da solo, perché l'hai scelto tu) */
   var fr = document.querySelector("#mix-player iframe"), tit = document.querySelector("#mix-player .mix-titolo"),
       dur = document.querySelector("#mix-player .mix-testo small");
+  var pm = fr && fr.parentNode, segna = pm && pm.querySelector(".mix-segnaposto");
+  function avviaMix(b) {
+    pm.classList.remove("caricato"); pm.classList.add("avviato");   /* finché il player carica si vede il titolo del mix */
+    segna.tabIndex = -1;
+    fr.src = "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&hide_artwork=1&light=1&autoplay=1&feed=" + encodeURIComponent(b.dataset.feed);
+    fr.title = b.getAttribute("aria-label") + " (Mixcloud)";
+    if (tit) tit.textContent = b.getAttribute("aria-label");
+    if (dur) dur.textContent = "Mixcloud · " + b.dataset.durata;
+  }
+  if (fr) {
+    fr.addEventListener("load", function () { if (fr.getAttribute("src")) setTimeout(function () { pm.classList.add("caricato"); }, 600); });
+    segna.addEventListener("click", function () {
+      var b = document.querySelector(".player-scheda.mx.scelto"); if (b && !pm.classList.contains("avviato")) avviaMix(b);
+    });
+  }
   document.querySelectorAll(".player-scheda.mx").forEach(function (b) {
     b.addEventListener("click", function () {
-      if (b.classList.contains("scelto") || !fr) return;
+      if (!fr || (b.classList.contains("scelto") && pm.classList.contains("avviato"))) return;
       document.querySelectorAll(".player-scheda.mx.scelto").forEach(function (o) { o.classList.remove("scelto"); });
-      b.classList.add("scelto");
-      fr.parentNode.classList.remove("caricato");   /* finché il nuovo player carica si vede il titolo del mix */
-      fr.src = "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&hide_artwork=1&light=1&autoplay=1&feed=" + encodeURIComponent(b.dataset.feed);
-      fr.title = b.getAttribute("aria-label") + " (Mixcloud)";
-      if (tit) tit.textContent = b.getAttribute("aria-label");
-      if (dur) dur.textContent = "Mixcloud · " + b.dataset.durata;
+      b.classList.add("scelto"); avviaMix(b);
     });
   });
 })();
@@ -1690,8 +1707,13 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     else if (m.data.eventName === "pause" || m.data.eventName === "ended") ferma("mix");
   });
   if (mixFr) {
-    mixFr.addEventListener("load", agganciaMix);
-    carica("https://widget.mixcloud.com/media/js/widgetApi.js").then(agganciaMix, function () {});
+    /* la libreria di Mixcloud arriva solo dopo il primo tocco su un mix */
+    var mixApi = null;
+    mixFr.addEventListener("load", function () {
+      if (!mixFr.getAttribute("src")) return;
+      mixApi = mixApi || carica("https://widget.mixcloud.com/media/js/widgetApi.js");
+      mixApi.then(agganciaMix, function () { mixApi = null; });
+    });
     document.querySelectorAll(".player-scheda.mx").forEach(function (b) {
       b.addEventListener("click", function () { if (attivo === "sc") pausa("sc"); else ferma("mix"); });
     });

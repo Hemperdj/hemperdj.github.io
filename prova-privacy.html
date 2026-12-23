@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Privacy · Hemper</title>
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* Bricolage Grotesque (licenza OFL), sul sito e non da Google: nessun dato dei visitatori a Google Fonts */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(bricolage-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(bricolage-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ink:#111;--card:#f6ecd9;--accent:#bfe3d6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);background:#0f4f4a;font:400 16px/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("tessuto-foglie-web.webp") center/cover no-repeat}
+.topbar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--ink)}
+.barra{max-width:860px;height:64px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+.marchio{display:flex;align-items:center;gap:10px}
+.marchio img{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);object-fit:cover}
+.marchio img.scritta{border:0;border-radius:0;width:auto;height:46px;object-fit:contain}
+.lingue{display:flex}
+.lingue button{all:unset;cursor:pointer;display:grid;place-items:center;width:34px;height:44px}
+.lingue svg{display:block;width:24px;height:24px;border:2px solid var(--ink);border-radius:50%;opacity:.5}
+.lingue button:hover svg{opacity:1}
+.lingue button[aria-pressed="true"] svg{opacity:1;transform:scale(1.12);box-shadow:0 0 0 2px var(--accent)}
+.lingue button:focus-visible svg{outline:2px solid var(--ink);outline-offset:3px;opacity:1}
+main{max-width:860px;margin:0 auto;padding:32px 16px 48px}
+article{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:24px 22px}
+h1{margin:0;font-size:30px;line-height:1.15}
+h2{margin:26px 0 4px;font-size:18px;line-height:1.25}
+p{margin:0}.agg{margin-top:4px;font-size:13px;opacity:.7}
+ul{margin:0;padding-left:20px}li{margin:6px 0}
+a{color:inherit;text-underline-offset:2px;overflow-wrap:anywhere}
+.indietro{margin-top:28px;font-weight:700}
+@media (min-width:700px){main{padding-top:44px}article{padding:36px 40px}}
+</style>
+</head>
+<body>
+<nav class="topbar"><div class="barra">
+    <a class="marchio" href="prova.html"><img src="avatar-web.webp" alt="Hemper"><img class="scritta" src="el-scritta-viola-web.webp" alt="Hemper – Sonic Journey"></a>
+    <div class="lingue" role="group" aria-label="Language">
+      <button type="button" data-lingua="it" lang="it" aria-label="Italiano" title="Italiano"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M0 0h24v24H0z"/><path fill="#009246" d="M0 0h8v24H0z"/><path fill="#ce2b37" d="M16 0h8v24h-8z"/></svg></button>
+      <button type="button" data-lingua="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#012169" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0L0 24"/><path stroke="#c8102e" stroke-width="2" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="8" d="M12 0v24M0 12h24"/><path stroke="#c8102e" stroke-width="4.6" d="M12 0v24M0 12h24"/></svg></button>
+      <button type="button" data-lingua="es" lang="es" aria-label="Español" title="Español"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v24H0z"/><path fill="#f1bf00" d="M0 6h24v12H0z"/></svg></button>
+    </div>
+</div></nav>
+<main>
+<article lang="en" data-l="en">
+<h1>Privacy</h1>
+<p class="agg">Last updated: 23 December 2026</p>
+<h2>Who is responsible</h2>
+<p>Claudio Canaparo, known as Hemper, runs hemperdj.com. For anything about your data write to <a href="mailto:hemperdj@gmail.com">hemperdj@gmail.com</a>.</p>
+<h2>In short</h2>
+<p>This site has no advertising and sets no cookies of its own. Nothing here is used to profile you or sold to anyone.</p>
+<h2>When you open the site</h2>
+<ul><li><b>Hosting.</b> The site is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a>).</li>
+<li><b>Dates.</b> Upcoming and past shows are read from a Google spreadsheet, so Google receives your IP address and technical data about your browser (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>).</li>
+<li><b>Statistics.</b> GoatCounter counts visits and clicks without cookies. It keeps totals only: pages, buttons, browser, system, screen size, country, language, and the site you came from. To avoid counting you twice it holds your IP address and browser in memory for up to 8 hours, without saving them (<a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>).</li>
+<li><b>Language.</b> If you pick a language, your choice is saved on your device only.</li>
+</ul>
+<h2>When you press play</h2>
+<p>Mixcloud and SoundCloud players load only when you start a mix or an episode. From then on they receive your IP address and may use their own cookies: <a href="https://www.mixcloud.com/privacy/" target="_blank" rel="noopener">Mixcloud</a>, <a href="https://soundcloud.com/pages/privacy" target="_blank" rel="noopener">SoundCloud</a>. If you don’t want this, don’t start the players.</p>
+<h2>When you write to me</h2>
+<p>If you contact me by email, WhatsApp or Instagram, I use your details only to reply and to organise the event. For contracts and invoices they may be shared with Esibirsi Soc. Coop. I keep them as long as needed for the event and for the time required by tax law. WhatsApp and Instagram are run by Meta (<a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">WhatsApp</a>).</p>
+<h2>Legal basis</h2>
+<p>Legitimate interest for running the site and for the statistics; steps taken at your request before a contract, and the contract itself, for bookings; legal obligations for invoices; your choice for the players.</p>
+<h2>Outside the EU</h2>
+<p>GitHub, Google and Meta may process data in the United States, with the safeguards described in their own policies.</p>
+<h2>Your rights</h2>
+<p>You can ask to see, correct or delete your data, to limit its use, to receive a copy, or object to its use, by writing to <a href="mailto:hemperdj@gmail.com">hemperdj@gmail.com</a>. You can also complain to the Italian data protection authority (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+<p class="indietro"><a href="prova.html">← Back to the site</a></p>
+</article>
+<article lang="it" data-l="it" hidden>
+<h1>Privacy</h1>
+<p class="agg">Ultimo aggiornamento: 23 dicembre 2026</p>
+<h2>Chi è il titolare</h2>
+<p>Claudio Canaparo, in arte Hemper, gestisce hemperdj.com. Per qualsiasi cosa riguardi i tuoi dati scrivi a <a href="mailto:hemperdj@gmail.com">hemperdj@gmail.com</a>.</p>
+<h2>In breve</h2>
+<p>Questo sito non ha pubblicità e non usa cookie propri. Niente di quello che trovi qui serve a profilarti o viene venduto a qualcuno.</p>
+<h2>Quando apri il sito</h2>
+<ul><li><b>Hosting.</b> Il sito è ospitato su GitHub Pages. GitHub registra gli indirizzi IP dei visitatori per sicurezza (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a>).</li>
+<li><b>Date.</b> Le serate future e passate si leggono da un foglio Google, quindi Google riceve il tuo indirizzo IP e i dati tecnici del browser (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>).</li>
+<li><b>Statistiche.</b> GoatCounter conta visite e clic senza cookie. Conserva solo totali: pagine, pulsanti, browser, sistema, misura dello schermo, paese, lingua e sito di provenienza. Per non contarti due volte tiene in memoria indirizzo IP e browser per 8 ore al massimo, senza salvarli (<a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>).</li>
+<li><b>Lingua.</b> Se scegli una lingua, la scelta resta salvata solo sul tuo dispositivo.</li>
+</ul>
+<h2>Quando premi play</h2>
+<p>I player di Mixcloud e SoundCloud si caricano solo quando fai partire un mix o una puntata. Da quel momento ricevono il tuo indirizzo IP e possono usare i loro cookie: <a href="https://www.mixcloud.com/privacy/" target="_blank" rel="noopener">Mixcloud</a>, <a href="https://soundcloud.com/pages/privacy" target="_blank" rel="noopener">SoundCloud</a>. Se non vuoi, non avviare i player.</p>
+<h2>Quando mi scrivi</h2>
+<p>Se mi contatti via email, WhatsApp o Instagram uso i tuoi dati solo per risponderti e organizzare la serata. Per contratti e fatture posso passarli a Esibirsi Soc. Coop. Li conservo per il tempo che serve alla serata e per quello previsto dalle norme fiscali. WhatsApp e Instagram sono gestiti da Meta (<a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">WhatsApp</a>).</p>
+<h2>Base giuridica</h2>
+<p>Legittimo interesse per il funzionamento del sito e le statistiche; richieste prima di un contratto, e il contratto stesso, per il booking; obblighi di legge per le fatture; la tua scelta per i player.</p>
+<h2>Fuori dall’Unione Europea</h2>
+<p>GitHub, Google e Meta possono trattare dati negli Stati Uniti, con le garanzie descritte nelle loro informative.</p>
+<h2>I tuoi diritti</h2>
+<p>Puoi chiedere di vedere, correggere o cancellare i tuoi dati, di limitarne l’uso, di riceverne una copia o opporti al loro uso, scrivendo a <a href="mailto:hemperdj@gmail.com">hemperdj@gmail.com</a>. Puoi anche fare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+<p class="indietro"><a href="prova.html">← Torna al sito</a></p>
+</article>
+<article lang="es" data-l="es" hidden>
+<h1>Privacidad</h1>
+<p class="agg">Última actualización: 23 de diciembre de 2026</p>
+<h2>Quién es el responsable</h2>
+<p>Claudio Canaparo, conocido como Hemper, gestiona hemperdj.com. Para cualquier cuestión sobre tus datos escribe a <a href="mailto:hemperdj@gmail.com">hemperdj@gmail.com</a>.</p>
+<h2>En resumen</h2>
+<p>Este sitio no tiene publicidad ni usa cookies propias. Nada de lo que hay aquí sirve para crear perfiles ni se vende a nadie.</p>
+<h2>Cuando abres el sitio</h2>
+<ul><li><b>Alojamiento.</b> El sitio está alojado en GitHub Pages. GitHub registra las direcciones IP de los visitantes por seguridad (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a>).</li>
+<li><b>Fechas.</b> Las fechas próximas y pasadas se leen de una hoja de Google, por lo que Google recibe tu dirección IP y datos técnicos del navegador (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>).</li>
+<li><b>Estadísticas.</b> GoatCounter cuenta visitas y clics sin cookies. Solo guarda totales: páginas, botones, navegador, sistema, tamaño de pantalla, país, idioma y sitio de procedencia. Para no contarte dos veces mantiene en memoria la dirección IP y el navegador durante un máximo de 8 horas, sin guardarlos (<a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>).</li>
+<li><b>Idioma.</b> Si eliges un idioma, tu elección se guarda solo en tu dispositivo.</li>
+</ul>
+<h2>Cuando pulsas play</h2>
+<p>Los reproductores de Mixcloud y SoundCloud se cargan solo cuando inicias un mix o un episodio. Desde ese momento reciben tu dirección IP y pueden usar sus propias cookies: <a href="https://www.mixcloud.com/privacy/" target="_blank" rel="noopener">Mixcloud</a>, <a href="https://soundcloud.com/pages/privacy" target="_blank" rel="noopener">SoundCloud</a>. Si no quieres, no inicies los reproductores.</p>
+<h2>Cuando me escribes</h2>
+<p>Si me contactas por email, WhatsApp o Instagram, uso tus datos solo para responderte y organizar el evento. Para contratos y facturas puedo compartirlos con Esibirsi Soc. Coop. Los conservo el tiempo necesario para el evento y el que exigen las normas fiscales. WhatsApp e Instagram son de Meta (<a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">WhatsApp</a>).</p>
+<h2>Base jurídica</h2>
+<p>Interés legítimo para el funcionamiento del sitio y las estadísticas; gestiones previas a un contrato, y el propio contrato, para la contratación; obligaciones legales para las facturas; tu elección para los reproductores.</p>
+<h2>Fuera de la Unión Europea</h2>
+<p>GitHub, Google y Meta pueden tratar datos en Estados Unidos, con las garantías descritas en sus políticas.</p>
+<h2>Tus derechos</h2>
+<p>Puedes pedir ver, corregir o borrar tus datos, limitar su uso, recibir una copia u oponerte a su uso, escribiendo a <a href="mailto:hemperdj@gmail.com">hemperdj@gmail.com</a>. También puedes reclamar ante la autoridad italiana de protección de datos (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+<p class="indietro"><a href="prova.html">← Volver al sitio</a></p>
+</article>
+</main>
+<script>
+/* Stessa lingua scelta sul sito (localStorage "lingua"); ?lang=it / es / en apre in quella lingua */
+(function () {
+  function metti(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll("article").forEach(function (a) { a.hidden = a.dataset.l !== l; });
+    document.querySelectorAll(".lingue button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lingua === l)); });
+  }
+  document.querySelectorAll(".lingue button").forEach(function (b) {
+    b.addEventListener("click", function () { metti(b.dataset.lingua); try { localStorage.setItem("lingua", b.dataset.lingua); } catch (e) {} });
+  });
+  var l = (location.search.match(/[?&]lang=(it|en|es)\b/) || [])[1];
+  if (!l) try { l = localStorage.getItem("lingua"); } catch (e) {}
+  metti(/^(it|es)$/.test(l) ? l : "en");
+})();
+</script>
+</body>
+</html>
