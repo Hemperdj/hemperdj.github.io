@@ -59,7 +59,7 @@
     {
       "@type": "MusicEvent",
       "name": "Hemper – Gran Bei Dischi",
-      "startDate": "2027-01-14",
+      "startDate": "2027-01-14T19:00:00+01:00",
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "description": "Gran Bei Dischi: DJ set by Hemper.",
@@ -1034,7 +1034,8 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
         var t = oa.querySelector(".onair-txt"); t.textContent = ""; t.classList.remove("ticker");
         var nastro = el("span", "nastro"), giro = el("span", "giro"), voci = [];
         eventi.forEach(function (e) {
-          var pz = el("span", "scorre", e.data.getDate() + " " + MESI[e.data.getMonth()] + " · " + e.titolo);
+          var ini = ((e.ora || "").match(/^\d{1,2}[:.]\d{2}/) || [""])[0];   /* solo l'ora di inizio, se c'è */
+          var pz = el("span", "scorre", e.data.getDate() + " " + MESI[e.data.getMonth()] + (ini ? " · " + ini : "") + " · " + e.titolo);
           var dv = [e.locale, e.citta].filter(Boolean).join(", ");
           if (dv) pz.appendChild(el("small", "", dv));
           giro.appendChild(pz); voci.push(e.titolo + (dv ? ", " + dv : ""));
