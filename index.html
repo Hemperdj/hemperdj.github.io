@@ -570,8 +570,8 @@ body{padding-bottom:0}
 /* La barra in alto (z-index 30) resta sempre sopra velo e scheda, anche mentre la scheda torna al suo posto */
 /* ===== Schede che si aprono: About, Music, Gold Jam Mine, Booking, Past shows =====
    Tocco sul riquadro: lui stesso (non una copia) si stacca e va al centro, dietro il velo scuro.
-   Ritocco sullo stesso punto, tocco fuori, X, Esc o indietro: torna al suo posto. Il player non si ricarica mai. */
-.scheda-velo{position:fixed;inset:0;z-index:28;background:rgba(14,8,10,.64);opacity:0;transition:opacity .4s ease}
+   Ritocco sullo stesso punto, mouse che esce, tocco fuori, Esc o indietro: torna al suo posto. Il player non si ricarica mai. */
+.scheda-velo{position:fixed;inset:0;z-index:28;background:rgba(14,8,10,.64);opacity:0;transition:opacity var(--vel,.4s) ease}
 .scheda-velo.on{opacity:1}
 body.scheda-on{overflow:hidden}
 body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla barra la chiude (arriva al velo) */
@@ -579,10 +579,11 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 .scheda-aperta{position:fixed!important;z-index:29!important;margin:0!important;box-sizing:border-box;overflow:hidden!important;
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-width:none!important}
 .scheda-aperta.scheda-ferma{overflow-y:auto!important}
-.scheda-aperta.scheda-va{transition:top .42s cubic-bezier(.2,.8,.2,1),left .42s cubic-bezier(.2,.8,.2,1),width .42s cubic-bezier(.2,.8,.2,1),height .42s cubic-bezier(.2,.8,.2,1)}
-.scheda-x{position:absolute;top:10px;right:10px;z-index:5;width:36px;height:36px;display:grid;place-items:center;padding:0;cursor:pointer;
-  background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:50%;box-shadow:2px 2px 0 var(--ink);font:700 18px/1 inherit}
-.scheda-aperta .scheda-x{position:sticky;float:none;align-self:flex-end;flex:none;margin:10px 10px -46px auto}
+.scheda-aperta.scheda-va{transition:top var(--vel,.42s) cubic-bezier(.2,.8,.2,1),left var(--vel,.42s) cubic-bezier(.2,.8,.2,1),width var(--vel,.42s) cubic-bezier(.2,.8,.2,1),height var(--vel,.42s) cubic-bezier(.2,.8,.2,1)}
+/* ritorno al posto: la foto cambia altezza insieme alla scheda, senza scatti alla fine */
+.scheda-aperta.scheda-torna .booking-foto{aspect-ratio:auto!important}
+.scheda-aperta.scheda-torna>img,.scheda-aperta.scheda-torna .booking-foto img{object-fit:cover!important}
+.scheda-aperta.scheda-torna.scheda-va :is(.mix-cop,.gjm-cop,.booking-foto),.scheda-aperta.scheda-torna.scheda-va>img{transition:height var(--vel,.42s) cubic-bezier(.2,.8,.2,1)}
 [role=button].about-card,.mix-cop,.gjm-cop,.booking-foto,#passati-lista{cursor:pointer}
 /* About: il resto della bio solo a scheda aperta */
 .about-card:not(.scheda-aperta):not(.scheda-qui) .about-altro{display:none}
@@ -610,23 +611,22 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 .mix-card.scheda-aperta>*,.gjm.scheda-aperta>*{flex:none}
 .mix-card.scheda-aperta.scheda-ferma,.gjm.scheda-aperta.scheda-ferma{overflow:hidden!important}
 .mix-card.scheda-aperta .mix-altri,.gjm.scheda-aperta .sc-lista{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.scheda-aperta>.scheda-x{align-self:flex-end}
 /* Booking: foto grandi, Email e WhatsApp sotto, solo a scheda aperta */
 .booking-scheda.scheda-aperta{display:flex;flex-direction:column}
-.booking-scheda.scheda-aperta .booking-foto{flex:none!important;height:auto!important;aspect-ratio:3/4}
+.booking-scheda.scheda-aperta .booking-foto{flex:none!important;height:auto!important;aspect-ratio:var(--foto-r,3/4)}
 .booking-scheda.scheda-aperta .booking-foto{border-bottom:0}
-.booking-scheda.scheda-aperta .booking-foto img{object-position:center top!important}
 /* barra Email | WhatsApp appoggiata in basso sulla foto, non sotto */
 .booking-scheda.scheda-aperta .booking-tasti{display:flex!important;position:absolute;left:0;right:0;bottom:0;z-index:3;gap:12px;
   padding:56px 16px 18px;background:linear-gradient(to bottom,rgba(10,6,8,0),rgba(10,6,8,.72))}
+.booking-scheda.scheda-aperta .booking-tasti{animation:tastiSu .3s ease .15s both}
+@keyframes tastiSu{from{opacity:0}}
+.booking-scheda.scheda-aperta.scheda-torna .booking-tasti{animation:none;opacity:0;transition:opacity .2s ease}
 .booking-scheda.scheda-aperta .booking-tasti a{min-height:52px;border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
 .booking-scheda.scheda-aperta .booking-tasti a + a{border-left:2px solid var(--ink)}
 .booking-scheda.scheda-aperta .booking-tasti a:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 /* Past shows: tutta la lista nella scheda */
 #passati-lista.scheda-aperta li:nth-child(n+7){display:flex}
 #passati-lista.scheda-aperta{padding-top:6px}
-#passati-lista.scheda-aperta .scheda-x{margin:6px -6px -40px auto;top:6px}  /* resta ferma mentre la lista scorre */
-#passati-lista.scheda-aperta li:first-of-type .cosa,#passati-lista.scheda-aperta li:first-of-type>span:last-child{padding-right:40px}
 /* Telefono: niente schede al centro, ogni riquadro si apre sul posto dentro la pagina (classe scheda-qui) */
 .mix-card.scheda-qui .mix-altri{display:block;max-height:min(300px,45vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #passati-lista.scheda-qui li:nth-child(n+7){display:flex}
@@ -642,7 +642,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 <nav class="topbar" aria-label="Menu">
   <div class="barra">
     <a class="marchio" href="#top"><img src="avatar-web.webp" alt="Hemper"><img class="scritta" src="el-scritta-viola-web.webp" alt="Hemper – Sonic Journey"></a>
-    <!-- Computer (≥1144px): voci in fila nella barra, come El Palmas; Music, Projects, Past shows e Booking con tendina al passaggio -->
+    <!-- Computer (≥1144px): voci in fila nella barra, come El Palmas; Music, Projects e Past shows con tendina al passaggio. Le voci portano alle sezioni, mai fuori dal sito -->
     <!-- Lingua: italiano, inglese, spagnolo (vedi script "Lingue") -->
     <div class="lingue" role="group" aria-label="Language">
       <button type="button" data-lingua="it" lang="it" aria-label="Italiano" title="Italiano"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M0 0h24v24H0z"/><path fill="#009246" d="M0 0h8v24H0z"/><path fill="#ce2b37" d="M16 0h8v24h-8z"/></svg></button>
@@ -654,9 +654,8 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
       <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Music</button>
         <div class="nav-tendina"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div></div>
       <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Projects</button>
-        <div class="nav-tendina"><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">Gran Bei Dischi</a><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">Hemper Home</a></div></div>
-      <div class="nav-voce nav-booking"><button type="button" aria-expanded="false" aria-haspopup="true">Booking</button>
-        <div class="nav-tendina"><a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">Email</a><a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">WhatsApp</a></div></div>
+        <div class="nav-tendina"><a href="#gran-bei-dischi">Gran Bei Dischi</a><a href="#hemper-home">Hemper Home</a></div></div>
+      <a href="#booking">Booking</a>
       <div class="nav-voce nav-passati"><button type="button" aria-expanded="false" aria-haspopup="true">Past shows</button>
         <div class="nav-tendina"><ul class="nav-date" id="nav-date"></ul><a href="#passati" id="nav-passati-tot">Past shows</a></div></div>
     </div>
@@ -676,7 +675,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     <a href="#music">Music</a>
     <div class="sotto"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div>
     <a href="#projects">Projects</a>
-    <div class="sotto"><a href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener">Gran Bei Dischi</a><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">Hemper Home</a></div>
+    <div class="sotto"><a href="#gran-bei-dischi">Gran Bei Dischi</a><a href="#hemper-home">Hemper Home</a></div>
     <a href="#booking">Booking</a>
     <a href="#passati">Past shows</a>
     <img class="menu-fenicottero" src="el-fenicottero-web.webp" alt="">
@@ -815,7 +814,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
       <h2 class="pill">Projects</h2>
       <div class="sez-corpo">
     <!-- Gran Bei Dischi: riquadro come About, un tocco apre il resto del testo; il pulsante porta a Instagram -->
-    <div class="about-card gbd-card" role="button" tabindex="0" aria-expanded="false" aria-label="About Gran Bei Dischi: open">
+    <div class="about-card gbd-card" id="gran-bei-dischi" role="button" tabindex="0" aria-expanded="false" aria-label="About Gran Bei Dischi: open">
       <img src="gran-bei-dischi-hemper-blaffert-web.webp" width="1200" height="710" alt="Gran Bei Dischi: Hemper and Blaffert at the turntables" loading="lazy" decoding="async">
       <div class="about-testo">
       <p>Vinyl-only sessions by Hemper &amp; Blaffert, tracing the musical roots of the Global South, from the Jamaican basement to Colombian cumbia.</p>
@@ -827,7 +826,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
       <a class="gbd-ig" href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener" aria-label="Gran Bei Dischi – Hemper &amp; Blaffert, on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg>Instagram</a>
     </div>
     <ul class="links">
-    <li><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">
+    <li id="hemper-home"><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
       Hemper Home – Instagram channel</a></li>
     </ul>
@@ -973,7 +972,6 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     "Menu": ["Menu", "Menú"],
     "Sections": ["Sezioni", "Secciones"],
     "Language": ["Lingua", "Idioma"],
-    "Close": ["Chiudi", "Cerrar"],
     "Latest mix": ["Ultimo mix", "Último mix"],
     "All mixes": ["Tutti i mix", "Todos los mixes"],
     "Radio & mixes": ["Radio e mix", "Radio y mixes"],
@@ -1478,14 +1476,14 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 (function () {
   var SCHEDE = [
     { el: ".about-card", tocca: ".about-card", w: 520, nome: "about", foto: 0.8, testo: 230 },
-    { el: ".gbd-card", tocca: ".gbd-card", w: 520, nome: "gran-bei-dischi", foto: 1.69, testo: 300 },
+    { el: ".gbd-card", tocca: ".gbd-card", w: 520, nome: "gran-bei-dischi", foto: 1.69, testo: 300, pari: true },
     { el: ".mix-card", tocca: ".mix-cop", w: 480, nome: "music" },
-    { el: ".gjm", tocca: ".gjm-cop", w: 560, nome: "gold-jam-mine" },
-    { el: ".booking-scheda", tocca: ".booking-foto", w: 480, nome: "booking" },
-    { el: "#passati-lista", tocca: "#passati-lista", w: 540, nome: "past-shows", anche: "#passati .pill-btn" }
+    { el: ".gjm", tocca: ".gjm-cop", w: 560, nome: "gold-jam-mine", pari: true },
+    { el: ".booking-scheda", tocca: ".booking-foto", w: 480, nome: "booking", pari: true },
+    { el: "#passati-lista", tocca: "#passati-lista", w: 540, nome: "past-shows", pari: true, anche: "#passati .pill-btn" }
   ];
   var velo = document.createElement("div"); velo.className = "scheda-velo"; velo.hidden = true; document.body.appendChild(velo);
-  var aperta = null, posto = null, x = null, inCorso = false, DUR = 440;
+  var aperta = null, posto = null, inCorso = false, DUR = 440, SVELTA = 340;
   var rid = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function metti(el, r) { el.style.top = r.top + "px"; el.style.left = r.left + "px"; el.style.width = r.width + "px"; el.style.height = r.height + "px"; }
@@ -1504,6 +1502,13 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     /* pagina larga (computer): la scheda cresce sul posto, un po' più larga della sua colonna */
     var largo = innerWidth >= 980;
     if (largo) W = Math.min(innerWidth - 24, Math.max(r.width, Math.min(c.w + 40, r.width + 60)));
+    /* tutte le schede si allargano esattamente quanto About ("Mi presento") */
+    if (largo && c.pari) {
+      var ab = document.querySelector("#about .about-card").getBoundingClientRect().width;
+      W = Math.min(innerWidth - 24, r.width + Math.max(0, Math.min(ab + 60, 560, (spazio - 230) * 0.8) - ab));
+    }
+    /* Booking: la foto tiene le proporzioni che ha da chiusa, così non sembra uno zoom */
+    if (c.nome === "booking") { var rap = r.width / r.height; W = Math.min(W, spazio * rap); el.style.setProperty("--foto-r", rap); }
     /* About: foto intera e ferma, sotto almeno "testo" px per leggere: se serve la scheda si stringe */
     if (c.foto) W = Math.max(260, Math.min(W, (spazio - c.testo) * c.foto));
     el.style.setProperty("--w", W + "px");
@@ -1534,43 +1539,69 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     document.body.classList.add("scheda-on");
     if (!rid) el.classList.add("scheda-va");
     metti(el, fine);
-    x = document.createElement("button"); x.type = "button"; x.className = "scheda-x"; x.setAttribute("aria-label", window.tr("Close")); x.textContent = "✕";
-    x.addEventListener("click", function (e) { e.stopPropagation(); chiudi(); });
     setTimeout(function () {
-      el.classList.remove("scheda-va"); el.classList.add("scheda-ferma"); el.insertBefore(x, el.firstChild);
+      el.classList.remove("scheda-va"); el.classList.add("scheda-ferma");
       inCorso = false;
     }, rid ? 0 : DUR);
-    aperta = { c: c, el: el };
+    aperta = { c: c, el: el }; entrato = el.matches(":hover") ? el : null; clearTimeout(uscita); uscita = null;
     var t = document.querySelector(c.tocca); if (t) t.setAttribute("aria-expanded", "true");
     try { history.pushState({ scheda: c.nome }, ""); } catch (e) {}
     if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "scheda-" + c.nome, title: "scheda-" + c.nome, event: true });
   }
-  function chiudi(daIndietro) {
+  /* svelta: quando il mouse esce dalla scheda il ritorno è un po' più rapido che col clic */
+  function chiudi(daIndietro, svelta) {
     if (inCorso || !aperta) return;
     inCorso = true;
+    if (svelta) document.body.style.setProperty("--vel", ".32s");
     var el = aperta.el, c = aperta.c;
-    if (x) { x.remove(); x = null; }
-    /* chiusura: la scheda svanisce dov'è (non torna indietro passando sopra la barra),
-       poi il riquadro ricompare al suo posto nella pagina */
-    var SV = rid ? 0 : 300;
-    el.style.transition = "opacity " + SV + "ms ease"; el.style.opacity = "0";
+    /* chiusura: lo stesso movimento dell'apertura, al contrario. La scheda torna esattamente dov'era
+       (passando sotto la barra in alto, che le sta sempre davanti) e la foto riprende la sua misura. */
+    var foto = el.querySelector(".mix-cop, .gjm-cop, .booking-foto") || (el.tagName !== "UL" && el.querySelector("img"));
+    var ELENCHI = [].slice.call(el.querySelectorAll(".mix-altri, .sc-lista, .about-testo")).concat(el);
+    var scorsi = ELENCHI.map(function (e) { return e.scrollTop; });
+    var ora = el.getBoundingClientRect(), altaOra = foto ? foto.getBoundingClientRect().height : 0;
+    /* misura del riquadro chiuso: si prende e si rimette tutto com'era prima che lo schermo si ridisegni */
+    el.classList.remove("scheda-ferma", "scheda-va", "scheda-aperta"); posto.remove();   /* fuori dal DOM: le regole di spaziatura tornano quelle del riquadro chiuso */
+    ["top", "left", "width", "height"].forEach(function (k) { el.style.removeProperty(k); });
+    var casa = el.getBoundingClientRect(), altaCasa = foto ? foto.getBoundingClientRect().height : 0;
+    el.parentNode.insertBefore(posto, el); el.classList.add("scheda-aperta", "scheda-torna"); metti(el, ora);
+    if (foto) foto.style.setProperty("height", altaOra + "px", "important");
+    ELENCHI.forEach(function (e, n) { e.scrollTop = scorsi[n]; });
+    el.offsetHeight;
+    if (!rid) el.classList.add("scheda-va");
+    metti(el, casa);
+    if (foto) foto.style.setProperty("height", altaCasa + "px", "important");
+    ELENCHI.forEach(function (e) { if (e.scrollTop) e.scrollTo({ top: 0, behavior: rid ? "auto" : "smooth" }); });
     velo.classList.remove("on");
     setTimeout(function () {
-      el.classList.remove("scheda-ferma", "scheda-va", "scheda-aperta");
-      var mc = el.querySelector(".mix-cop"); if (mc) ["height", "width", "align-self", "transition"].forEach(function (k) { mc.style.removeProperty(k); });
-      ["top", "left", "width", "height", "--w"].forEach(function (k) { el.style.removeProperty(k); });
-      el.scrollTop = 0;
+      el.classList.remove("scheda-va", "scheda-aperta", "scheda-torna");
+      if (foto) foto.style.removeProperty("height");
+      ["top", "left", "width", "height", "--w", "--foto-r"].forEach(function (k) { el.style.removeProperty(k); });
+      ELENCHI.forEach(function (e) { e.scrollTop = 0; });
       posto.remove(); posto = null; velo.hidden = true;
       document.body.classList.remove("scheda-on");
       var t = document.querySelector(c.tocca); if (t) t.setAttribute("aria-expanded", "false");
-      el.offsetHeight; el.style.opacity = "1";
-      setTimeout(function () { el.style.removeProperty("transition"); el.style.removeProperty("opacity"); aperta = null; inCorso = false; }, SV);
-    }, SV);
+      document.body.style.removeProperty("--vel");
+      aperta = null; inCorso = false;
+    }, rid ? 0 : svelta ? SVELTA : DUR);
     if (!daIndietro && history.state && history.state.scheda) { ignora = true; history.back(); }
   }
   var ignora = false;
   addEventListener("popstate", function () { if (ignora) { ignora = false; return; } if (aperta) chiudi(true); });
   velo.addEventListener("click", function () { chiudi(); });
+  /* Computer: quando il mouse esce dalla scheda, lei torna al suo posto da sola. Vale solo se il mouse
+     ci è entrato (aprendola dal menu è ancora fuori) e con una breve attesa, per non chiuderla sfiorando il bordo. */
+  var entrato = null, uscita = null;
+  function esce() {
+    uscita = null; if (!aperta || entrato !== aperta.el || aperta.el.matches(":hover")) return;
+    if (inCorso) { uscita = setTimeout(esce, 120); return; }
+    entrato = null; chiudi(false, true);
+  }
+  document.addEventListener("pointermove", function (e) {   /* solo movimenti veri, non la scheda che si sposta sotto il mouse */
+    if (!aperta || e.pointerType !== "mouse") return;
+    if (aperta.el.contains(e.target)) { entrato = aperta.el; clearTimeout(uscita); uscita = null; }
+    else if (entrato === aperta.el && !uscita) uscita = setTimeout(esce, 280);
+  });
   addEventListener("keydown", function (e) { if (e.key === "Escape" && aperta) chiudi(); });
   addEventListener("resize", function () { if (aperta && !inCorso) { var a = aperta.c; chiudi(); } });
 
@@ -1578,7 +1609,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     [c.tocca, c.anche].filter(Boolean).forEach(function (sel) {
       var t = document.querySelector(sel); if (!t) return;
       function via(e) {
-        if (e.target.closest("a, .scheda-x, .player-scheda, .player")) return;
+        if (e.target.closest("a, .player-scheda, .player")) return;
         if (c.nome === "past-shows" && !document.getElementById("passati").classList.contains("si-apre")) return;
         e.preventDefault();
         if (innerWidth < 980) {                     /* telefono: si apre e si chiude sul posto */
@@ -1598,7 +1629,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 
   /* Menu: le voci che portano a una sezione la aprono anche, come se fosse stata toccata.
      Prima la pagina scorre fin lì, poi la sezione si apre (sul computer la scheda, sul telefono sul posto). */
-  var VOCI = { "#about": "about", "#music": "music", "#latest-mix": "music", "#radio": "gold-jam-mine", "#booking": "booking", "#passati": "past-shows" };
+  var VOCI = { "#about": "about", "#music": "music", "#latest-mix": "music", "#radio": "gold-jam-mine", "#booking": "booking", "#gran-bei-dischi": "gran-bei-dischi", "#passati": "past-shows" };
   function apriDaMenu(nome) {
     var c = SCHEDE.filter(function (x) { return x.nome === nome; })[0]; if (!c) return;
     var el = document.querySelector(c.el); if (!el) return;
@@ -1697,10 +1728,29 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 
   /* Mixcloud: a ogni mix scelto l'iframe si ricarica, quindi ci si riaggancia. Gli eventi si leggono dai
      messaggi del player: la libreria rifà il suo elenco a ogni risposta e perderebbe chi era in ascolto. */
-  function agganciaMix() { if (window.Mixcloud) mix = window.Mixcloud.PlayerWidget(mixFr); }
+  /* La libreria può arrivare prima che il player sia pronto: la richiesta si ripete finché non risponde,
+     altrimenti la musica suona senza la barra "Now playing". */
+  var chiedi = null;
+  function agganciaMix() {
+    if (!window.Mixcloud) return;
+    clearInterval(chiedi);
+    mix = window.Mixcloud.PlayerWidget(mixFr);
+    var n = 0;
+    chiedi = setInterval(function () {
+      if (++n > 80 || !mixFr.contentWindow) { clearInterval(chiedi); return; }
+      mixFr.contentWindow.postMessage(JSON.stringify({ type: "getApi" }), "https://player-widget.mixcloud.com");
+    }, 250);
+  }
   if (mixFr) addEventListener("message", function (e) {
     if (e.source !== mixFr.contentWindow || e.origin !== "https://player-widget.mixcloud.com") return;
     var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+    if (m && m.type === "api") {
+      clearInterval(chiedi);
+      /* se era già partito prima dell'aggancio */
+      var w = mix;
+      if (w && w.getIsPaused) w.getIsPaused().then(function (p) { if (mix === w && p === false && attivo !== "mix") parte("mix"); });
+      return;
+    }
     if (!m || m.type !== "event" || !m.data) return;
     if (m.data.eventName === "play") parte("mix");
     else if (m.data.eventName === "pause" || m.data.eventName === "ended") ferma("mix");
