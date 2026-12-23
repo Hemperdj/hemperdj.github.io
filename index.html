@@ -476,11 +476,23 @@
 }
 /* Menu da computer (≥1144px): voci in fila nella barra; sotto resta il pulsante Menu col velo */
 .nav-pc{display:none}
+/* bandierine della lingua: tonde, quella attiva piena, le altre più leggere */
+.lingue{display:flex;align-items:center;margin-left:auto;margin-right:8px}
+.lingue button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:30px;height:44px;-webkit-tap-highlight-color:transparent}
+.lingue svg{display:block;width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;opacity:.5;transition:opacity .12s,transform .12s,box-shadow .12s}
+.lingue button:hover svg{opacity:1}
+.lingue button[aria-pressed="true"] svg{opacity:1;transform:scale(1.12);box-shadow:0 0 0 2px var(--accent)}
+.lingue button:focus-visible svg{outline:2px solid var(--ink);outline-offset:3px;opacity:1}
+@media (max-width:400px){.lingue{margin-right:5px}.lingue button{width:27px}.barra .marchio img.scritta{height:40px}.barra .menu-btn{padding:7px 11px;gap:7px}}
+@media (max-width:359px){.barra .marchio img.scritta{display:none}}
 @media (min-width:1144px){
   .menu-btn{display:none}
   .menu-velo{display:none !important}
   body.menu-aperto{overflow:visible}
-  .nav-pc{display:flex;align-items:center;gap:12px}
+  .nav-pc{display:flex;align-items:center;gap:12px;margin-left:auto}
+  .lingue{margin:0 0 0 14px}
+  .lingue button{width:34px}
+  .lingue svg{width:24px;height:24px}
 }
 .nav-pc > a,.nav-voce > button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;padding:7px 16px;
   font-family:inherit;font-weight:700;font-size:15px;line-height:1.2;color:var(--ink);text-decoration:none;background:var(--card);
@@ -629,6 +641,12 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
         <div class="nav-tendina"><a href="mailto:hemperdj@gmail.com?subject=Booking%20Hemper">Email</a><a href="https://api.whatsapp.com/send?phone=393715603828&amp;text=Hi%20Hemper%2C%20booking%20request%3A%20" target="_blank" rel="noopener">WhatsApp</a></div></div>
       <div class="nav-voce nav-passati"><button type="button" aria-expanded="false" aria-haspopup="true">Past shows</button>
         <div class="nav-tendina"><ul class="nav-date" id="nav-date"></ul><a href="#passati" id="nav-passati-tot">Past shows</a></div></div>
+    </div>
+    <!-- Lingua: italiano, inglese, spagnolo (vedi script "Lingue") -->
+    <div class="lingue" role="group" aria-label="Language">
+      <button type="button" data-lingua="it" lang="it" aria-label="Italiano" title="Italiano"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M0 0h24v24H0z"/><path fill="#009246" d="M0 0h8v24H0z"/><path fill="#ce2b37" d="M16 0h8v24h-8z"/></svg></button>
+      <button type="button" data-lingua="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#012169" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0L0 24"/><path stroke="#c8102e" stroke-width="2" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="8" d="M12 0v24M0 12h24"/><path stroke="#c8102e" stroke-width="4.6" d="M12 0v24M0 12h24"/></svg></button>
+      <button type="button" data-lingua="es" lang="es" aria-label="Español" title="Español"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v24H0z"/><path fill="#f1bf00" d="M0 6h24v12H0z"/></svg></button>
     </div>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-velo">
       <span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span> Menu
@@ -927,13 +945,146 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 
 </script>
 <script>
+/* Lingue: inglese (testo della pagina), italiano e spagnolo. I testi cambiano sul posto, senza ricaricare:
+   la musica non si ferma. Per cambiare una traduzione: "testo inglese": ["italiano", "spagnolo"].
+   Se cambi un testo inglese nella pagina, cambialo anche qui, altrimenti resta in inglese.
+   hemperdj.com/?lang=it (o es) apre direttamente in quella lingua; la scelta resta salvata sul dispositivo. */
+(function () {
+  var T = {
+    "About": ["Mi presento", "Me presento"],
+    "Music": ["Musica", "Música"],
+    "Projects": ["Progetti", "Proyectos"],
+    "Past shows": ["Date passate", "Fechas pasadas"],
+    "Next show": ["Prossime date", "Próximas fechas"],
+    "Now playing": ["In ascolto", "Sonando"],
+    "Menu": ["Menu", "Menú"],
+    "Sections": ["Sezioni", "Secciones"],
+    "Language": ["Lingua", "Idioma"],
+    "Close": ["Chiudi", "Cerrar"],
+    "Latest mix": ["Ultimo mix", "Último mix"],
+    "All mixes": ["Tutti i mix", "Todos los mixes"],
+    "Radio & mixes": ["Radio e mix", "Radio y mixes"],
+    "Listen & dig": ["Ascolta e scopri", "Escucha y descubre"],
+    "Mixes on Mixcloud": ["I mix su Mixcloud", "Mixes en Mixcloud"],
+    "Spotify playlist": ["Playlist Spotify", "Playlist de Spotify"],
+    "Hemper Home – Instagram channel": ["Hemper Home – canale Instagram", "Hemper Home – canal de Instagram"],
+    "w/Hemper": ["con Hemper", "con Hemper"],
+    "Every 3rd Thu — 06PM CET": ["Ogni 3° giovedì — ore 18", "Cada 3.er jueves — 18 h CET"],
+    "Live on": ["Live su", "En vivo en"],
+    "Sonic Journey · Turin": ["Sonic Journey · Torino", "Sonic Journey · Turín"],
+    "© 2026 Hemper · All rights reserved · Turin": ["© 2026 Hemper · Tutti i diritti riservati · Torino", "© 2026 Hemper · Todos los derechos reservados · Turín"],
+    "Hemper – DJ and record digger in Turin": ["Hemper – DJ e digger di dischi a Torino", "Hemper – DJ y buscador de discos en Turín"],
+    /* About */
+    "Turin-based DJ and record digger, from American Black music to the rhythms of Central and South America.": [
+      "DJ e digger di base a Torino, dalla musica black americana ai ritmi del Centro e Sud America.",
+      "DJ y buscador de discos afincado en Turín, de la música negra estadounidense a los ritmos de Centroamérica y Sudamérica."],
+    "He keeps digging for rare compilations from West Africa. He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda Larga and resident DJ and A&R at the Comala community hub. Today he hosts Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.": [
+      "Continuo a cercare compilation rare dell’Africa occidentale. Ho collaborato alla produzione di sette edizioni del festival Balla Coi Cinghiali, sono stato speaker a Radio Banda Larga e resident DJ e A&R del community hub Comala. Oggi conduco Gold Jam Mine su RBL Radio e porto avanti Gran Bei Dischi, serate solo in vinile con Blaffert.",
+      "Sigo buscando recopilaciones raras de África occidental. Colaboré en la producción de siete ediciones del festival Balla Coi Cinghiali, fui locutor en Radio Banda Larga y DJ residente y A&R del centro comunitario Comala. Hoy presento Gold Jam Mine en RBL Radio y llevo adelante Gran Bei Dischi, sesiones solo en vinilo con Blaffert."],
+    "Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.": [
+      "Ho suonato al Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po e in molti altri locali.",
+      "Ha pinchado en Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po y muchos más."],
+    /* Gran Bei Dischi */
+    "Vinyl-only sessions by Hemper & Blaffert, tracing the musical roots of the Global South, from the Jamaican basement to Colombian cumbia.": [
+      "Le selezioni solo in vinile di Hemper & Blaffert attraversano le radici sonore del sud globale, dal basement giamaicano alla cumbia colombiana.",
+      "Las sesiones solo en vinilo de Hemper & Blaffert recorren las raíces sonoras del Sur Global, del basement jamaicano a la cumbia colombiana."],
+    "Over the years the two have also explored the electronic sounds that grew from those roots: house, afro, disco, downtempo and digital folklore.": [
+      "Nel tempo hanno esplorato anche le sonorità elettroniche nate da quelle radici: house, afro, disco, downtempo e folklore digitale.",
+      "Con los años han explorado también los sonidos electrónicos nacidos de esas raíces: house, afro, disco, downtempo y folclore digital."],
+    "A collector of over a thousand house, afro, disco, funk and dancehall records, Blaffert has been organising gigs since 2015, starting in underground venues around Cuneo, and playing in Turin since 2018.": [
+      "Con una collezione di oltre mille dischi house, afro, disco, funk e dancehall, Blaffert organizza serate dal 2015, a partire dai locali underground del Cuneese, e suona a Torino dal 2018.",
+      "Con una colección de más de mil discos de house, afro, disco, funk y dancehall, Blaffert organiza fiestas desde 2015, empezando por locales underground de la zona de Cuneo, y pincha en Turín desde 2018."],
+    /* per chi usa un lettore di schermo */
+    "About Hemper: open": ["Mi presento: apri", "Me presento: abrir"],
+    "About Gran Bei Dischi: open": ["Gran Bei Dischi: apri", "Gran Bei Dischi: abrir"],
+    "Gran Bei Dischi – Hemper & Blaffert, on Instagram": ["Gran Bei Dischi – Hemper & Blaffert, su Instagram", "Gran Bei Dischi – Hemper & Blaffert, en Instagram"],
+    "Booking: open": ["Booking: apri", "Booking: abrir"],
+    "Gold Jam Mine: all 2026 episodes": ["Gold Jam Mine: tutte le puntate del 2026", "Gold Jam Mine: todos los episodios de 2026"],
+    "Hemper holding a record": ["Hemper con un disco in mano", "Hemper con un disco en la mano"],
+    "Gran Bei Dischi: Hemper and Blaffert at the turntables": ["Gran Bei Dischi: Hemper e Blaffert ai piatti", "Gran Bei Dischi: Hemper y Blaffert a los platos"],
+    "Hemper live": ["Hemper dal vivo", "Hemper en vivo"],
+    "Hemper playing records at Coltura, Turin": ["Hemper mette dischi da Coltura, Torino", "Hemper pinchando en Coltura, Turín"],
+    "Hemper live at Papa Doble": ["Hemper dal vivo al Papa Doble", "Hemper en vivo en Papa Doble"],
+    "Hemper live at La Popular": ["Hemper dal vivo a La Popular", "Hemper en vivo en La Popular"],
+    "Hemper DJ set at TTrane": ["DJ set di Hemper al TTrane", "DJ set de Hemper en TTrane"],
+    /* città del foglio eventi */
+    "Turin": ["Torino", "Turín"],
+    "Florence": ["Firenze", "Florencia"]
+  };
+  var MESI = {
+    en: ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],
+    it: ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],
+    es: ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]
+  };
+  var SALUTO = { en: "Hi Hemper, booking request: ", it: "Ciao Hemper, richiesta booking: ", es: "Hola Hemper, solicitud de booking: " };
+  var lingua = "en", testi = [], attributi = [], saluti = [];
+
+  function tr(en) { var v = T[en]; return lingua === "en" || !v ? en : v[lingua === "it" ? 0 : 1]; }
+  function mese(i) { return MESI[lingua][i]; }
+  /* "Gold Jam Mine · 30 Oct 2026": cambia solo il mese */
+  function data(t) {
+    return t.replace(/(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})/, function (x, g, m, a) {
+      return g + " " + (lingua === "en" ? m : mese(MESI.en.indexOf(m.toLowerCase()))) + " " + a;
+    });
+  }
+  window.tr = tr; window.meseCorto = mese; window.dataTradotta = data;
+  /* testo inglese di un elemento: così le statistiche hanno sempre lo stesso nome */
+  window.testoInglese = function (e) {
+    var v = e.textContent;
+    testi.forEach(function (x) { if (e.contains(x.n)) v = v.replace(x.n.nodeValue, x.v); });
+    return v;
+  };
+
+  /* raccolta, una volta sola (le scritte create dopo usano tr) */
+  var FUORI = "script, style, svg, #onair, #ora-suona .onair-txt, #passati-lista, #nav-date, #nav-passati-tot, #eventi, .lingue button";
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) {
+    var k = n.nodeValue.replace(/\s+/g, " ").trim();
+    if (!k || n.parentNode.closest(FUORI)) continue;
+    if (T[k] || (/\d [A-Z][a-z]{2} \d{4}/.test(k) && data(k))) testi.push({ n: n, v: n.nodeValue, k: k });
+  }
+  ["aria-label", "alt"].forEach(function (a) {
+    document.querySelectorAll("[" + a + "]").forEach(function (e) {
+      var v = e.getAttribute(a); if (T[v]) attributi.push({ e: e, a: a, v: v });
+    });
+  });
+  document.querySelectorAll('a[href*="booking%20request"]').forEach(function (a) { saluti.push(a); });
+
+  function metti(l, salva) {
+    if (!MESI[l]) return;
+    lingua = l;
+    document.documentElement.lang = l;
+    testi.forEach(function (x) {
+      if (l === "en") { x.n.nodeValue = x.v; return; }
+      var t = T[x.k] ? tr(x.k) : data(x.k);
+      x.n.nodeValue = (/^\s/.test(x.v) ? " " : "") + t + (/\s$/.test(x.v) ? " " : "");
+    });
+    attributi.forEach(function (x) { x.e.setAttribute(x.a, tr(x.v)); });
+    saluti.forEach(function (a) { a.href = a.href.replace(/text=.*$/, "text=" + encodeURIComponent(SALUTO[l])); });
+    document.querySelectorAll(".lingue button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lingua === l)); });
+    if (window.ridisegnaEventi) window.ridisegnaEventi();
+    if (salva) try { localStorage.setItem("lingua", l); } catch (e) {}
+  }
+  document.querySelectorAll(".lingue button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.dataset.lingua === lingua) return;
+      metti(b.dataset.lingua, true);
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "lingua-" + lingua, title: "lingua-" + lingua, event: true });
+    });
+  });
+  var scelta = (location.search.match(/[?&]lang=(it|en|es)\b/) || [])[1], daLink = !!scelta;
+  if (!scelta) try { scelta = localStorage.getItem("lingua"); } catch (e) {}
+  metti(MESI[scelta] ? scelta : "en", daLink);
+})();
+</script>
+<script>
 /* Eventi dal foglio Google "Eventi Hemper (sito hemperdj.com)".
    Colonne: Data | Ora | Titolo | Locale | Città | Link | Locandina
    Le date passate vengono nascoste da sole. */
 (function () {
   var FOGLIO = "1MD74It4lwriAn2XJKZXPI-HAAPbMbr-1IZ1EvbG1GQE";
   var URL_DATI = "https://docs.google.com/spreadsheets/d/" + FOGLIO + "/gviz/tq?tqx=out:json&headers=1";
-  var MESI = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+  var tr = window.tr, mese = window.meseCorto;   /* lingua: vedi script "Lingue" */
 
   function leggiData(cella) {
     if (!cella || cella.v == null) return null;
@@ -971,10 +1122,10 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     passati.forEach(function (e) {
       var li = el("li");
       var d = e.data;
-      li.appendChild(el("span", "quando", d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear()));
+      li.appendChild(el("span", "quando", d.getDate() + " " + mese(d.getMonth()) + " " + d.getFullYear()));
       var cosa = el("span", "cosa");
       cosa.appendChild(el("span", "t", e.titolo));
-      var dove = [e.locale, e.citta].filter(Boolean).join(" · ");
+      var dove = [e.locale, tr(e.citta)].filter(Boolean).join(" · ");
       if (dove) cosa.appendChild(el("small", "", dove));
       li.appendChild(cosa);
       /* solo testo: nessuna riga cliccabile (le parole non si cliccano, solo le immagini) */
@@ -984,11 +1135,11 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     if (nd) {
       nd.textContent = "";
       var tot = document.getElementById("nav-passati-tot");
-      if (tot) tot.textContent = "Past shows " + (passati.length ? passati[0].data.getFullYear() : new Date().getFullYear());
+      if (tot) tot.textContent = tr("Past shows") + " " + (passati.length ? passati[0].data.getFullYear() : new Date().getFullYear());
       passati.slice(0, 4).forEach(function (e) {
         var li = el("li"), d = e.data;
-        li.appendChild(el("span", "quando", d.getDate() + " " + MESI[d.getMonth()] + " " + d.getFullYear()));
-        var c = el("span", "", e.titolo), dv = [e.locale, e.citta].filter(Boolean).join(" · ");
+        li.appendChild(el("span", "quando", d.getDate() + " " + mese(d.getMonth()) + " " + d.getFullYear()));
+        var c = el("span", "", e.titolo), dv = [e.locale, tr(e.citta)].filter(Boolean).join(" · ");
         if (dv) c.appendChild(el("small", "", dv));
         li.appendChild(c); nd.appendChild(li);
       });
@@ -999,7 +1150,10 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     document.getElementById("passati").classList.toggle("si-apre", piu);
   }
 
+  var ultimi = null;
+  window.ridisegnaEventi = function () { if (ultimi) mostra(ultimi); };
   function mostra(eventi) {
+    ultimi = eventi;
     var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
     mostraPassati(eventi, oggi);
     eventi = eventi.filter(function (e) { return e.data && e.data >= oggi && e.titolo; })
@@ -1011,13 +1165,13 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
       var box = el("div", "evento");
       var g = el("div", "giorno");
       g.appendChild(el("span", "num", String(e.data.getDate())));
-      g.appendChild(el("span", "mese", MESI[e.data.getMonth()]));
+      g.appendChild(el("span", "mese", mese(e.data.getMonth())));
       var info = el("div", "info");
       /* niente più "aggiungi al calendario" (scelta dell'utente, 20-12-2026) */
       var cal = el("span", "cal");
       info.appendChild(el("span", "titolo", e.titolo));
       var inizio = (e.ora || "").split(/\s*[–—-]\s*/)[0];
-      var dove = [e.locale, e.citta, inizio].filter(Boolean).join(" · ");
+      var dove = [e.locale, tr(e.citta), inizio].filter(Boolean).join(" · ");
       if (dove) info.appendChild(el("span", "dove", dove));
       box.appendChild(g); box.appendChild(info); box.appendChild(cal);
       var ico = el("span", "cal-ico"); ico.setAttribute("aria-hidden", "true");
@@ -1045,19 +1199,20 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     if (oa) {
       var vecchia = oa; oa = vecchia.cloneNode(true); vecchia.replaceWith(oa);
       if (eventi.length) {
+        oa.querySelector(".onair-lab").lastChild.nodeValue = tr("Next show");
         var t = oa.querySelector(".onair-txt"); t.textContent = ""; t.classList.remove("ticker");
         var nastro = el("span", "nastro"), giro = el("span", "giro"), voci = [];
         eventi.forEach(function (e) {
           var ini = ((e.ora || "").match(/^\d{1,2}[:.]\d{2}/) || [""])[0];   /* solo l'ora di inizio, se c'è */
-          var pz = el("span", "scorre", e.data.getDate() + " " + MESI[e.data.getMonth()] + (ini ? " · " + ini : "") + " · " + e.titolo);
-          var dv = [e.locale, e.citta].filter(Boolean).join(", ");
+          var pz = el("span", "scorre", e.data.getDate() + " " + mese(e.data.getMonth()) + (ini ? " · " + ini : "") + " · " + e.titolo);
+          var dv = [e.locale, tr(e.citta)].filter(Boolean).join(", ");
           if (dv) pz.appendChild(el("small", "", dv));
           giro.appendChild(pz); voci.push(e.titolo + (dv ? ", " + dv : ""));
         });
         var pezzo = giro;
         nastro.appendChild(pezzo); t.appendChild(nastro);
         oa.removeAttribute("href");
-        oa.setAttribute("aria-label", "Next shows: " + voci.join("; "));
+        oa.setAttribute("aria-label", tr("Next show") + ": " + voci.join("; "));
         oa.hidden = false;
         /* scorre sempre come un ticker radio, ripetuto quanto serve a coprire tutta la barra */
         var w = pezzo.offsetWidth || 1, k = Math.max(1, Math.ceil(t.clientWidth / w));
@@ -1197,7 +1352,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     var r = t.closest(".con-locandina");
     if (r) return "locandina-" + ((r.querySelector(".t") || {}).textContent || "");
     var a = t.closest("a, button"); if (!a) return null;
-    if (a.closest(".booking")) return "booking-" + a.textContent.trim().toLowerCase();
+    if (a.closest(".booking")) return "booking-" + window.testoInglese(a).trim().toLowerCase();
     if (a.closest(".socials, .piede-icone")) return "contatto-" + (a.getAttribute("aria-label") || "").toLowerCase();
     if (a.classList.contains("cal")) return "calendario-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("poster")) return "locandina-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
@@ -1205,7 +1360,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     if (a.classList.contains("sc")) return "soundcloud-play-" + a.getAttribute("aria-label");
     if (a.classList.contains("player-scheda")) return "mix-" + a.getAttribute("aria-label");
     if (a.classList.contains("gbd-ig")) return "link-Gran Bei Dischi – Hemper & Blaffert";
-    if (a.closest(".links")) return "link-" + a.textContent.trim();
+    if (a.closest(".links")) return "link-" + window.testoInglese(a).trim();
     return null;
   }
   /* episodi SoundCloud: la scheda diventa il player compatto */
@@ -1363,7 +1518,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     document.body.classList.add("scheda-on");
     if (!rid) el.classList.add("scheda-va");
     metti(el, fine);
-    x = document.createElement("button"); x.type = "button"; x.className = "scheda-x"; x.setAttribute("aria-label", "Close"); x.textContent = "✕";
+    x = document.createElement("button"); x.type = "button"; x.className = "scheda-x"; x.setAttribute("aria-label", window.tr("Close")); x.textContent = "✕";
     x.addEventListener("click", function (e) { e.stopPropagation(); chiudi(); });
     setTimeout(function () {
       el.classList.remove("scheda-va"); el.classList.add("scheda-ferma"); el.insertBefore(x, el.firstChild);
@@ -1484,7 +1639,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
   }
   function titolo(chi) {
     if (chi === "mix") { var b = document.querySelector(".player-scheda.mx.scelto"); return [b ? b.getAttribute("aria-label") : "Hemper", "Mixcloud"]; }
-    return [scFr ? scFr.title.replace(/ \(SoundCloud\)$/, "") : "Gold Jam Mine", "RBL Radio"];
+    return [scFr ? window.dataTradotta(scFr.title.replace(/ \(SoundCloud\)$/, "")) : "Gold Jam Mine", "RBL Radio"];
   }
   function mostra(chi) {
     var t = titolo(chi), nastro = document.createElement("span"), pz = document.createElement("span"), sm = document.createElement("small");
