@@ -571,7 +571,7 @@ body{padding-bottom:0}
 /* La barra in alto (z-index 30) resta sempre sopra velo e scheda, anche mentre la scheda torna al suo posto */
 /* ===== Schede che si aprono: About, Music, Gold Jam Mine, Booking, Past shows =====
    Tocco sul riquadro: lui stesso (non una copia) si stacca e va al centro, dietro il velo scuro.
-   Ritocco sullo stesso punto, tocco fuori, Esc o indietro: torna al suo posto. Il player non si ricarica mai. */
+   Ritocco sullo stesso punto, mouse che esce, tocco fuori, Esc o indietro: torna al suo posto. Il player non si ricarica mai. */
 .scheda-velo{position:fixed;inset:0;z-index:28;background:rgba(14,8,10,.64);opacity:0;transition:opacity .4s ease}
 .scheda-velo.on{opacity:1}
 body.scheda-on{overflow:hidden}
@@ -1544,7 +1544,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
       el.classList.remove("scheda-va"); el.classList.add("scheda-ferma");
       inCorso = false;
     }, rid ? 0 : DUR);
-    aperta = { c: c, el: el };
+    aperta = { c: c, el: el }; entrato = el.matches(":hover") ? el : null; clearTimeout(uscita); uscita = null;
     var t = document.querySelector(c.tocca); if (t) t.setAttribute("aria-expanded", "true");
     try { history.pushState({ scheda: c.nome }, ""); } catch (e) {}
     if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "scheda-" + c.nome, title: "scheda-" + c.nome, event: true });
@@ -1587,6 +1587,19 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
   var ignora = false;
   addEventListener("popstate", function () { if (ignora) { ignora = false; return; } if (aperta) chiudi(true); });
   velo.addEventListener("click", function () { chiudi(); });
+  /* Computer: quando il mouse esce dalla scheda, lei torna al suo posto da sola. Vale solo se il mouse
+     ci è entrato (aprendola dal menu è ancora fuori) e con una breve attesa, per non chiuderla sfiorando il bordo. */
+  var entrato = null, uscita = null;
+  function esce() {
+    uscita = null; if (!aperta || entrato !== aperta.el || aperta.el.matches(":hover")) return;
+    if (inCorso) { uscita = setTimeout(esce, 120); return; }
+    entrato = null; chiudi();
+  }
+  document.addEventListener("pointermove", function (e) {   /* solo movimenti veri, non la scheda che si sposta sotto il mouse */
+    if (!aperta || e.pointerType !== "mouse") return;
+    if (aperta.el.contains(e.target)) { entrato = aperta.el; clearTimeout(uscita); uscita = null; }
+    else if (entrato === aperta.el && !uscita) uscita = setTimeout(esce, 280);
+  });
   addEventListener("keydown", function (e) { if (e.key === "Escape" && aperta) chiudi(); });
   addEventListener("resize", function () { if (aperta && !inCorso) { var a = aperta.c; chiudi(); } });
 
