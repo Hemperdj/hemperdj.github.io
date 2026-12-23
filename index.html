@@ -384,10 +384,12 @@
 .booking-tasti svg{flex:0 0 22px;width:22px;height:22px}
 .gjm{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:0 0 18px}
 .gjm-cop{position:relative;margin:0;cursor:pointer}
-.gbd-cop{display:block;border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:0 0 18px;transition:transform .12s,box-shadow .12s}
-.gbd-cop img{display:block;width:100%;height:auto}
-.gbd-cop:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
-.gbd-cop:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.gbd-card{margin:0 0 18px;flex:none!important}
+.gbd-card img{flex:none!important;height:auto!important;min-height:0!important}
+.gbd-ig{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-top:2px solid var(--ink);
+  font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;transition:background .12s}
+.gbd-ig:hover,.gbd-ig:active{background:var(--accent)}
+.gbd-ig svg{width:20px;height:20px}
 .gjm-cop img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 /* copertina in stile grafiche RBL: scritte bianche maiuscole, riga sottile, "Live on RBL.media" */
 .gjm-cop figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;text-align:left;color:#fff;
@@ -783,8 +785,18 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     <section class="sez" id="projects">
       <h2 class="pill">Projects</h2>
       <div class="sez-corpo">
-    <!-- Gran Bei Dischi: tutta l'immagine porta al profilo Instagram -->
-    <a class="gbd-cop" href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener" aria-label="Gran Bei Dischi – Hemper &amp; Blaffert, on Instagram"><img src="gran-bei-dischi-web.webp" width="960" height="568" alt="Gran Bei Dischi: Hemper and Blaffert at the turntables" loading="lazy" decoding="async"></a>
+    <!-- Gran Bei Dischi: riquadro come About, un tocco apre il resto del testo; il pulsante porta a Instagram -->
+    <div class="about-card gbd-card" role="button" tabindex="0" aria-expanded="false" aria-label="About Gran Bei Dischi: open">
+      <img src="gran-bei-dischi-hemper-blaffert-web.webp" width="1200" height="710" alt="Gran Bei Dischi: Hemper and Blaffert at the turntables" loading="lazy" decoding="async">
+      <div class="about-testo">
+      <p>Vinyl-only sessions by Hemper &amp; Blaffert, tracing the musical roots of the Global South, from the Jamaican basement to Colombian cumbia.</p>
+      <div class="about-altro">
+      <p>Over the years the two have also explored the electronic sounds that grew from those roots: house, afro, disco, downtempo and digital folklore.</p>
+      <p>A collector of over a thousand house, afro, disco, funk and dancehall records, Blaffert has been organising gigs since 2015, starting in underground venues around Cuneo, and playing in Turin since 2018.</p>
+      </div>
+      </div>
+      <a class="gbd-ig" href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener" aria-label="Gran Bei Dischi – Hemper &amp; Blaffert, on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg>Instagram</a>
+    </div>
     <ul class="links">
     <li><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
@@ -1192,7 +1204,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     if (a.classList.contains("vai")) return "info-" + ((a.closest(".evento").querySelector(".titolo") || {}).textContent || "");
     if (a.classList.contains("sc")) return "soundcloud-play-" + a.getAttribute("aria-label");
     if (a.classList.contains("player-scheda")) return "mix-" + a.getAttribute("aria-label");
-    if (a.classList.contains("gbd-cop")) return "link-Gran Bei Dischi – Hemper & Blaffert";
+    if (a.classList.contains("gbd-ig")) return "link-Gran Bei Dischi – Hemper & Blaffert";
     if (a.closest(".links")) return "link-" + a.textContent.trim();
     return null;
   }
@@ -1295,6 +1307,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 (function () {
   var SCHEDE = [
     { el: ".about-card", tocca: ".about-card", w: 520, nome: "about", foto: 0.8, testo: 230 },
+    { el: ".gbd-card", tocca: ".gbd-card", w: 520, nome: "gran-bei-dischi", foto: 1.69, testo: 300 },
     { el: ".mix-card", tocca: ".mix-cop", w: 480, nome: "music" },
     { el: ".gjm", tocca: ".gjm-cop", w: 560, nome: "gold-jam-mine" },
     { el: ".booking-scheda", tocca: ".booking-foto", w: 480, nome: "booking" },
