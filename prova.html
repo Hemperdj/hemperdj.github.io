@@ -324,6 +324,14 @@
 @keyframes onairScorre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.onair-txt.ticker .nastro{animation:none}}
 .onair-txt small{font-weight:500;opacity:.7;letter-spacing:.02em;margin-left:8px}
+/* Now playing: mentre suona un mix o un episodio prende il posto di Next show, con lo stop sempre a portata */
+.suona-on #onair{display:none}
+#ora-suona{padding-right:0}
+.ora-stop{flex:0 0 auto;align-self:stretch;width:52px;margin:0;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.ora-stop span{width:22px;height:22px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.ora-stop span::before{content:"";width:8px;height:8px;background:var(--ink)}
+.ora-stop:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){#ora-suona .onair-txt{text-overflow:ellipsis}}
 .marchio img.scritta{border:0;border-radius:0;width:auto;height:46px;object-fit:contain}
 .sez{position:relative}
 .el{position:absolute;pointer-events:none;height:auto;z-index:2}
@@ -607,6 +615,8 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
   </div>
   <!-- Prossimo show, stile "On Air" di RBL: un tocco lo aggiunge al calendario -->
   <a class="onair" id="onair" hidden><span class="onair-lab"><i></i>Next show</span><span class="onair-txt"></span></a>
+  <!-- Al suo posto mentre suona qualcosa: titolo che scorre + stop -->
+  <div class="onair" id="ora-suona" hidden><span class="onair-lab"><i></i>Now playing</span><span class="onair-txt"></span><button type="button" class="ora-stop" aria-label="Stop"><span aria-hidden="true"></span></button></div>
 </nav>
 <!-- Menu a tutto schermo (come El Palmas): velo di vetro, voci a cascata -->
 <div class="menu-velo" id="menu-velo" hidden>
@@ -1413,12 +1423,100 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
       if (b.classList.contains("scelto") || !fr) return;
       document.querySelectorAll(".player-scheda.mx.scelto").forEach(function (o) { o.classList.remove("scelto"); });
       b.classList.add("scelto");
+      fr.parentNode.classList.remove("caricato");   /* finché il nuovo player carica si vede il titolo del mix */
       fr.src = "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&hide_artwork=1&light=1&autoplay=1&feed=" + encodeURIComponent(b.dataset.feed);
       fr.title = b.getAttribute("aria-label") + " (Mixcloud)";
       if (tit) tit.textContent = b.getAttribute("aria-label");
       if (dur) dur.textContent = "Mixcloud · " + b.dataset.durata;
     });
   });
+})();
+</script>
+<script>
+/* Un solo audio alla volta + barra "Now playing".
+   Usa le API dei widget: Mixcloud (widgetApi.js) e SoundCloud (api.js, caricata solo al primo episodio).
+   Quando parte uno, l'altro va in pausa; fermato uno, l'altro non riparte. */
+(function () {
+  var mixFr = document.querySelector("#mix-player iframe"), scLista = document.querySelector(".sc-lista"),
+      barra = document.getElementById("ora-suona");
+  if (!barra) return;
+  var txt = barra.querySelector(".onair-txt"), attivo = null, attesa = 0;
+  var mix = null, sc = null, scFr = null, scApi = null;
+
+  function carica(src) {
+    return new Promise(function (ok, no) {
+      var s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = no;
+      document.head.appendChild(s);
+    });
+  }
+  function titolo(chi) {
+    if (chi === "mix") { var b = document.querySelector(".player-scheda.mx.scelto"); return [b ? b.getAttribute("aria-label") : "Hemper", "Mixcloud"]; }
+    return [scFr ? scFr.title.replace(/ \(SoundCloud\)$/, "") : "Gold Jam Mine", "RBL Radio"];
+  }
+  function mostra(chi) {
+    var t = titolo(chi), nastro = document.createElement("span"), pz = document.createElement("span"), sm = document.createElement("small");
+    nastro.className = "nastro"; pz.className = "scorre"; pz.textContent = t[0]; sm.textContent = t[1]; pz.appendChild(sm); nastro.appendChild(pz);
+    txt.textContent = ""; txt.classList.remove("ticker"); txt.appendChild(nastro);
+    barra.hidden = false; document.body.classList.add("suona-on");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var w = pz.offsetWidth || 1, k = Math.max(1, Math.ceil(txt.clientWidth / w));
+      for (var n = 1; n < 2 * k; n++) { var c = pz.cloneNode(true); c.setAttribute("aria-hidden", "true"); nastro.appendChild(c); }
+      txt.style.setProperty("--dur", Math.round(k * w / 40) + "s"); txt.classList.add("ticker");
+    }
+  }
+  function pausa(chi) {
+    try { if (chi === "mix") { if (mix && mix.pause) mix.pause(); } else if (sc) sc.pause(); } catch (e) {}
+  }
+  function parte(chi) {
+    clearTimeout(attesa);
+    if (attivo !== chi) pausa(chi === "mix" ? "sc" : "mix");
+    attivo = chi; mostra(chi);
+  }
+  function ferma(chi) {
+    if (attivo !== chi) return;
+    clearTimeout(attesa);   /* piccola attesa: spostandosi nel brano il player fa pausa e riparte subito */
+    attesa = setTimeout(function () { attivo = null; barra.hidden = true; document.body.classList.remove("suona-on"); }, 350);
+  }
+  barra.querySelector(".ora-stop").addEventListener("click", function (e) {
+    e.stopPropagation(); var chi = attivo; if (!chi) return; pausa(chi); ferma(chi);
+  });
+
+  /* Mixcloud: a ogni mix scelto l'iframe si ricarica, quindi ci si riaggancia. Gli eventi si leggono dai
+     messaggi del player: la libreria rifà il suo elenco a ogni risposta e perderebbe chi era in ascolto. */
+  function agganciaMix() { if (window.Mixcloud) mix = window.Mixcloud.PlayerWidget(mixFr); }
+  if (mixFr) addEventListener("message", function (e) {
+    if (e.source !== mixFr.contentWindow || e.origin !== "https://player-widget.mixcloud.com") return;
+    var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+    if (!m || m.type !== "event" || !m.data) return;
+    if (m.data.eventName === "play") parte("mix");
+    else if (m.data.eventName === "pause" || m.data.eventName === "ended") ferma("mix");
+  });
+  if (mixFr) {
+    mixFr.addEventListener("load", agganciaMix);
+    carica("https://widget.mixcloud.com/media/js/widgetApi.js").then(agganciaMix, function () {});
+    document.querySelectorAll(".player-scheda.mx").forEach(function (b) {
+      b.addEventListener("click", function () { if (attivo === "sc") pausa("sc"); else ferma("mix"); });
+    });
+  }
+
+  /* SoundCloud: il player nasce quando si sceglie un episodio */
+  function agganciaSc(f) {
+    scFr = f; sc = null;
+    scApi = scApi || carica("https://w.soundcloud.com/player/api.js");
+    scApi.then(function () {
+      if (scFr !== f || !f.isConnected) return;
+      var w = window.SC.Widget(f), E = window.SC.Widget.Events; sc = w;
+      w.bind(E.PLAY, function () { if (sc === w) parte("sc"); });
+      w.bind(E.PAUSE, function () { if (sc === w) ferma("sc"); });
+      w.bind(E.FINISH, function () { if (sc === w) ferma("sc"); });
+      /* se era già partito prima dell'aggancio */
+      w.bind(E.READY, function () { w.isPaused(function (p) { if (sc === w && !p) parte("sc"); }); });
+    }, function () { scApi = null; });
+  }
+  if (scLista) new MutationObserver(function () {
+    var f = scLista.querySelector(".player iframe");
+    if (f && f !== scFr) { ferma("sc"); if (attivo === "mix") pausa("mix"); agganciaSc(f); }
+  }).observe(scLista, { childList: true, subtree: true });
 })();
 </script>
 <script data-goatcounter="https://hemperdj.goatcounter.com/count" async src="//gc.zgo.at/count.js">
