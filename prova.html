@@ -572,7 +572,7 @@ body{padding-bottom:0}
 /* ===== Schede che si aprono: About, Music, Gold Jam Mine, Booking, Past shows =====
    Tocco sul riquadro: lui stesso (non una copia) si stacca e va al centro, dietro il velo scuro.
    Ritocco sullo stesso punto, mouse che esce, tocco fuori, Esc o indietro: torna al suo posto. Il player non si ricarica mai. */
-.scheda-velo{position:fixed;inset:0;z-index:28;background:rgba(14,8,10,.64);opacity:0;transition:opacity .4s ease}
+.scheda-velo{position:fixed;inset:0;z-index:28;background:rgba(14,8,10,.64);opacity:0;transition:opacity .3s ease}
 .scheda-velo.on{opacity:1}
 body.scheda-on{overflow:hidden}
 body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla barra la chiude (arriva al velo) */
@@ -580,11 +580,11 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 .scheda-aperta{position:fixed!important;z-index:29!important;margin:0!important;box-sizing:border-box;overflow:hidden!important;
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-width:none!important}
 .scheda-aperta.scheda-ferma{overflow-y:auto!important}
-.scheda-aperta.scheda-va{transition:top .42s cubic-bezier(.2,.8,.2,1),left .42s cubic-bezier(.2,.8,.2,1),width .42s cubic-bezier(.2,.8,.2,1),height .42s cubic-bezier(.2,.8,.2,1)}
+.scheda-aperta.scheda-va{transition:top .32s cubic-bezier(.2,.8,.2,1),left .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1),height .32s cubic-bezier(.2,.8,.2,1)}
 /* ritorno al posto: la foto cambia altezza insieme alla scheda, senza scatti alla fine */
 .scheda-aperta.scheda-torna .booking-foto{aspect-ratio:auto!important}
 .scheda-aperta.scheda-torna>img,.scheda-aperta.scheda-torna .booking-foto img{object-fit:cover!important}
-.scheda-aperta.scheda-torna.scheda-va :is(.mix-cop,.gjm-cop,.booking-foto),.scheda-aperta.scheda-torna.scheda-va>img{transition:height .42s cubic-bezier(.2,.8,.2,1)}
+.scheda-aperta.scheda-torna.scheda-va :is(.mix-cop,.gjm-cop,.booking-foto),.scheda-aperta.scheda-torna.scheda-va>img{transition:height .32s cubic-bezier(.2,.8,.2,1)}
 [role=button].about-card,.mix-cop,.gjm-cop,.booking-foto,#passati-lista{cursor:pointer}
 /* About: il resto della bio solo a scheda aperta */
 .about-card:not(.scheda-aperta):not(.scheda-qui) .about-altro{display:none}
@@ -1484,7 +1484,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     { el: "#passati-lista", tocca: "#passati-lista", w: 540, nome: "past-shows", pari: true, anche: "#passati .pill-btn" }
   ];
   var velo = document.createElement("div"); velo.className = "scheda-velo"; velo.hidden = true; document.body.appendChild(velo);
-  var aperta = null, posto = null, inCorso = false, DUR = 440;
+  var aperta = null, posto = null, inCorso = false, DUR = 340;
   var rid = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function metti(el, r) { el.style.top = r.top + "px"; el.style.left = r.left + "px"; el.style.width = r.width + "px"; el.style.height = r.height + "px"; }
