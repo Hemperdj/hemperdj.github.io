@@ -413,8 +413,8 @@
 
 /* Computer: pagina larga, due colonne (sul telefono .col non esiste: ordine originale) */
   .menu-sezioni > .col { display: contents; }
-  #about { order: 1; } #eventi { order: 2; } #music { order: 3; } #projects { order: 4; }
-  #passati { order: 5; } #booking { order: 6; }
+  #about { order: 1; } #eventi { order: 2; } #music { order: 3; } #booking { order: 4; }
+  #projects { order: 5; } #passati { order: 6; }
 @media (min-width: 980px) {
   main { max-width: 1680px; padding: 40px 40px 0; }
   .barra { max-width: 1680px; margin: 0 auto; padding: 0 40px; }
@@ -533,9 +533,14 @@ body{padding-bottom:0}
 .piede-icone a:hover{background:var(--accent);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
 .piede-icone svg{width:22px;height:22px}
 .piede-diritti{margin:0;font-size:13px}
+.piede-coop{margin:4px 0 0;font-size:12px;line-height:1.45;opacity:.75}
+.piede-coop span{white-space:nowrap}
+.piede-coop span+span::before{content:"· "}
+@media (max-width:979px){.piede-coop span{display:block}.piede-coop span+span::before{content:none}}
 @media (min-width:980px){
   .piede{padding:20px 32px}
   .piede-dentro{flex-direction:row;justify-content:center;gap:28px}
+  .piede-testi{text-align:left}
 }
 /* Segnaposto sotto il player Mixcloud: lo copre l'iframe quando carica, nessun clic in più */
 .mix-player{position:relative;height:120px;background:var(--card)}
@@ -842,8 +847,10 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
       <a href="mailto:hemperdj@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l7.9 5.6a1.9 1.9 0 0 0 2.2 0L21 7"/></svg></a>
       <a href="https://api.whatsapp.com/send?phone=393715603828" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(6.2 6.2) scale(0.5)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
     </div>
-    <p class="piede-diritti">© 2026 Hemper · All rights reserved · Turin</p>
-    <!-- Esibirsi: nome coop, P.IVA, sede – da inserire -->
+    <div class="piede-testi">
+      <p class="piede-diritti">© 2026 Hemper · All rights reserved · Turin</p>
+      <p class="piede-coop"><span>Bookings and invoicing via Esibirsi Soc. Coop.</span> <span>Viale Grigoletti 72/E, 33170 Pordenone</span> <span>VAT IT01463820934</span></p>
+    </div>
   </div>
 </footer>
 <script>
@@ -974,6 +981,8 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
     "Live on": ["Live su", "En vivo en"],
     "Sonic Journey · Turin": ["Sonic Journey · Torino", "Sonic Journey · Turín"],
     "© 2026 Hemper · All rights reserved · Turin": ["© 2026 Hemper · Tutti i diritti riservati · Torino", "© 2026 Hemper · Todos los derechos reservados · Turín"],
+    "Bookings and invoicing via Esibirsi Soc. Coop.": ["Ingaggi e fatturazione tramite Esibirsi Soc. Coop.", "Contratación y facturación a través de Esibirsi Soc. Coop."],
+    "VAT IT01463820934": ["P. IVA 01463820934", "NIF-IVA IT01463820934"],
     "Hemper – DJ and record digger in Turin": ["Hemper – DJ e digger di dischi a Torino", "Hemper – DJ y buscador de discos en Turín"],
     /* About */
     "Turin-based DJ and record digger, from American Black music to the rhythms of Central and South America.": [
