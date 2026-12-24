@@ -638,7 +638,7 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 .booking-scheda.scheda-qui .booking-tasti a + a{border-left:2px solid var(--ink)}
 /* Show more / Show less: in fondo a ogni riquadro che si allunga (scelta dell'utente, 24-12-2026) */
 .mostra{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;flex:none;width:100%;min-height:44px;
-  border-top:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:14px;font-weight:700;line-height:1.2}
+  background:var(--card);color:var(--ink);font-size:14px;font-weight:700;line-height:1.2}
 .mostra::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .mostra:hover,.mostra:active{background:var(--accent)}
 .mostra:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
@@ -648,6 +648,11 @@ body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla b
 #passati-lista li.riga-mostra{display:block!important;padding:0;margin:0 -16px;border-top:0}
 #passati-lista:is(.scheda-aperta,.scheda-qui) li.riga-mostra{position:sticky;bottom:0}
 .passati.si-apre #passati-lista{padding-bottom:0}
+#passati-lista .mostra{border-radius:0 0 16px 16px}
+/* Past shows aperto: la riga sotto il mouse (o il dito) diventa verde acqua */
+#passati-lista:is(.scheda-aperta,.scheda-qui) li:not(.riga-mostra){margin:0 -16px;padding-left:16px;padding-right:16px;transition:background .12s}
+#passati-lista:is(.scheda-aperta,.scheda-qui) li:not(.riga-mostra):active{background:var(--accent)}
+@media (hover:hover){#passati-lista:is(.scheda-aperta,.scheda-qui) li:not(.riga-mostra):hover{background:var(--accent)}}
 /* Privacy dentro la pagina: la musica continua e la barra in alto resta */
 .privacy-velo{position:fixed;left:0;right:0;bottom:0;top:var(--barra-h,98px);z-index:24;overflow-y:auto;overscroll-behavior:contain;padding:32px 16px 48px;
   background:#0f4f4a url("tessuto-foglie-web.webp") center/cover no-repeat;font-size:16px;line-height:1.55;color:var(--ink);text-align:left}
@@ -679,7 +684,7 @@ body.privacy-on{overflow:hidden}
       <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Music</button>
         <div class="nav-tendina"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div></div>
       <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Projects</button>
-        <div class="nav-tendina"><a href="#gran-bei-dischi">Gran Bei Dischi</a><a href="#hemper-home">Hemper Home</a></div></div>
+        <div class="nav-tendina"><a href="#gran-bei-dischi">Gran Bei Dischi</a><a href="#hemper-home">Famiglia</a></div></div>
       <a href="#booking">Booking</a>
       <div class="nav-voce nav-passati"><button type="button" aria-expanded="false" aria-haspopup="true">Past shows</button>
         <div class="nav-tendina"><ul class="nav-date" id="nav-date"></ul><a href="#passati" id="nav-passati-tot">Past shows</a></div></div>
@@ -700,7 +705,7 @@ body.privacy-on{overflow:hidden}
     <a href="#music">Music</a>
     <div class="sotto"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div>
     <a href="#projects">Projects</a>
-    <div class="sotto"><a href="#gran-bei-dischi">Gran Bei Dischi</a><a href="#hemper-home">Hemper Home</a></div>
+    <div class="sotto"><a href="#gran-bei-dischi">Gran Bei Dischi</a><a href="#hemper-home">Famiglia</a></div>
     <a href="#booking">Booking</a>
     <a href="#passati">Past shows</a>
     <img class="menu-fenicottero" src="el-fenicottero-web.webp" alt="">
@@ -852,7 +857,7 @@ body.privacy-on{overflow:hidden}
     <ul class="links">
     <li id="hemper-home"><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
-      Hemper Home – Instagram channel</a></li>
+      Famiglia – Instagram community</a></li>
     </ul>
       </div>
     </section>
@@ -1003,7 +1008,6 @@ body.privacy-on{overflow:hidden}
     "Show more": ["Mostra di più", "Ver más"],
     "Show less": ["Mostra meno", "Ver menos"],
     "Spotify playlist": ["Playlist Spotify", "Playlist de Spotify"],
-    "Hemper Home – Instagram channel": ["Hemper Home – canale Instagram", "Hemper Home – canal de Instagram"],
     "w/Hemper": ["con Hemper", "con Hemper"],
     "Every 3rd Thu — 06PM CET": ["Ogni 3° giovedì — ore 18", "Cada 3.er jueves — 18 h CET"],
     "Live on": ["Live su", "En vivo en"],
