@@ -52,7 +52,6 @@
         "https://www.mixcloud.com/hempermusic/",
         "https://soundcloud.com/hemper-dj",
         "https://rbl.media/radio/resident/gold-jam-mine",
-        "https://bandcamp.com/hemperdj",
         "https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4"
       ]
     },
@@ -443,15 +442,15 @@
   .col-a { grid-area: a; } .col-b { grid-area: b; } .col-c { grid-area: c; }
 }
 /* Computer largo (≥1180px): due fasce. In alto About, Music (Tono) e Booking alti uguali;
-   sotto Projects, poi al centro le sottosezioni di Music (Radio & mixes, Listen & dig), poi Past shows */
+   sotto Projects, poi al centro le sottosezioni di Music (Radio & mixes), poi Past shows */
 @media (min-width: 1180px) {
   .menu-sezioni { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas: "about music booking" "projects radio passati" "projects listen passati";
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "about music booking" "projects radio passati";
     column-gap: 32px; row-gap: 40px; align-items: start; }
   .menu-sezioni > .col { display: contents; }
   #about { grid-area: about; } #music { grid-area: music; } #booking { grid-area: booking; }
-  #listen, #listen-pc { grid-area: listen; } #projects { grid-area: projects; }
+  #projects { grid-area: projects; }
   #radio-pc { grid-area: radio; } #passati { grid-area: passati; }
   #about, #music, #booking { align-self: stretch; display: flex; flex-direction: column; }
   #about > .sez-corpo, #booking > .sez-corpo { flex: 1; display: flex; flex-direction: column; min-height: 0; }
@@ -460,8 +459,8 @@
   .booking-scheda .booking-foto { flex: 1 1 0; min-height: 220px; aspect-ratio: auto; }
   #latest-mix { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   #music .mix-wrap { margin-top: 0; }
-  #radio-pc > .sez-corpo > #radio-blocco > h3:first-child, #listen > .sez-corpo > h3:first-child { margin-top: 0; }
-  #radio-pc .sez-corpo, #listen-pc .sez-corpo, #listen .sez-corpo { padding-top: 0; }
+  #radio-pc > .sez-corpo > #radio-blocco > h3:first-child { margin-top: 0; }
+  #radio-pc .sez-corpo { padding-top: 0; }
 }
 /* Booking: un tocco sulla foto mostra la scelta Email / WhatsApp; un altro tocco la chiude */
 .booking-foto{cursor:pointer}
@@ -574,7 +573,7 @@ body{padding-bottom:0}
 .scheda-velo{position:fixed;inset:0;z-index:28;background:rgba(14,8,10,.64);opacity:0;transition:opacity var(--vel,.4s) ease}
 .scheda-velo.on{opacity:1}
 body.scheda-on{overflow:hidden}
-body.scheda-on .topbar{pointer-events:none}  /* a scheda aperta un tocco sulla barra la chiude (arriva al velo) */
+body.scheda-on .topbar{pointer-events:none}body.scheda-on .marchio{pointer-events:auto}  /* a scheda aperta un tocco sulla barra la chiude (arriva al velo) */
 .scheda-posto{visibility:hidden;flex-shrink:0}
 .scheda-aperta{position:fixed!important;z-index:29!important;margin:0!important;box-sizing:border-box;overflow:hidden!important;
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-width:none!important}
@@ -682,7 +681,7 @@ body.privacy-on{overflow:hidden}
     <div class="nav-pc">
       <a href="#about">About</a>
       <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Music</button>
-        <div class="nav-tendina"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div></div>
+        <div class="nav-tendina"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a></div></div>
       <div class="nav-voce"><button type="button" aria-expanded="false" aria-haspopup="true">Projects</button>
         <div class="nav-tendina"><a href="#gran-bei-dischi">Gran Bei Dischi</a><a href="#hemper-home">Famiglia</a></div></div>
       <a href="#booking">Booking</a>
@@ -703,7 +702,7 @@ body.privacy-on{overflow:hidden}
   <nav class="menu-voci" aria-label="Sections">
     <a href="#about">About</a>
     <a href="#music">Music</a>
-    <div class="sotto"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a><a href="#listen">Listen &amp; dig</a></div>
+    <div class="sotto"><a href="#latest-mix">Latest mix</a><a href="#radio">Radio &amp; mixes</a></div>
     <a href="#projects">Projects</a>
     <div class="sotto"><a href="#gran-bei-dischi">Gran Bei Dischi</a><a href="#hemper-home">Famiglia</a></div>
     <a href="#booking">Booking</a>
@@ -799,16 +798,12 @@ body.privacy-on{overflow:hidden}
         </ul>
         <button type="button" class="mostra"><span class="piu">Show more</span><span class="meno">Show less</span></button>
         </div>
-        </div>
-        <h3 id="listen">Listen &amp; dig</h3>
-    <ul class="links" id="listen-lista">
+        <ul class="links">
     <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
       Spotify playlist</a></li>
-    <li><a href="https://bandcamp.com/hemperdj" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 6h14l-8 12H0z"/></svg>
-      Bandcamp</a></li>
-    </ul>
+        </ul>
+        </div>
       </div>
     </section>
     <section class="sez radio-pc" id="radio-pc" hidden><div class="sez-corpo"></div></section>
@@ -834,9 +829,6 @@ body.privacy-on{overflow:hidden}
     </div>
     </div>
       </div>
-    </section>
-    <section class="sez listen-pc" id="listen-pc" hidden>
-      <div class="sez-corpo"><h3>Listen &amp; dig</h3></div>
     </section>
     <section class="sez" id="projects">
       <h2 class="pill">Projects</h2>
@@ -978,7 +970,7 @@ body.privacy-on{overflow:hidden}
     chiudiTutte();
     if (h.charAt(0) !== "#") return;
     ev.preventDefault();
-    /* cercata al momento del clic: sul PC largo #listen è la sottosezione spostata in cima alla colonna destra */
+    /* cercata al momento del clic: le sottosezioni possono cambiare colonna */
     var sez = document.querySelector(h);
     if (sez && !sez.hidden) sez.scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -1004,7 +996,6 @@ body.privacy-on{overflow:hidden}
     "Latest mix": ["Ultimo mix", "Último mix"],
     "All mixes": ["Tutti i mix", "Todos los mixes"],
     "Radio & mixes": ["Radio e mix", "Radio y mixes"],
-    "Listen & dig": ["Ascolta e scopri", "Escucha y descubre"],
     "Show more": ["Mostra di più", "Ver más"],
     "Show less": ["Mostra meno", "Ver menos"],
     "Spotify playlist": ["Playlist Spotify", "Playlist de Spotify"],
@@ -1475,19 +1466,6 @@ body.privacy-on{overflow:hidden}
 })();
 </script>
 <script>
-/* Listen & dig: sul computer largo va al centro, sotto Radio & mixes */
-(function () {
-  var h3 = document.getElementById("listen"), ul = document.getElementById("listen-lista"),
-      sez = document.getElementById("listen-pc"); if (!h3 || !ul || !sez) return;
-  var mq = matchMedia("(min-width: 1180px)");
-  function metti() {
-    if (mq.matches) { sez.querySelector(".sez-corpo").appendChild(ul); sez.hidden = false; h3.hidden = true; h3.id = ""; sez.id = "listen"; }
-    else if (sez.hidden === false) { h3.after(ul); sez.hidden = true; h3.hidden = false; sez.id = "listen-pc"; h3.id = "listen"; }
-  }
-  metti(); mq.addEventListener("change", metti);
-})();
-</script>
-<script>
 </script>
 <script>
 /* Booking: le foto live scorrono a ciclo continuo (dissolvenza ogni 4 s) */
@@ -1681,6 +1659,15 @@ body.privacy-on{overflow:hidden}
     function via() { if (fatto) return; fatto = true; removeEventListener("scrollend", via); apriDaMenu(nome); }
     setTimeout(function () { addEventListener("scrollend", via); }, 120);   /* a fine scorrimento */
     setTimeout(via, 1100);                                                    /* riserva */
+  });
+
+  /* Logo Hemper: chiude quello che è aperto e torna in cima alla pagina */
+  document.querySelector(".marchio").addEventListener("click", function (e) {
+    e.preventDefault();
+    var btn = document.querySelector(".menu-btn"), attesa = 0;
+    if (btn.getAttribute("aria-expanded") === "true") btn.click();
+    if (aperta) { chiudi(); attesa = DUR + 60; }   /* prima la scheda torna al suo posto, poi si sale */
+    setTimeout(function () { scrollTo({ top: 0, behavior: "smooth" }); }, attesa);
   });
 
   /* Music: scegliere un mix lo mette nel player in alto (parte da solo, perché l'hai scelto tu) */
