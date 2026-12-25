@@ -1,6 +1,13 @@
 /* Elenco dei mix, dal piu' recente. Lo scrive da solo aggiorna-mix.py: non modificarlo a mano. */
 window.MIX_SITO = [
  {
+  "feed": "/hempermusic/mixset-club-latino/",
+  "titolo": "MixSet – Club Latino",
+  "durata": "58:52",
+  "cop": "mix-cop-mixset-club-latino.webp",
+  "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/6/8/e/3/1c40-7b9b-464e-80c7-ba7538eb1a3c"
+ },
+ {
   "feed": "/hempermusic/mixset-disco-funk/",
   "titolo": "MixSet – Disco & Funk",
   "durata": "1:05:43",
