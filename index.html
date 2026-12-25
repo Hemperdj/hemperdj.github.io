@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hemper · Sonic Journey – Selector &amp; record digger in Turin</title>
-<meta name="description" content="Hemper is a DJ and record digger from Turin, Italy: afro, latin, cumbia and global grooves on vinyl. Host of Gold Jam Mine on RBL Radio. Next shows, mixes and booking.">
+<meta name="description" content="Hemper is a DJ and record digger from Turin, Italy: afro, latin, cumbia and global grooves on vinyl. Host of Gold Jam Mine on RBL (Radio Banda Larga). Next shows, mixes and booking.">
 <link rel="canonical" href="https://hemperdj.com/">
 <meta name="author" content="Hemper">
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
       "name": "Hemper",
       "alternateName": ["Hemper DJ", "DJ Hemper", "hemperdj"],
       "jobTitle": "DJ",
-      "description": "Turin-based DJ and record digger: afro, latin, cumbia and global grooves on vinyl. Host of Gold Jam Mine on RBL Radio, co-founder of Gran Bei Dischi with Blaffert.",
+      "description": "Turin-based DJ and record digger: afro, latin, cumbia and global grooves on vinyl. Host of Gold Jam Mine on RBL (Radio Banda Larga), co-founder of Gran Bei Dischi with Blaffert.",
       "url": "https://hemperdj.com/",
       "image": "https://hemperdj.com/about.jpg",
       "email": "mailto:hemperdj@gmail.com",
@@ -317,7 +317,6 @@
   .menu-velo.aperto .menu-voci a { opacity: 1; transform: none; }
   .menu-voci a[hidden] { display: none; }
   body.menu-aperto { overflow: hidden; }
-  @media (prefers-reduced-motion: reduce) { .menu-velo, .menu-voci a { transition: none; } }
   html { scroll-behavior: smooth; overscroll-behavior-y: none; }  /* niente elastico del browser: lo sostituisce quello corto, vedi script "Elastico corto" */
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
   /* Testo solo per Google e lettori di schermo: non si vede */
@@ -743,9 +742,7 @@ body.privacy-on{overflow:hidden}
       <div class="about-testo">
       <p>Turin-based DJ and record digger, from American Black music to the rhythms of Central and South America.</p>
       <div class="about-altro" id="about-altro">
-      <p>He keeps digging for rare compilations from West Africa. He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda
-        Larga and resident DJ and A&amp;R at the Comala community hub. Today he hosts
-        Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
+      <p>He keeps digging for rare compilations from West Africa. He helped produce seven editions of the Balla Coi Cinghiali festival and, from 2021 to 2024, was resident DJ and A&amp;R at the Comala community hub. Today he hosts Gold Jam Mine on RBL (Radio Banda Larga) and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.</p>
       <p>Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.</p>
       </div>
       </div>
@@ -1042,9 +1039,9 @@ body.privacy-on{overflow:hidden}
     "Turin-based DJ and record digger, from American Black music to the rhythms of Central and South America.": [
       "DJ e digger di base a Torino, dalla musica black americana ai ritmi del Centro e Sud America.",
       "DJ y buscador de discos afincado en Turín, de la música negra estadounidense a los ritmos de Centroamérica y Sudamérica."],
-    "He keeps digging for rare compilations from West Africa. He helped produce seven editions of the Balla Coi Cinghiali festival, was a speaker on Radio Banda Larga and resident DJ and A&R at the Comala community hub. Today he hosts Gold Jam Mine on RBL Radio and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.": [
-      "Continuo a cercare compilation rare dell’Africa occidentale. Ho collaborato alla produzione di sette edizioni del festival Balla Coi Cinghiali, sono stato speaker a Radio Banda Larga e resident DJ e A&R del community hub Comala. Oggi conduco Gold Jam Mine su RBL Radio e porto avanti Gran Bei Dischi, serate solo in vinile con Blaffert.",
-      "Sigo buscando recopilaciones raras de África occidental. Colaboré en la producción de siete ediciones del festival Balla Coi Cinghiali, fui locutor en Radio Banda Larga y DJ residente y A&R del centro comunitario Comala. Hoy presento Gold Jam Mine en RBL Radio y llevo adelante Gran Bei Dischi, sesiones solo en vinilo con Blaffert."],
+    "He keeps digging for rare compilations from West Africa. He helped produce seven editions of the Balla Coi Cinghiali festival and, from 2021 to 2024, was resident DJ and A&R at the Comala community hub. Today he hosts Gold Jam Mine on RBL (Radio Banda Larga) and runs Gran Bei Dischi, vinyl-only sessions with Blaffert.": [
+      "Continuo a cercare compilation rare dell’Africa occidentale. Ho collaborato alla produzione di sette edizioni del festival Balla Coi Cinghiali e dal 2021 al 2024 sono stato resident DJ e A&R del community hub Comala. Oggi conduco Gold Jam Mine su RBL (Radio Banda Larga) e porto avanti Gran Bei Dischi, serate solo in vinile con Blaffert.",
+      "Sigo buscando recopilaciones raras de África occidental. Colaboré en la producción de siete ediciones del festival Balla Coi Cinghiali y de 2021 a 2024 fui DJ residente y A&R del centro comunitario Comala. Hoy presento Gold Jam Mine en RBL (Radio Banda Larga) y llevo adelante Gran Bei Dischi, sesiones solo en vinilo con Blaffert."],
     "Played at Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po and many more.": [
       "Ho suonato al Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po e in molti altri locali.",
       "Ha pinchado en Bunker, Hiroshima Mon Amour, OffTopic, Magazzino sul Po y muchos más."],
@@ -1903,7 +1900,7 @@ body.privacy-on{overflow:hidden}
    (main) tirano di pochi pixel, poi si bloccano e tornano a posto. Così non si vede mai lo sfondo dietro la barra. */
 (function () {
   var m = document.querySelector("main"), MAX = 36;
-  if (!m || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!m) return;   /* attivo anche con "riduci animazioni" di Windows (Edge, Firefox): scelta di Hemper, 25-12-2026 */
   var x = 0, dito = false, y0 = 0, base = null, giro = 0, prec = 0, fineDito = 0, sy = scrollY, st = 0;
 
   function bordo() {                       /* 1 = in cima, -1 = in fondo, 0 = in mezzo */
