@@ -669,6 +669,11 @@ body.privacy-on{overflow:hidden}
 .mix-cop{position:relative;aspect-ratio:1;overflow:hidden;border-bottom:2px solid var(--ink);background:#111}
 .mix-card .mix-cop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;transition:opacity .9s ease}
 .mix-card .mix-cop img.arriva{opacity:0}
+.mix-card.scheda-qui .mix-cop{aspect-ratio:auto}
+.mix-card.scheda-qui .mix-cop:not([style*="height"]){aspect-ratio:1}
+.mix-card.scheda-qui .mix-cop img{object-fit:contain}
+/* Telefono: finito l'elenco, il dito continua a scorrere la pagina (prima restava bloccata) */
+.scheda-qui .mix-altri,.scheda-qui .sc-lista,#passati-lista.scheda-qui{overscroll-behavior:auto!important}
 </style>
 </head>
 <body>
@@ -1624,11 +1629,20 @@ body.privacy-on{overflow:hidden}
   /* Telefono: aprendosi e richiudendosi il riquadro si mette al centro dello schermo, mai sotto la barra. Se è più alto dello
      spazio parte dall'alto. In Music e Gold Jam Mine l'elenco si accorcia perché si veda tutto insieme. */
   function centra(el, chiuso) {
-    var bar = document.querySelector(".topbar").getBoundingClientRect().height, spazio = innerHeight - bar;
-    var lista = el.querySelector(".mix-altri, .sc-lista");
+    /* spazio sicuro: quello che resta anche con le barre del browser aperte (100svh) */
+    var prova = document.createElement("div"); prova.style.cssText = "position:fixed;top:0;visibility:hidden;height:100svh";
+    document.body.appendChild(prova);
+    var alto = Math.min(innerHeight, prova.offsetHeight || innerHeight); prova.remove();
+    var bar = document.querySelector(".topbar").getBoundingClientRect().height, spazio = alto - bar;
+    var lista = el.querySelector(".mix-altri, .sc-lista"), foto = el.querySelector(".mix-cop");
     if (lista) {
-      lista.style.maxHeight = "";
-      if (!chiuso) { var troppo = el.offsetHeight + 24 - spazio; if (troppo > 0) lista.style.maxHeight = Math.max(150, lista.offsetHeight - troppo) + "px"; }
+      lista.style.maxHeight = ""; if (foto) foto.style.height = "";
+      if (!chiuso) {
+        var troppo = el.offsetHeight + 24 - spazio;
+        if (troppo > 0) lista.style.maxHeight = Math.max(136, lista.offsetHeight - troppo) + "px";
+        troppo = el.offsetHeight + 24 - spazio;      /* schermo basso: si rimpicciolisce anche la copertina, "Show less" si vede sempre */
+        if (foto && troppo > 0) foto.style.height = Math.max(110, foto.offsetHeight - troppo) + "px";
+      }
     }
     var r = el.getBoundingClientRect();
     scrollTo({ top: scrollY + r.top - bar - Math.max(12, (spazio - r.height) / 2), behavior: "smooth" });
