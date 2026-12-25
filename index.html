@@ -664,6 +664,15 @@ body.scheda-on .topbar{pointer-events:none}body.scheda-on .marchio{pointer-event
 .privacy-velo .indietro{margin-top:28px;font-weight:700}
 body.privacy-on{overflow:hidden}
 @media (min-width:700px){.privacy-velo{padding-top:44px}.privacy-velo article{padding:36px 40px}}
+/* Copertina di Music: scegliendo un mix sfuma nella sua immagine */
+.mix-cop{position:relative;aspect-ratio:1;overflow:hidden;border-bottom:2px solid var(--ink);background:#111}
+.mix-card .mix-cop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;transition:opacity .9s ease}
+.mix-card .mix-cop img.arriva{opacity:0}
+.mix-card.scheda-qui .mix-cop{aspect-ratio:auto}
+.mix-card.scheda-qui .mix-cop:not([style*="height"]){aspect-ratio:1}
+.mix-card.scheda-qui .mix-cop img{object-fit:contain}
+/* Telefono: finito l'elenco, il dito continua a scorrere la pagina (prima restava bloccata) */
+.scheda-qui .mix-altri,.scheda-qui .sc-lista,#passati-lista.scheda-qui{overscroll-behavior:auto!important}
 </style>
 </head>
 <body>
@@ -754,21 +763,22 @@ body.privacy-on{overflow:hidden}
         <h3 id="latest-mix">Latest mix</h3>
         <!-- Ultimo mix: per cambiarlo, cambia la foto (mix-*.jpg), il testo alt e il percorso dopo feed= -->
         <div class="mix-wrap"><div class="mix-card">
-          <img class="mix-cop" src="mix-hemper-live-web.webp" alt="Hemper live" role="button" tabindex="0" aria-expanded="false" loading="lazy" width="800" height="800">
+          <div class="mix-cop" role="button" tabindex="0" aria-expanded="false" aria-label="Hemper live"><img src="mix-hemper-live-web.webp" alt="" loading="lazy" width="800" height="800"></div>
           <div class="mix-player" id="mix-player">
             <!-- Mixcloud si carica solo quando si tocca play (privacy: niente dati a Mixcloud all'apertura).
                  Il mix di partenza è quello con la classe "scelto" nell'elenco qui sotto. -->
-            <button type="button" class="mix-segnaposto"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span><small>Mixcloud · 3:12:14</small></span></button>
+            <button type="button" class="mix-segnaposto"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afro</span><small>Mixcloud · 1:02:51</small></span></button>
             <iframe title="Mixcloud" width="100%" height="120" frameborder="0" allow="autoplay"></iframe>
           </div>
-          <!-- Tutti i mix di mixcloud.com/hempermusic: si vedono solo a scheda aperta. Mix nuovo = una riga in più -->
+          <!-- Tutti i mix di mixcloud.com/hempermusic: si vedono solo a scheda aperta. Mix nuovo = una riga in più in cima, con la sua copertina (data-cop) e la classe "scelto" -->
           <div class="mix-altri"><h4>All mixes</h4><ul class="mx-lista">
-            <li><button type="button" class="player-scheda mx scelto" data-feed="/hempermusic/hemper-tono-torino-18102026/" data-durata="3:12:14" aria-label="Hemper @ Tono, Torino – 18.10.2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span><small>Mixcloud · 3:12:14</small></span></button></li>
-            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/mixset-chill-260430/" data-durata="42:31" aria-label="MixSet – Chill 26.04.30"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Chill 26.04.30</span><small>Mixcloud · 42:31</small></span></button></li>
-            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemper-blaffert-vinyl-set-4/" data-durata="49:39" aria-label="Hemper &amp; Blaffert – Vinyl Set #4"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper &amp; Blaffert – Vinyl Set #4</span><small>Mixcloud · 49:39</small></span></button></li>
-            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/afrocentric-mix-1/" data-durata="1:00:49" aria-label="MixSet – Afrosounds"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afrosounds</span><small>Mixcloud · 1:00:49</small></span></button></li>
-            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-3/" data-durata="1:29:17" aria-label="MixSet – Afro Gems"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afro Gems</span><small>Mixcloud · 1:29:17</small></span></button></li>
-            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-2/" data-durata="1:31:11" aria-label="MixSet – From Roots to Dancehall"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – From Roots to Dancehall</span><small>Mixcloud · 1:31:11</small></span></button></li>
+            <li><button type="button" class="player-scheda mx scelto" data-feed="/hempermusic/mixset-afro-house/" data-cop="mix-cop-mixset-afro-house.webp" data-durata="1:02:51" aria-label="MixSet – Afro"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afro</span><small>Mixcloud · 1:02:51</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemper-tono-torino-18102026/" data-cop="mix-cop-hemper-tono-torino-18102026.webp" data-durata="3:12:14" aria-label="Hemper @ Tono, Torino – 18.10.2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span><small>Mixcloud · 3:12:14</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/mixset-chill-260430/" data-cop="mix-cop-mixset-chill-260430.webp" data-durata="42:31" aria-label="MixSet – Chill 26.04.30"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Chill 26.04.30</span><small>Mixcloud · 42:31</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemper-blaffert-vinyl-set-4/" data-cop="mix-cop-hemper-blaffert-vinyl-set-4.webp" data-durata="49:39" aria-label="Hemper &amp; Blaffert – Vinyl Set #4"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper &amp; Blaffert – Vinyl Set #4</span><small>Mixcloud · 49:39</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/afrocentric-mix-1/" data-cop="mix-cop-afrocentric-mix-1.webp" data-durata="1:00:49" aria-label="MixSet – Afrosounds"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afrosounds</span><small>Mixcloud · 1:00:49</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-3/" data-cop="mix-cop-hemperblaffert-mixset-vol-3.webp" data-durata="1:29:17" aria-label="MixSet – Afro Gems"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afro Gems</span><small>Mixcloud · 1:29:17</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-2/" data-cop="mix-cop-hemperblaffert-mixset-vol-2.webp" data-durata="1:31:11" aria-label="MixSet – From Roots to Dancehall"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – From Roots to Dancehall</span><small>Mixcloud · 1:31:11</small></span></button></li>
           </ul></div>
           <button type="button" class="mostra"><span class="piu">Show more</span><span class="meno">Show less</span></button>
         </div></div>
@@ -1615,11 +1625,43 @@ body.privacy-on{overflow:hidden}
   addEventListener("keydown", function (e) { if (e.key === "Escape" && aperta) chiudi(); });
   addEventListener("resize", function () { if (aperta && !inCorso) { var a = aperta.c; chiudi(); } });
 
+  /* Telefono: aprendosi e richiudendosi il riquadro si mette al centro dello schermo, mai sotto la barra. Se è più alto dello
+     spazio parte dall'alto. In Music e Gold Jam Mine l'elenco si accorcia perché si veda tutto insieme. */
+  function centra(el, chiuso) {
+    /* spazio sicuro: quello che resta anche con le barre del browser aperte (100svh) */
+    var prova = document.createElement("div"); prova.style.cssText = "position:fixed;top:0;visibility:hidden;height:100svh";
+    document.body.appendChild(prova);
+    var alto = Math.min(innerHeight, prova.offsetHeight || innerHeight); prova.remove();
+    var bar = document.querySelector(".topbar").getBoundingClientRect().height, spazio = alto - bar;
+    var lista = el.querySelector(".mix-altri, .sc-lista"), foto = el.querySelector(".mix-cop"), prima = foto ? foto.offsetHeight : 0;
+    if (foto) { clearTimeout(foto._fine); foto.style.transition = "none"; }
+    if (lista) {
+      lista.style.maxHeight = ""; if (foto) foto.style.height = "";
+      if (!chiuso) {
+        var troppo = el.offsetHeight + 24 - spazio;
+        if (troppo > 0) lista.style.maxHeight = Math.max(136, lista.offsetHeight - troppo) + "px";
+        troppo = el.offsetHeight + 24 - spazio;      /* schermo basso: si rimpicciolisce anche la copertina, "Show less" si vede sempre */
+        if (foto && troppo > 0) foto.style.height = Math.max(110, foto.offsetHeight - troppo) + "px";
+      }
+    }
+    var r = el.getBoundingClientRect(), y = scrollY;
+    /* la copertina passa da una misura all'altra in modo graduale, non di scatto */
+    if (foto) {
+      var dopo = foto.offsetHeight, resta = foto.style.height;
+      if (prima !== dopo) {
+        foto.style.height = prima + "px"; foto.offsetHeight;
+        foto.style.transition = "height .4s cubic-bezier(.2,.8,.2,1)"; foto.style.height = dopo + "px";
+      }
+      foto._fine = setTimeout(function () { foto.style.transition = ""; foto.style.height = resta; }, 450);
+    }
+    scrollTo({ top: y + r.top - bar - Math.max(12, (spazio - r.height) / 2), behavior: "smooth" });
+  }
   SCHEDE.forEach(function (c) {
     [c.tocca, c.anche].filter(Boolean).forEach(function (sel) {
       var t = document.querySelector(sel); if (!t) return;
       function via(e) {
         if (e.target.closest("a, .player-scheda, .player")) return;
+        if (innerWidth < 980 && e.target.closest(".mix-cop")) return;   /* telefono: Music si apre solo con Show more */
         if (c.nome === "past-shows" && !document.getElementById("passati").classList.contains("si-apre")) return;
         e.preventDefault();
         if (innerWidth < 980) {                     /* telefono: si apre e si chiude sul posto */
@@ -1627,6 +1669,7 @@ body.privacy-on{overflow:hidden}
           var on = el.classList.toggle("scheda-qui");
           [].forEach.call(document.querySelectorAll(c.tocca), function (x) { x.setAttribute("aria-expanded", on); });
           if (!on) el.scrollTop = 0;
+          centra(el, !on);
           if (on && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "scheda-" + c.nome, title: "scheda-" + c.nome, event: true });
           return;
         }
@@ -1647,6 +1690,7 @@ body.privacy-on{overflow:hidden}
     if (innerWidth < 980) {
       el.classList.add("scheda-qui");
       [].forEach.call(document.querySelectorAll(c.tocca), function (x) { x.setAttribute("aria-expanded", "true"); });
+      centra(el);
     } else if (!aperta) apri(c);
   }
   document.addEventListener("click", function (e) {
@@ -1669,11 +1713,35 @@ body.privacy-on{overflow:hidden}
     setTimeout(function () { scrollTo({ top: 0, behavior: "smooth" }); }, attesa);
   });
 
+  /* sul telefono la copertina di Music è solo un'immagine: non è un pulsante */
+  (function () {
+    var f = document.querySelector(".mix-cop"), mq = matchMedia("(min-width: 980px)");
+    function ruolo() {
+      f.setAttribute("role", mq.matches ? "button" : "img");
+      if (mq.matches) f.tabIndex = 0; else f.removeAttribute("tabindex");
+      f.style.cursor = mq.matches ? "" : "default";
+    }
+    ruolo(); mq.addEventListener("change", ruolo);
+  })();
+
   /* Music: scegliere un mix lo mette nel player in alto (parte da solo, perché l'hai scelto tu) */
   var fr = document.querySelector("#mix-player iframe"), tit = document.querySelector("#mix-player .mix-titolo"),
       dur = document.querySelector("#mix-player .mix-testo small");
   var pm = fr && fr.parentNode, segna = pm && pm.querySelector(".mix-segnaposto");
+  /* la copertina nuova compare in dissolvenza sopra quella di prima, che poi si toglie */
+  var cop = document.querySelector(".mix-cop"), giroCop = 0;
+  function copertina(src) {
+    var n = ++giroCop, im = new Image();
+    if (!cop || !src || cop.lastElementChild.getAttribute("src") === src) return;
+    im.alt = ""; im.className = "arriva"; im.src = src;
+    im.onload = function () {
+      if (n !== giroCop) return;                 /* nel frattempo è stato scelto un altro mix */
+      cop.appendChild(im); im.offsetHeight; im.classList.remove("arriva");
+      setTimeout(function () { while (im.parentNode && im.previousElementSibling) im.previousElementSibling.remove(); }, 950);
+    };
+  }
   function avviaMix(b) {
+    copertina(b.dataset.cop);
     pm.classList.remove("caricato"); pm.classList.add("avviato");   /* finché il player carica si vede il titolo del mix */
     segna.tabIndex = -1;
     fr.src = "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&hide_artwork=1&light=1&autoplay=1&feed=" + encodeURIComponent(b.dataset.feed);
@@ -1692,6 +1760,7 @@ body.privacy-on{overflow:hidden}
       if (!fr || (b.classList.contains("scelto") && pm.classList.contains("avviato"))) return;
       document.querySelectorAll(".player-scheda.mx.scelto").forEach(function (o) { o.classList.remove("scelto"); });
       b.classList.add("scelto"); avviaMix(b);
+      if (innerWidth < 980) centra(document.querySelector(".mix-card"));   /* si vede la copertina che cambia */
     });
   });
 })();
