@@ -318,7 +318,6 @@
   .menu-velo.aperto .menu-voci a { opacity: 1; transform: none; }
   .menu-voci a[hidden] { display: none; }
   body.menu-aperto { overflow: hidden; }
-  @media (prefers-reduced-motion: reduce) { .menu-velo, .menu-voci a { transition: none; } }
   html { scroll-behavior: smooth; overscroll-behavior-y: none; }  /* niente elastico del browser: lo sostituisce quello corto, vedi script "Elastico corto" */
   #passati-lista:not(.tutte-visibili) li:nth-child(n+7) { display: none; }
   /* Testo solo per Google e lettori di schermo: non si vede */
@@ -670,6 +669,8 @@ body.privacy-on{overflow:hidden}
 .mix-card .mix-cop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;transition:opacity .9s ease}
 .mix-card .mix-cop img.arriva{opacity:0}
 .mix-card.scheda-qui .mix-cop{aspect-ratio:auto}
+/* Telefono: la copertina cambia solo in altezza; larghezza sempre piena, anche mentre si richiude */
+@media (max-width:979px){.mix-card .mix-cop{width:100%}.mix-card .mix-cop img{object-fit:contain}}
 .mix-card.scheda-qui .mix-cop:not([style*="height"]){aspect-ratio:1}
 .mix-card.scheda-qui .mix-cop img{object-fit:contain}
 /* Telefono: finito l'elenco, il dito continua a scorrere la pagina (prima restava bloccata) */
@@ -781,6 +782,26 @@ body.privacy-on{overflow:hidden}
             <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-3/" data-cop="mix-cop-hemperblaffert-mixset-vol-3.webp" data-durata="1:29:17" aria-label="MixSet – Afro Gems"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afro Gems</span><small>Mixcloud · 1:29:17</small></span></button></li>
             <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-2/" data-cop="mix-cop-hemperblaffert-mixset-vol-2.webp" data-durata="1:31:11" aria-label="MixSet – From Roots to Dancehall"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – From Roots to Dancehall</span><small>Mixcloud · 1:31:11</small></span></button></li>
           </ul></div>
+          <!-- Elenco aggiornato ogni giorno da GitHub (aggiorna-mix.py): se il file c'è, prende il posto delle righe qui sopra, che restano di riserva -->
+          <script src="mix-lista.js"></script>
+          <script>
+          (function () {
+            var L = window.MIX_SITO, ul = document.querySelector(".mx-lista"); if (!L || !L.length || !ul) return;
+            var base = ul.querySelector("li"), nuovi = document.createDocumentFragment();
+            L.forEach(function (m, n) {
+              var li = base.cloneNode(true), b = li.querySelector("button");
+              b.classList.toggle("scelto", n === 0);
+              b.dataset.feed = m.feed; b.dataset.cop = m.cop; b.dataset.durata = m.durata;
+              b.setAttribute("aria-label", m.titolo);
+              b.querySelector(".mix-titolo").textContent = m.titolo;
+              b.querySelector("small").textContent = "Mixcloud · " + m.durata;
+              nuovi.appendChild(li);
+            });
+            ul.textContent = ""; ul.appendChild(nuovi);
+            document.querySelector("#mix-player .mix-titolo").textContent = L[0].titolo;
+            document.querySelector("#mix-player .mix-testo small").textContent = "Mixcloud · " + L[0].durata;
+          })();
+          </script>
           <button type="button" class="mostra"><span class="piu">Show more</span><span class="meno">Show less</span></button>
         </div></div>
         <div id="radio-blocco">
@@ -1634,7 +1655,8 @@ body.privacy-on{overflow:hidden}
     document.body.appendChild(prova);
     var alto = Math.min(innerHeight, prova.offsetHeight || innerHeight); prova.remove();
     var bar = document.querySelector(".topbar").getBoundingClientRect().height, spazio = alto - bar;
-    var lista = el.querySelector(".mix-altri, .sc-lista"), foto = el.querySelector(".mix-cop");
+    var lista = el.querySelector(".mix-altri, .sc-lista"), foto = el.querySelector(".mix-cop"), prima = foto ? foto.offsetHeight : 0;
+    if (foto) { clearTimeout(foto._fine); foto.style.transition = "none"; }
     if (lista) {
       lista.style.maxHeight = ""; if (foto) foto.style.height = "";
       if (!chiuso) {
@@ -1644,14 +1666,24 @@ body.privacy-on{overflow:hidden}
         if (foto && troppo > 0) foto.style.height = Math.max(110, foto.offsetHeight - troppo) + "px";
       }
     }
-    var r = el.getBoundingClientRect();
-    scrollTo({ top: scrollY + r.top - bar - Math.max(12, (spazio - r.height) / 2), behavior: "smooth" });
+    var r = el.getBoundingClientRect(), y = scrollY;
+    /* la copertina passa da una misura all'altra in modo graduale, non di scatto */
+    if (foto) {
+      var dopo = foto.offsetHeight, resta = foto.style.height;
+      if (prima !== dopo) {
+        foto.style.height = prima + "px"; foto.offsetHeight;
+        foto.style.transition = "height .4s cubic-bezier(.2,.8,.2,1)"; foto.style.height = dopo + "px";
+      }
+      foto._fine = setTimeout(function () { foto.style.transition = ""; foto.style.height = resta; }, 450);
+    }
+    scrollTo({ top: y + r.top - bar - Math.max(12, (spazio - r.height) / 2), behavior: "smooth" });
   }
   SCHEDE.forEach(function (c) {
     [c.tocca, c.anche].filter(Boolean).forEach(function (sel) {
       var t = document.querySelector(sel); if (!t) return;
       function via(e) {
         if (e.target.closest("a, .player-scheda, .player")) return;
+        if (innerWidth < 980 && e.target.closest(".mix-cop")) return;   /* telefono: Music si apre solo con Show more */
         if (c.nome === "past-shows" && !document.getElementById("passati").classList.contains("si-apre")) return;
         e.preventDefault();
         if (innerWidth < 980) {                     /* telefono: si apre e si chiude sul posto */
@@ -1702,6 +1734,17 @@ body.privacy-on{overflow:hidden}
     if (aperta) { chiudi(); attesa = DUR + 60; }   /* prima la scheda torna al suo posto, poi si sale */
     setTimeout(function () { scrollTo({ top: 0, behavior: "smooth" }); }, attesa);
   });
+
+  /* sul telefono la copertina di Music è solo un'immagine: non è un pulsante */
+  (function () {
+    var f = document.querySelector(".mix-cop"), mq = matchMedia("(min-width: 980px)");
+    function ruolo() {
+      f.setAttribute("role", mq.matches ? "button" : "img");
+      if (mq.matches) f.tabIndex = 0; else f.removeAttribute("tabindex");
+      f.style.cursor = mq.matches ? "" : "default";
+    }
+    ruolo(); mq.addEventListener("change", ruolo);
+  })();
 
   /* Music: scegliere un mix lo mette nel player in alto (parte da solo, perché l'hai scelto tu) */
   var fr = document.querySelector("#mix-player iframe"), tit = document.querySelector("#mix-player .mix-titolo"),
@@ -1860,7 +1903,7 @@ body.privacy-on{overflow:hidden}
    (main) tirano di pochi pixel, poi si bloccano e tornano a posto. Così non si vede mai lo sfondo dietro la barra. */
 (function () {
   var m = document.querySelector("main"), MAX = 36;
-  if (!m || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!m) return;   /* attivo anche con "riduci animazioni" di Windows (Edge, Firefox): scelta di Hemper, 25-12-2026 */
   var x = 0, dito = false, y0 = 0, base = null, giro = 0, prec = 0, fineDito = 0, sy = scrollY, st = 0;
 
   function bordo() {                       /* 1 = in cima, -1 = in fondo, 0 = in mezzo */
