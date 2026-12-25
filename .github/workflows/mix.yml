@@ -1,0 +1,28 @@
+name: Aggiorna mix da Mixcloud
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: mix
+jobs:
+  mix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq webp
+      - run: python3 aggiorna-mix.py
+      - name: Pubblica se ci sono novita
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add mix-lista.js 'mix-cop-*.webp'
+          if git diff --cached --quiet; then echo "Niente di nuovo"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Mix aggiornati da Mixcloud"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
