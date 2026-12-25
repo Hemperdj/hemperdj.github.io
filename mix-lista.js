@@ -1,6 +1,20 @@
 /* Elenco dei mix, dal piu' recente. Lo scrive da solo aggiorna-mix.py: non modificarlo a mano. */
 window.MIX_SITO = [
  {
+  "feed": "/hempermusic/mixset-disco-funk/",
+  "titolo": "MixSet – Disco & Funk",
+  "durata": "1:05:43",
+  "cop": "mix-cop-mixset-disco-funk.webp",
+  "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/8/e/f/243b-b45e-4687-8e43-bd5110ffad75"
+ },
+ {
+  "feed": "/hempermusic/mixset-dancehall-ragga/",
+  "titolo": "MixSet – Dancehall & Ragga",
+  "durata": "52:01",
+  "cop": "mix-cop-mixset-dancehall-ragga.webp",
+  "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/7/3/d/2/ac86-1b43-42c6-a60d-7866c5c8d9c7"
+ },
+ {
   "feed": "/hempermusic/mixset-reggae-dub/",
   "titolo": "MixSet – Reggae & Dub",
   "durata": "56:07",
@@ -34,27 +48,6 @@ window.MIX_SITO = [
   "durata": "42:31",
   "cop": "mix-cop-mixset-chill-260430.webp",
   "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/c/c/6/5/602e-c569-4fa3-8587-7b680fa71d13"
- },
- {
-  "feed": "/hempermusic/hemper-blaffert-vinyl-set-4/",
-  "titolo": "Hemper & Blaffert – Vinyl Set #4",
-  "durata": "49:39",
-  "cop": "mix-cop-hemper-blaffert-vinyl-set-4.webp",
-  "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/a/1/d/6/c4f1-0dff-4b65-acfa-c500482c56d9"
- },
- {
-  "feed": "/hempermusic/afrocentric-mix-1/",
-  "titolo": "MixSet – Afrosounds",
-  "durata": "1:00:49",
-  "cop": "mix-cop-afrocentric-mix-1.webp",
-  "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/a/a/a/e/05b7-80b6-443d-a922-514e7502fce9"
- },
- {
-  "feed": "/hempermusic/hemperblaffert-mixset-vol-3/",
-  "titolo": "MixSet – Afro Gems",
-  "durata": "1:29:17",
-  "cop": "mix-cop-hemperblaffert-mixset-vol-3.webp",
-  "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/3/6/b/1/45d8-ec7a-4059-bae6-f9f43f7d1466"
  },
  {
   "feed": "/hempermusic/hemperblaffert-mixset-vol-2/",
