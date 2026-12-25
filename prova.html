@@ -1621,6 +1621,18 @@ body.privacy-on{overflow:hidden}
   addEventListener("keydown", function (e) { if (e.key === "Escape" && aperta) chiudi(); });
   addEventListener("resize", function () { if (aperta && !inCorso) { var a = aperta.c; chiudi(); } });
 
+  /* Telefono: aprendosi e richiudendosi il riquadro si mette al centro dello schermo, mai sotto la barra. Se è più alto dello
+     spazio parte dall'alto. In Music e Gold Jam Mine l'elenco si accorcia perché si veda tutto insieme. */
+  function centra(el, chiuso) {
+    var bar = document.querySelector(".topbar").getBoundingClientRect().height, spazio = innerHeight - bar;
+    var lista = el.querySelector(".mix-altri, .sc-lista");
+    if (lista) {
+      lista.style.maxHeight = "";
+      if (!chiuso) { var troppo = el.offsetHeight + 24 - spazio; if (troppo > 0) lista.style.maxHeight = Math.max(150, lista.offsetHeight - troppo) + "px"; }
+    }
+    var r = el.getBoundingClientRect();
+    scrollTo({ top: scrollY + r.top - bar - Math.max(12, (spazio - r.height) / 2), behavior: "smooth" });
+  }
   SCHEDE.forEach(function (c) {
     [c.tocca, c.anche].filter(Boolean).forEach(function (sel) {
       var t = document.querySelector(sel); if (!t) return;
@@ -1633,6 +1645,7 @@ body.privacy-on{overflow:hidden}
           var on = el.classList.toggle("scheda-qui");
           [].forEach.call(document.querySelectorAll(c.tocca), function (x) { x.setAttribute("aria-expanded", on); });
           if (!on) el.scrollTop = 0;
+          centra(el, !on);
           if (on && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "scheda-" + c.nome, title: "scheda-" + c.nome, event: true });
           return;
         }
@@ -1653,6 +1666,7 @@ body.privacy-on{overflow:hidden}
     if (innerWidth < 980) {
       el.classList.add("scheda-qui");
       [].forEach.call(document.querySelectorAll(c.tocca), function (x) { x.setAttribute("aria-expanded", "true"); });
+      centra(el);
     } else if (!aperta) apri(c);
   }
   document.addEventListener("click", function (e) {
@@ -1711,6 +1725,7 @@ body.privacy-on{overflow:hidden}
       if (!fr || (b.classList.contains("scelto") && pm.classList.contains("avviato"))) return;
       document.querySelectorAll(".player-scheda.mx.scelto").forEach(function (o) { o.classList.remove("scelto"); });
       b.classList.add("scelto"); avviaMix(b);
+      if (innerWidth < 980) centra(document.querySelector(".mix-card"));   /* si vede la copertina che cambia */
     });
   });
 })();
