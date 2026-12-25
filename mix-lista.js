@@ -1,6 +1,13 @@
 /* Elenco dei mix, dal piu' recente. Lo scrive da solo aggiorna-mix.py: non modificarlo a mano. */
 window.MIX_SITO = [
  {
+  "feed": "/hempermusic/mixset-reggae-dub/",
+  "titolo": "MixSet – Reggae & Dub",
+  "durata": "56:07",
+  "cop": "mix-cop-mixset-reggae-dub.webp",
+  "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/2/a/5/e1ff-01ea-4e01-a750-4fabc3503166"
+ },
+ {
   "feed": "/hempermusic/mixset-digital-cumbia/",
   "titolo": "MixSet – Digital Cumbia",
   "durata": "55:01",
