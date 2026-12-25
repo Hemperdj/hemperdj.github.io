@@ -665,6 +665,10 @@ body.scheda-on .topbar{pointer-events:none}body.scheda-on .marchio{pointer-event
 .privacy-velo .indietro{margin-top:28px;font-weight:700}
 body.privacy-on{overflow:hidden}
 @media (min-width:700px){.privacy-velo{padding-top:44px}.privacy-velo article{padding:36px 40px}}
+/* Copertina di Music: scegliendo un mix sfuma nella sua immagine */
+.mix-cop{position:relative;aspect-ratio:1;overflow:hidden;border-bottom:2px solid var(--ink);background:#111}
+.mix-card .mix-cop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;transition:opacity .9s ease}
+.mix-card .mix-cop img.arriva{opacity:0}
 </style>
 </head>
 <body>
@@ -755,21 +759,22 @@ body.privacy-on{overflow:hidden}
         <h3 id="latest-mix">Latest mix</h3>
         <!-- Ultimo mix: per cambiarlo, cambia la foto (mix-*.jpg), il testo alt e il percorso dopo feed= -->
         <div class="mix-wrap"><div class="mix-card">
-          <img class="mix-cop" src="mix-hemper-live-web.webp" alt="Hemper live" role="button" tabindex="0" aria-expanded="false" loading="lazy" width="800" height="800">
+          <div class="mix-cop" role="button" tabindex="0" aria-expanded="false" aria-label="Hemper live"><img src="mix-hemper-live-web.webp" alt="" loading="lazy" width="800" height="800"></div>
           <div class="mix-player" id="mix-player">
             <!-- Mixcloud si carica solo quando si tocca play (privacy: niente dati a Mixcloud all'apertura).
                  Il mix di partenza è quello con la classe "scelto" nell'elenco qui sotto. -->
-            <button type="button" class="mix-segnaposto"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span><small>Mixcloud · 3:12:14</small></span></button>
+            <button type="button" class="mix-segnaposto"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afro</span><small>Mixcloud · 1:02:51</small></span></button>
             <iframe title="Mixcloud" width="100%" height="120" frameborder="0" allow="autoplay"></iframe>
           </div>
-          <!-- Tutti i mix di mixcloud.com/hempermusic: si vedono solo a scheda aperta. Mix nuovo = una riga in più -->
+          <!-- Tutti i mix di mixcloud.com/hempermusic: si vedono solo a scheda aperta. Mix nuovo = una riga in più in cima, con la sua copertina (data-cop) e la classe "scelto" -->
           <div class="mix-altri"><h4>All mixes</h4><ul class="mx-lista">
-            <li><button type="button" class="player-scheda mx scelto" data-feed="/hempermusic/hemper-tono-torino-18102026/" data-durata="3:12:14" aria-label="Hemper @ Tono, Torino – 18.10.2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span><small>Mixcloud · 3:12:14</small></span></button></li>
-            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/mixset-chill-260430/" data-durata="42:31" aria-label="MixSet – Chill 26.04.30"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Chill 26.04.30</span><small>Mixcloud · 42:31</small></span></button></li>
-            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemper-blaffert-vinyl-set-4/" data-durata="49:39" aria-label="Hemper &amp; Blaffert – Vinyl Set #4"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper &amp; Blaffert – Vinyl Set #4</span><small>Mixcloud · 49:39</small></span></button></li>
-            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/afrocentric-mix-1/" data-durata="1:00:49" aria-label="MixSet – Afrosounds"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afrosounds</span><small>Mixcloud · 1:00:49</small></span></button></li>
-            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-3/" data-durata="1:29:17" aria-label="MixSet – Afro Gems"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afro Gems</span><small>Mixcloud · 1:29:17</small></span></button></li>
-            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-2/" data-durata="1:31:11" aria-label="MixSet – From Roots to Dancehall"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – From Roots to Dancehall</span><small>Mixcloud · 1:31:11</small></span></button></li>
+            <li><button type="button" class="player-scheda mx scelto" data-feed="/hempermusic/mixset-afro-house/" data-cop="mix-cop-mixset-afro-house.webp" data-durata="1:02:51" aria-label="MixSet – Afro"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afro</span><small>Mixcloud · 1:02:51</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemper-tono-torino-18102026/" data-cop="mix-cop-hemper-tono-torino-18102026.webp" data-durata="3:12:14" aria-label="Hemper @ Tono, Torino – 18.10.2026"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper @ Tono, Torino – 18.10.2026</span><small>Mixcloud · 3:12:14</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/mixset-chill-260430/" data-cop="mix-cop-mixset-chill-260430.webp" data-durata="42:31" aria-label="MixSet – Chill 26.04.30"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Chill 26.04.30</span><small>Mixcloud · 42:31</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemper-blaffert-vinyl-set-4/" data-cop="mix-cop-hemper-blaffert-vinyl-set-4.webp" data-durata="49:39" aria-label="Hemper &amp; Blaffert – Vinyl Set #4"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">Hemper &amp; Blaffert – Vinyl Set #4</span><small>Mixcloud · 49:39</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/afrocentric-mix-1/" data-cop="mix-cop-afrocentric-mix-1.webp" data-durata="1:00:49" aria-label="MixSet – Afrosounds"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afrosounds</span><small>Mixcloud · 1:00:49</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-3/" data-cop="mix-cop-hemperblaffert-mixset-vol-3.webp" data-durata="1:29:17" aria-label="MixSet – Afro Gems"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afro Gems</span><small>Mixcloud · 1:29:17</small></span></button></li>
+            <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-2/" data-cop="mix-cop-hemperblaffert-mixset-vol-2.webp" data-durata="1:31:11" aria-label="MixSet – From Roots to Dancehall"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – From Roots to Dancehall</span><small>Mixcloud · 1:31:11</small></span></button></li>
           </ul></div>
           <button type="button" class="mostra"><span class="piu">Show more</span><span class="meno">Show less</span></button>
         </div></div>
@@ -1674,7 +1679,20 @@ body.privacy-on{overflow:hidden}
   var fr = document.querySelector("#mix-player iframe"), tit = document.querySelector("#mix-player .mix-titolo"),
       dur = document.querySelector("#mix-player .mix-testo small");
   var pm = fr && fr.parentNode, segna = pm && pm.querySelector(".mix-segnaposto");
+  /* la copertina nuova compare in dissolvenza sopra quella di prima, che poi si toglie */
+  var cop = document.querySelector(".mix-cop"), giroCop = 0;
+  function copertina(src) {
+    var n = ++giroCop, im = new Image();
+    if (!cop || !src || cop.lastElementChild.getAttribute("src") === src) return;
+    im.alt = ""; im.className = "arriva"; im.src = src;
+    im.onload = function () {
+      if (n !== giroCop) return;                 /* nel frattempo è stato scelto un altro mix */
+      cop.appendChild(im); im.offsetHeight; im.classList.remove("arriva");
+      setTimeout(function () { while (im.parentNode && im.previousElementSibling) im.previousElementSibling.remove(); }, 950);
+    };
+  }
   function avviaMix(b) {
+    copertina(b.dataset.cop);
     pm.classList.remove("caricato"); pm.classList.add("avviato");   /* finché il player carica si vede il titolo del mix */
     segna.tabIndex = -1;
     fr.src = "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&hide_artwork=1&light=1&autoplay=1&feed=" + encodeURIComponent(b.dataset.feed);
