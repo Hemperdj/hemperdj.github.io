@@ -669,6 +669,8 @@ body.privacy-on{overflow:hidden}
 .mix-card .mix-cop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;transition:opacity .9s ease}
 .mix-card .mix-cop img.arriva{opacity:0}
 .mix-card.scheda-qui .mix-cop{aspect-ratio:auto}
+/* Telefono: la copertina cambia solo in altezza; larghezza sempre piena, anche mentre si richiude */
+@media (max-width:979px){.mix-card .mix-cop{width:100%}.mix-card .mix-cop img{object-fit:contain}}
 .mix-card.scheda-qui .mix-cop:not([style*="height"]){aspect-ratio:1}
 .mix-card.scheda-qui .mix-cop img{object-fit:contain}
 /* Telefono: finito l'elenco, il dito continua a scorrere la pagina (prima restava bloccata) */
@@ -780,6 +782,26 @@ body.privacy-on{overflow:hidden}
             <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-3/" data-cop="mix-cop-hemperblaffert-mixset-vol-3.webp" data-durata="1:29:17" aria-label="MixSet – Afro Gems"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – Afro Gems</span><small>Mixcloud · 1:29:17</small></span></button></li>
             <li><button type="button" class="player-scheda mx" data-feed="/hempermusic/hemperblaffert-mixset-vol-2/" data-cop="mix-cop-hemperblaffert-mixset-vol-2.webp" data-durata="1:31:11" aria-label="MixSet – From Roots to Dancehall"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="mix-testo"><span class="mix-titolo">MixSet – From Roots to Dancehall</span><small>Mixcloud · 1:31:11</small></span></button></li>
           </ul></div>
+          <!-- Elenco aggiornato ogni giorno da GitHub (aggiorna-mix.py): se il file c'è, prende il posto delle righe qui sopra, che restano di riserva -->
+          <script src="mix-lista.js"></script>
+          <script>
+          (function () {
+            var L = window.MIX_SITO, ul = document.querySelector(".mx-lista"); if (!L || !L.length || !ul) return;
+            var base = ul.querySelector("li"), nuovi = document.createDocumentFragment();
+            L.forEach(function (m, n) {
+              var li = base.cloneNode(true), b = li.querySelector("button");
+              b.classList.toggle("scelto", n === 0);
+              b.dataset.feed = m.feed; b.dataset.cop = m.cop; b.dataset.durata = m.durata;
+              b.setAttribute("aria-label", m.titolo);
+              b.querySelector(".mix-titolo").textContent = m.titolo;
+              b.querySelector("small").textContent = "Mixcloud · " + m.durata;
+              nuovi.appendChild(li);
+            });
+            ul.textContent = ""; ul.appendChild(nuovi);
+            document.querySelector("#mix-player .mix-titolo").textContent = L[0].titolo;
+            document.querySelector("#mix-player .mix-testo small").textContent = "Mixcloud · " + L[0].durata;
+          })();
+          </script>
           <button type="button" class="mostra"><span class="piu">Show more</span><span class="meno">Show less</span></button>
         </div></div>
         <div id="radio-blocco">
