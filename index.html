@@ -633,6 +633,22 @@ body.scheda-on .topbar{pointer-events:none}body.scheda-on .marchio{pointer-event
   padding:56px 16px 18px;background:linear-gradient(to bottom,rgba(10,6,8,0),rgba(10,6,8,.72))}
 .booking-scheda.scheda-qui .booking-tasti a{min-height:52px;border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
 .booking-scheda.scheda-qui .booking-tasti a + a{border-left:2px solid var(--ink)}
+/* Spotify e Famiglia: il pulsante apre una tendina con due righe di spiegazione e il link (scelta dell'utente, 26-12-2026) */
+.links .tendina{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;scroll-margin-top:130px}
+.tendina-apri{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:12px 50px;
+  font-size:16px;font-weight:700;line-height:1.25;text-align:center;color:var(--ink);transition:background .12s}
+.tendina-apri:hover,.tendina-apri[aria-expanded="true"]{background:var(--accent)}
+.tendina-apri:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
+.links .tendina-apri .freccia{left:auto;right:16px;width:20px;height:20px;transition:transform .3s ease}
+.tendina-apri[aria-expanded="true"] .freccia{transform:rotate(180deg)}
+.tendina-corpo{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
+.tendina-corpo>div{min-height:0;overflow:hidden}
+.tendina.su .tendina-corpo{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.tendina-corpo p{margin:0;padding:14px 18px;font-size:15px;line-height:1.45;border-top:2px solid var(--ink)}
+.links .tendina-corpo a,.links .tendina-corpo a:hover,.links .tendina-corpo a:active{display:flex;align-items:center;justify-content:center;width:auto;min-height:44px;margin:0 18px 18px;padding:8px 16px;
+  background:var(--accent);color:var(--ink);border:2px solid var(--ink);border-radius:999px;box-shadow:none;font-size:15px;font-weight:700;text-decoration:none;transform:none}
+.links .tendina-corpo a:hover{background:var(--ink);color:var(--card)}
+
 /* Show more / Show less: in fondo a ogni riquadro che si allunga (scelta dell'utente, 24-12-2026) */
 .mostra{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;flex:none;width:100%;min-height:44px;
   background:var(--card);color:var(--ink);font-size:14px;font-weight:700;line-height:1.2}
@@ -827,9 +843,14 @@ body.privacy-on{overflow:hidden}
         <button type="button" class="mostra"><span class="piu">Show more</span><span class="meno">Show less</span></button>
         </div>
         <ul class="links">
-    <li><a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">
+    <li class="tendina">
+      <button type="button" class="tendina-apri" aria-expanded="false" aria-controls="tend-spotify">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M6.5 9.5c3.8-1.1 7.8-.8 11 1M7.2 12.6c3-.8 6.2-.5 8.8.9M7.8 15.5c2.4-.6 4.8-.4 6.9.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-      Spotify playlist</a></li>
+      <span>Spotify playlist</span><svg class="freccia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="tendina-corpo" id="tend-spotify"><div>
+        <p>Playlists I keep updating with new finds. Save them on Spotify and you’ll always have the latest version.</p>
+        <a href="https://open.spotify.com/user/31gtyjdru77yvds35c2l4ae4azh4" target="_blank" rel="noopener">Open on Spotify</a>
+      </div></div></li>
         </ul>
         </div>
       </div>
@@ -875,9 +896,14 @@ body.privacy-on{overflow:hidden}
       <a class="gbd-ig" href="https://www.instagram.com/granbeidischi" target="_blank" rel="noopener" aria-label="Gran Bei Dischi – Hemper &amp; Blaffert, on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg>Instagram</a>
     </div>
     <ul class="links">
-    <li id="hemper-home"><a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">
+    <li class="tendina" id="hemper-home">
+      <button type="button" class="tendina-apri" aria-expanded="false" aria-controls="tend-famiglia">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>
-      Famiglia – Instagram community</a></li>
+      <span>Famiglia – Instagram community</span><svg class="freccia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="tendina-corpo" id="tend-famiglia"><div>
+        <p>My Instagram channel, for anyone who wants to follow me more closely: records, new mixes and music I’m listening to. Tap below and join, it’s free.</p>
+        <a href="https://ig.me/j/AbZj6ReWSb2VsvQv/" target="_blank" rel="noopener">Join the channel</a>
+      </div></div></li>
     </ul>
       </div>
     </section>
@@ -1027,6 +1053,14 @@ body.privacy-on{overflow:hidden}
     "Show more": ["Mostra di più", "Ver más"],
     "Show less": ["Mostra meno", "Ver menos"],
     "Spotify playlist": ["Playlist Spotify", "Playlist de Spotify"],
+    "Playlists I keep updating with new finds. Save them on Spotify and you’ll always have the latest version.": [
+      "Playlist che aggiorno con le nuove scoperte. Salvale su Spotify e avrai sempre l’ultima versione.",
+      "Playlists que voy actualizando con nuevos hallazgos. Guárdalas en Spotify y tendrás siempre la última versión."],
+    "Open on Spotify": ["Apri su Spotify", "Abrir en Spotify"],
+    "My Instagram channel, for anyone who wants to follow me more closely: records, new mixes and music I’m listening to. Tap below and join, it’s free.": [
+      "Il mio canale Instagram, per chi vuole seguirmi più da vicino: dischi, nuovi mix e musica che sto ascoltando. Tocca qui sotto e unisciti, è gratis.",
+      "Mi canal de Instagram, para quien quiera seguirme más de cerca: discos, nuevos mixes y la música que estoy escuchando. Toca aquí abajo y únete, es gratis."],
+    "Join the channel": ["Unisciti al canale", "Únete al canal"],
     "w/Hemper": ["con Hemper", "con Hemper"],
     "Every 3rd Thu — 06PM CET": ["Ogni 3° giovedì — ore 18", "Cada 3.er jueves — 18 h CET"],
     "Live on": ["Live su", "En vivo en"],
@@ -1721,6 +1755,21 @@ body.privacy-on{overflow:hidden}
     function via() { if (fatto) return; fatto = true; removeEventListener("scrollend", via); apriDaMenu(nome); }
     setTimeout(function () { addEventListener("scrollend", via); }, 120);   /* a fine scorrimento */
     setTimeout(via, 1100);                                                    /* riserva */
+  });
+
+  /* Spotify e Famiglia: tendina con spiegazione e link */
+  function tendina(li, su) {
+    li.classList.toggle("su", su); li.querySelector(".tendina-apri").setAttribute("aria-expanded", String(su));
+    if (!su) return;
+    var n = "tendina-" + li.querySelector(".tendina-corpo").id.replace("tend-", "");
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: n, title: n, event: true });
+    setTimeout(function () { li.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 340);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".tendina-apri");
+    if (b) { var li = b.closest(".tendina"); tendina(li, !li.classList.contains("su")); return; }
+    if (e.target.closest(".nav-pc a[href='#hemper-home'], .menu-velo a[href='#hemper-home']"))
+      setTimeout(function () { var f = document.getElementById("hemper-home"); if (!f.classList.contains("su")) tendina(f, true); }, 700);
   });
 
   /* Logo Hemper: chiude quello che è aperto e torna in cima alla pagina */
