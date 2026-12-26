@@ -1,6 +1,13 @@
 /* Elenco dei mix, dal piu' recente. Lo scrive da solo aggiorna-mix.py: non modificarlo a mano. */
 window.MIX_SITO = [
  {
+  "feed": "/hempermusic/mixset-afrobeat-and-highlife/",
+  "titolo": "MixSet – Afrobeat & Highlife",
+  "durata": "53:09",
+  "cop": "mix-cop-mixset-afrobeat-and-highlife.webp",
+  "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/3/1/1/0/db61-b592-4adf-a8ce-7db95fa3ec54"
+ },
+ {
   "feed": "/hempermusic/mixset-club-latino/",
   "titolo": "MixSet – Club Latino",
   "durata": "58:52",
@@ -51,16 +58,9 @@ window.MIX_SITO = [
  },
  {
   "feed": "/hempermusic/mixset-chill-260430/",
-  "titolo": "MixSet – Chill 26.04.30",
+  "titolo": "MixSet – Downtempo",
   "durata": "42:31",
   "cop": "mix-cop-mixset-chill-260430.webp",
-  "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/c/c/6/5/602e-c569-4fa3-8587-7b680fa71d13"
- },
- {
-  "feed": "/hempermusic/hemperblaffert-mixset-vol-2/",
-  "titolo": "MixSet – From Roots to Dancehall",
-  "durata": "1:31:11",
-  "cop": "mix-cop-hemperblaffert-mixset-vol-2.webp",
-  "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/e/8/e/5/9710-1ee3-4d01-804d-788b457afd67"
+  "foto": "https://thumbnailer.mixcloud.com/unsafe/1024x1024/extaudio/4/3/1/9/603f-b371-424a-86bd-d73d06408e8e"
  }
 ];
